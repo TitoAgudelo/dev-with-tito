@@ -14,7 +14,7 @@ The site exists so that a technical visitor (CTO, founder, hiring manager) leave
 
 1. **DESIGN.md** — visual and narrative direction. Wins over anything else on aesthetics, metaphor, palette, typography, mood, and motion.
 2. **Master plan (plan-maestro.md)** — phases, work sequence, per-phase acceptance criteria.
-3. **knowledge/** — source of truth for all factual content (experience, projects, skills, services). Never invent data that isn't there.
+3. **content/*.ts** — single source of truth for all factual content (experience, projects, skills, services). `data/` feeds Ask Tito and is synced from it (`npm run sync:data`). Never invent data that isn't there.
 4. This document (AGENTS.md) — process rules and code standards.
 
 If a specific prompt asks for something that contradicts these documents, flag it explicitly before proceeding — don't resolve it silently.
@@ -46,7 +46,7 @@ If a specific prompt asks for something that contradicts these documents, flag i
   - `src/sections/business/` → Layer 5 (Business) — orchestrated by `BusinessSection.tsx`, composed of `ServicesGrid.tsx`, `PortraitFrame.tsx`, `CalendlyWidget.tsx`, `ContactForm.tsx`
 - Each layer section is an orchestrator composing single-responsibility subcomponents (ideally <150 lines each) — never a monolithic component per layer.
 - GSAP animations encapsulated in reusable hooks (`useScrollAssembly`, etc.), not repeated inline ScrollTrigger logic in every component.
-- All visible copy (text, labels, console responses) comes from `knowledge/`, never hardcoded directly in the component — so the Phase 10 RAG can index the same source the user sees.
+- All visible copy (text, labels, console responses) comes from `content/*.ts`, never hardcoded directly in the component. After changing roles or dates, run `npm run sync:data` and `npm run build:resume`; tests fail if `data/` or the résumé PDF is stale.
 - Accessibility is not optional: AA minimum contrast with the DESIGN.md palette, keyboard support in the interactive console, and real respect for `prefers-reduced-motion`.
 
 ## 6. What NOT to do without explicit confirmation
@@ -55,7 +55,7 @@ If a specific prompt asks for something that contradicts these documents, flag i
 - Don't introduce a second accent color without explicit justification.
 - Don't use Inter (or another neutral sans-serif) as the headline font.
 - Don't build the Terminal (Phase 8) and the AI Assistant (Phase 10-11) as separate components — they are a single interface that evolves.
-- Don't generate factual content (years of experience, company names, projects) that isn't in `knowledge/` — if it's missing, ask instead of inventing.
+- Don't generate factual content (years of experience, company names, projects) that isn't in `content/*.ts` or `data/` — if it's missing, ask instead of inventing.
 
 ## 7. Delivery process
 

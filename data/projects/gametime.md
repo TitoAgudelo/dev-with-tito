@@ -1,5 +1,7 @@
 # Gametime — Senior Software Engineer, Mobile and Growth Engineering
 
+**Period:** 12/2025 – 10/2026, via Sombra. This role has ended.
+
 ## Project Overview
 
 Tito Agudelo worked at Gametime on a mobile-first ticket marketplace, contributing to product development initiatives focused on new user acquisition, onboarding, growth experimentation, and improving the customer experience.

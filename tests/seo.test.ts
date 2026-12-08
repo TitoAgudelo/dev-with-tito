@@ -5,7 +5,7 @@ import test from "node:test";
 import robots from "../app/robots";
 import sitemap from "../app/sitemap";
 import { heroCopy } from "../content/hero";
-import { experience, getImpactMetrics, profile, yearsExperience } from "../content/profile";
+import { getImpactMetrics, profile, yearsExperience } from "../content/profile";
 import { siteConfig } from "../content/site";
 import { createPageMetadata, homeMetadata, rootMetadata } from "../lib/metadata";
 import { buildHomeStructuredData } from "../lib/structured-data";
@@ -82,8 +82,8 @@ test("the homepage graph links WebSite, Person, ProfilePage and Service by @id",
   const person = byType.get("Person");
   assert.equal(person?.["@id"], personId);
   assert.equal(person?.jobTitle, "Senior Software Engineer");
-  assert.deepEqual(person?.worksFor, { "@type": "Organization", name: "Gametime" });
-  assert.equal(person?.image, `${origin}/tito.jpg`);
+  assert.equal(person?.worksFor, undefined);
+  assert.equal(person?.image, undefined);
 });
 
 test("sameAs only lists real URLs and the graph survives a JSON round trip", () => {
@@ -179,12 +179,8 @@ test("subpages keep the OG image and do not repeat the name in their title", asy
   assert.doesNotMatch(await source("../app/about/page.tsx"), /title: "[^"]*Tito Agudelo/);
 });
 
-test("the title stays consistent and EPAM copy stays within verified facts", async () => {
+test("the About page does not claim a different title", async () => {
   assert.doesNotMatch(await source("../app/about/page.tsx"), /lead software engineer/i);
-  const epam = experience.find(({ id }) => id === "epam");
-  assert.equal(epam?.role, "Lead Software Engineer, EPAM Systems");
-  assert.deepEqual(epam?.highlights, []);
-  assert.doesNotMatch(epam?.scope ?? "", /AI-assisted|product platforms/);
 });
 
 test("the role highlight reacts to reduced-motion changes mid-session", async () => {

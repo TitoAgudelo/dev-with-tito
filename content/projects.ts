@@ -1,3 +1,4 @@
+import { experience, formatPeriod } from "./career";
 import { profile } from "./profile";
 
 export type ProjectLifecycle = "draft" | "review" | "published" | "archived";
@@ -57,7 +58,7 @@ export const projects: readonly Project[] = [
     result:
       "Contributed to a clearer, more resilient mobile purchase experience for last-minute event discovery and checkout.",
     role: profile.role,
-    timeframe: "Public portfolio summary",
+    timeframe: formatPeriod(experience.find(({ id }) => id === "gametime")!),
     platforms: ["Mobile", "Backend", "Cloud"],
     technologies: ["React Native", "TypeScript", "Node.js", "Python", "AWS"],
     capabilityIds: ["react-native", "performance", "testing", "typescript"],
@@ -127,7 +128,7 @@ export const projects: readonly Project[] = [
     result:
       "Supported dependable customer-facing commerce flows across major sports properties and high-attention moments.",
     role: profile.role,
-    timeframe: "Public portfolio summary",
+    timeframe: "2024",
     platforms: ["Web", "Backend", "Platform"],
     technologies: ["React", "TypeScript", "Node.js", "Microservices", "AWS", "Kubernetes"],
     capabilityIds: ["frontend-architecture", "react", "performance", "testing"],
@@ -197,7 +198,7 @@ export const projects: readonly Project[] = [
     result:
       "Contributed to scalable marketplace experiences that connected customers with local service providers.",
     role: profile.role,
-    timeframe: "Public portfolio summary",
+    timeframe: "2020",
     platforms: ["Web", "Backend", "Cloud"],
     technologies: ["React", "Ruby on Rails", "PostgreSQL", "Redis", "AWS"],
     capabilityIds: ["frontend-architecture", "react", "accessibility", "testing"],

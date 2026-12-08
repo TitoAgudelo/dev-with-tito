@@ -1,4 +1,8 @@
-import type { ExperienceEntry } from "../../../content/profile";
+import { formatPeriod, type ExperienceEntry } from "../../../content/career";
+
+function ConcurrentBadge() {
+  return <span className="career-badge">Concurrent</span>;
+}
 
 export default function CareerTimeline({
   entries,
@@ -14,13 +18,25 @@ export default function CareerTimeline({
       {visibleEntries.map((entry) => (
         <li key={entry.id} className="career-entry">
           <p className="type-label">
-            {entry.startDate ? <time dateTime={entry.startDate}>{entry.period}</time> : <span>{entry.period}</span>}
+            {entry.start ? <time dateTime={entry.start}>{formatPeriod(entry)}</time> : <span>{formatPeriod(entry)}</span>}
+            {entry.concurrent ? <ConcurrentBadge /> : null}
           </p>
           <h3>{entry.role}</h3>
-          <p>{entry.scope}</p>
-          {!compact && entry.highlights.length > 0 ? (
+          {entry.organization ? <p>{entry.organization}</p> : null}
+          {!compact ? (
             <ul>
               {entry.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+            </ul>
+          ) : null}
+          {!compact && entry.engagements ? (
+            <ul className="career-engagements" aria-label="Engagements">
+              {entry.engagements.map((item) => (
+                <li key={item.id}>
+                  <strong>{item.name}</strong> · {item.period}
+                  {item.concurrent ? <ConcurrentBadge /> : null}
+                  <span>{item.summary}</span>
+                </li>
+              ))}
             </ul>
           ) : null}
         </li>

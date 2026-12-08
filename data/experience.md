@@ -34,7 +34,55 @@ When asked why Tito has worked with several companies or why his employment date
 
 ## Current Role
 
-**Senior Software Engineer at Gametime (React Native).** Gametime is Tito's current employer. Toptal is a talent network and part of his consulting history, not his current employer.
+<!-- sync:current-role -->
+Tito's current role is: Independent Senior Software Engineer — consulting & open to full-time roles. His most recent role was Senior Software Engineer at Gametime (via Sombra), 12/2025 – 10/2026. That role has ended.
+<!-- /sync:current-role -->
+
+## Career Timeline
+
+<!-- sync:timeline -->
+### Independent Senior Software Engineer — consulting & open to full-time roles
+
+**Period:** Current
+
+- Available for React Native, mobile architecture, AI product, and full-stack work.
+
+### Senior Software Engineer — Gametime (via Sombra)
+
+**Period:** 12/2025 – 10/2026
+
+- Designed and led frontend and mobile architecture for core products with React, React Native, Astro, and Node.js.
+- Improved load and app startup times through code splitting, caching, and state management refactors.
+- Built Bitrise release pipelines, Statsig experimentation, and Braze messaging and deep linking.
+
+### MyAdmin — Agility Insurance
+
+**Period:** 03/2025 – Present (concurrent)
+
+- Role-based insurance portal built with Next.js, GraphQL, and Azure Pipelines.
+
+### Lead / Senior Software Engineer — Freelance — Toptal, BrainTrust, The X-Team, Truelogic, GlobeDesk
+
+**Period:** 01/2016 – 12/2025
+
+- Delivered web and mobile products with Nuxt, Next.js, React Native, and Node.js for enterprise and startup clients.
+- Integrated authentication, payments, and OpenAPI and GraphQL code generation for typed contracts.
+- Mentored 15+ engineers through the Toptal Mentor Network.
+
+Engagements in this period:
+
+- Fanatics — Trading Tower (2024, concurrent): React and Ant Design interfaces with charts, integrated with Go-based APIs.
+- EPAM Systems — Lead Software Engineer (2023 – 2025): Technical leadership as a Lead Software Engineer.
+- TaskRabbit — Mobile engineering (2020): React Native features, TypeScript migration, and Detox tests.
+- Google Fiber — Web (2017): Website redesign with Web Components and JavaScript.
+
+### Frontend Engineer — Aranda, Globant, GLM School
+
+**Period:** 01/2013 – 01/2016
+
+- Built frontends for Tribune Publishing, Bizagi, Gimnasio La Montaña, and Aranda Software with AngularJS, Angular 2, and Backbone.js.
+- Developed REST API services with Django and Python.
+<!-- /sync:timeline -->
 
 ## EPAM Systems — Lead Software Engineer
 
@@ -63,6 +111,8 @@ Spanish (native) and English (professional).
 Solutions architecture is a service Tito offers, through architecture reviews and system design. It is not a past job title and should not be described as one.
 
 ## Gametime — Senior Software Engineer (React Native)
+
+**Period:** 12/2025 – 10/2026, via Sombra. This role has ended.
 
 **Focus:** Mobile engineering, product growth, application reliability, and user experience.
 
@@ -140,6 +190,8 @@ These engagements illustrate Tito's experience adapting to different organizatio
 **Experience demonstrated:** Consulting, rapid onboarding, independent execution, technical adaptability, stakeholder communication, and long-term client collaboration.
 
 ## Fanatics — Trading Tower
+
+**Period:** 2024 (freelance, concurrent with EPAM Systems)
 
 **Focus:** Frontend engineering for a trading-oriented product experience.
 

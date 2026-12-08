@@ -23,6 +23,7 @@ export const siteConfig = {
   canonicalOrigin: "https://tito.website",
   email: "titoarturoagudelo@gmail.com",
   location: "Bogotá, Colombia",
+  calendly: { url: "https://calendly.com/titoarturoagudelo/30min" },
   resume: {
     url: "/docs/Tito-Agudelo-Resume.pdf",
     label: "Résumé (PDF)",

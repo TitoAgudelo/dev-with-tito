@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { experience, profile } from "../../../content/profile";
+import { experience } from "../../../content/career";
+import { profile } from "../../../content/profile";
 import CareerTimeline from "../content/CareerTimeline";
 import Container from "../foundation/Container";
 import Section from "../foundation/Section";

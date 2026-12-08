@@ -7,7 +7,7 @@ export interface AskTitoOpenDetail {
   readonly question?: string;
 }
 
-/** Every question here must be answerable from `knowledge/`. */
+/** Every question here must be answerable from `data/`. */
 export const SUGGESTED_QUESTIONS: Readonly<Record<Locale, readonly string[]>> = {
   en: [
     "Can Tito build a custom app for my business?",

@@ -22,7 +22,7 @@ async function sourceFiles(directory: string): Promise<string[]> {
 }
 
 async function publicSources(): Promise<{ file: string; text: string }[]> {
-  const directories = ["app", "content", "lib", "data", "knowledge"];
+  const directories = ["app", "content", "lib", "data"];
   const files = (await Promise.all(directories.map(sourceFiles))).flat();
   return Promise.all(files.map(async (file) => ({ file, text: await read(file) })));
 }

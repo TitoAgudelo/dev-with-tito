@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { experience } from "../../content/career";
 import { capabilities } from "../../content/expertise";
-import { experience, principles, profile, yearsExperience } from "../../content/profile";
+import { principles, profile, yearsExperience } from "../../content/profile";
 import { siteConfig } from "../../content/site";
 import { createPageMetadata } from "../../lib/metadata";
 import { personId } from "../../lib/structured-data";
@@ -11,6 +12,7 @@ import ContactCTA from "../components/content/ContactCTA";
 import JsonLd from "../components/content/JsonLd";
 import PageHero from "../components/content/PageHero";
 import ProfileActions from "../components/content/ProfileActions";
+import ProfilePhoto from "../components/content/ProfilePhoto";
 import Container from "../components/foundation/Container";
 import Section from "../components/foundation/Section";
 import SectionHeader from "../components/foundation/SectionHeader";
@@ -46,6 +48,7 @@ export default function AboutPage() {
         title="I lead with context, boundaries, and practical delivery."
         description={`${profile.shortBiography} Today I focus on the architecture and team practices that make ambitious product work easier to understand, ship, and operate.`}
       >
+        <ProfilePhoto />
         <ProfileActions />
       </PageHero>
 

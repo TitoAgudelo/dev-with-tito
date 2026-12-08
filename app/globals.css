@@ -1062,6 +1062,31 @@ select {
   color: var(--color-text-secondary);
 }
 
+.career-badge {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  border: var(--border-width-1) solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: 0.75em;
+}
+
+.career-entry .career-engagements {
+  padding-left: 0;
+  list-style: none;
+}
+
+.career-engagements span:not(.career-badge) {
+  display: block;
+}
+
+.profile-photo {
+  width: min(100%, 18rem);
+  height: auto;
+  border-radius: var(--space-2);
+}
+
 .career-entry ul {
   display: flex;
   margin: var(--space-2) 0 0;

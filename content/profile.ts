@@ -5,17 +5,6 @@ export interface MetricData {
   readonly qualification?: string;
 }
 
-export interface ExperienceEntry {
-  readonly id: string;
-  readonly period: string;
-  /** Omitted when the start year is not yet verified. */
-  readonly startDate?: string;
-  readonly endDate?: string;
-  readonly role: string;
-  readonly scope: string;
-  readonly highlights: readonly string[];
-}
-
 export interface Principle {
   readonly id: string;
   readonly title: string;
@@ -25,8 +14,21 @@ export interface Principle {
 /** Single source for the public experience claim. Change it here and every surface follows. */
 export const yearsExperience = "13+";
 
+export const currentRole = "Independent Senior Software Engineer — consulting & open to full-time roles";
+
+export interface ProfilePhotoSource {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+}
+
+// TODO(tito): add the portrait to public/ and set { src, width, height } here.
+const photo: ProfilePhotoSource | null = null;
+
 export const profile = {
   role: "Senior Software Engineer",
+  currentRole,
+  photo: photo as ProfilePhotoSource | null,
   positioning: "Systems-minded engineering across web, mobile, platform, and pragmatic AI.",
   summary:
     "I help teams turn complex product requirements into reliable software: clear interfaces, maintainable architecture, accessible experiences, and delivery systems that hold up beyond launch.",
@@ -60,63 +62,6 @@ export function getImpactMetrics(): readonly MetricData[] {
     },
   ];
 }
-
-export const experience: readonly ExperienceEntry[] = [
-  {
-    id: "gametime",
-    period: "Current",
-    role: "Senior Software Engineer, Gametime",
-    scope: "React Native engineering for a mobile-first ticket marketplace.",
-    highlights: [
-      "Work across mobile engineering, product growth, application reliability, and user experience.",
-    ],
-  },
-  {
-    id: "epam",
-    period: "2023 — 2025",
-    startDate: "2023",
-    endDate: "2025",
-    role: "Lead Software Engineer, EPAM Systems",
-    scope: "Technical leadership as a Lead Software Engineer.",
-    highlights: [],
-  },
-  {
-    id: "senior",
-    period: "2020 — 2024",
-    startDate: "2020",
-    endDate: "2024",
-    role: "Senior Full-Stack Engineer",
-    scope: "Web, React Native, API, and cloud delivery across consumer and enterprise products.",
-    highlights: [
-      "Worked across mobile-first commerce, real-time product flows, and complex operational interfaces.",
-      "Partnered with product, design, and engineering peers in distributed teams.",
-    ],
-  },
-  {
-    id: "software",
-    period: "2016 — 2020",
-    startDate: "2016",
-    endDate: "2020",
-    role: "Software Engineer",
-    scope: "Full-stack product development for marketplaces, commerce, and service integrations.",
-    highlights: [
-      "Built customer-facing workflows and the APIs and data boundaries supporting them.",
-      "Learned to treat reliability and operational clarity as product requirements.",
-    ],
-  },
-  {
-    id: "frontend",
-    period: "2012 — 2016",
-    startDate: "2012",
-    endDate: "2016",
-    role: "Frontend Developer",
-    scope: "Responsive web applications and the foundations of component-led UI development.",
-    highlights: [
-      "Developed a durable focus on semantic interfaces, responsive behavior, and user feedback.",
-      "Expanded from interface implementation into broader application architecture.",
-    ],
-  },
-];
 
 export const principles: readonly Principle[] = [
   {

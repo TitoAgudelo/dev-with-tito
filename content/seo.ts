@@ -3,7 +3,7 @@ import { profile, yearsExperience } from "./profile";
 export const seo = {
   title: `Tito Agudelo — ${profile.role} | React Native, AI & Solutions Architecture`,
   description:
-    "Senior software engineer and AI engineer Tito Agudelo builds React Native and AI products (Gametime, Fanatics, TaskRabbit). Solutions architecture consulting.",
+    "Tito Agudelo is an independent senior software engineer building React Native and AI products, with past work at Gametime, Fanatics, and TaskRabbit. Remote.",
   keywords: [
     "Tito Agudelo",
     "Software Engineer",
@@ -40,6 +40,4 @@ export const seo = {
     "Solutions Architecture",
     "Mobile Architecture",
   ],
-  // TODO(tito): add the real photo at public/tito.jpg. This path 404s until then.
-  portraitPath: "/tito.jpg",
 } as const;

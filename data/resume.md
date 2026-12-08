@@ -46,17 +46,51 @@ LLM API integration, prompt engineering, Gemini embeddings, RAG workflows, vecto
 
 ## Professional Experience
 
-### Senior Software Engineer — Gametime (React Native)
+<!-- sync:timeline -->
+### Independent Senior Software Engineer — consulting & open to full-time roles
 
-**Current**
+**Period:** Current
 
-### Lead Software Engineer — EPAM Systems
+- Available for React Native, mobile architecture, AI product, and full-stack work.
 
-**2023–2025**
+### Senior Software Engineer — Gametime (via Sombra)
 
-### Independent Software Engineering Consultant — Toptal
+**Period:** 12/2025 – 10/2026
 
-**From 2016 (talent network and consulting history)**
+- Designed and led frontend and mobile architecture for core products with React, React Native, Astro, and Node.js.
+- Improved load and app startup times through code splitting, caching, and state management refactors.
+- Built Bitrise release pipelines, Statsig experimentation, and Braze messaging and deep linking.
+
+### MyAdmin — Agility Insurance
+
+**Period:** 03/2025 – Present (concurrent)
+
+- Role-based insurance portal built with Next.js, GraphQL, and Azure Pipelines.
+
+### Lead / Senior Software Engineer — Freelance — Toptal, BrainTrust, The X-Team, Truelogic, GlobeDesk
+
+**Period:** 01/2016 – 12/2025
+
+- Delivered web and mobile products with Nuxt, Next.js, React Native, and Node.js for enterprise and startup clients.
+- Integrated authentication, payments, and OpenAPI and GraphQL code generation for typed contracts.
+- Mentored 15+ engineers through the Toptal Mentor Network.
+
+Engagements in this period:
+
+- Fanatics — Trading Tower (2024, concurrent): React and Ant Design interfaces with charts, integrated with Go-based APIs.
+- EPAM Systems — Lead Software Engineer (2023 – 2025): Technical leadership as a Lead Software Engineer.
+- TaskRabbit — Mobile engineering (2020): React Native features, TypeScript migration, and Detox tests.
+- Google Fiber — Web (2017): Website redesign with Web Components and JavaScript.
+
+### Frontend Engineer — Aranda, Globant, GLM School
+
+**Period:** 01/2013 – 01/2016
+
+- Built frontends for Tribune Publishing, Bizagi, Gimnasio La Montaña, and Aranda Software with AngularJS, Angular 2, and Backbone.js.
+- Developed REST API services with Django and Python.
+<!-- /sync:timeline -->
+
+## Consulting Work
 
 Independent consulting across multiple client engagements and product environments. Work includes frontend and mobile engineering, full-stack development, API integration, e-commerce, content management systems, and cloud-connected applications.
 
