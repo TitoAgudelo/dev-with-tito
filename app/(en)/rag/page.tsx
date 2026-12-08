@@ -17,13 +17,16 @@ export const metadata: Metadata = createPageMetadata({
 export default function RAGPage() {
   return (
     <>
-      <div className="container-main relative">
-        <div className="mx-auto max-w-3xl">
-          <RAGHero />
-          <RAGAbout />
-          <RAGFocus />
-          <RAGExplainer />
-          <RAGDemo />
+      {/* The hero's decorative orbs reach past narrow screens; clip at the viewport edge. */}
+      <div className="overflow-x-clip">
+        <div className="container-main relative">
+          <div className="mx-auto max-w-3xl">
+            <RAGHero />
+            <RAGAbout />
+            <RAGFocus />
+            <RAGExplainer />
+            <RAGDemo />
+          </div>
         </div>
       </div>
       <ContactCTA

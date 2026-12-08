@@ -183,7 +183,7 @@ export default function AskTitoChat({
     <section className={`ask-console ask-console--${variant}`} aria-label={copy.conversationLabel}>
       {messages.length === 0 ? <SuggestedQuestions locale={locale} onSelect={(value) => void ask(value)} disabled={busy} /> : null}
       {messages.length > 0 ? (
-        <div className="ask-transcript" role="log" aria-live="polite" aria-relevant="additions text">
+        <div className="ask-transcript" tabIndex={0} role="log" aria-live="polite" aria-relevant="additions text">
           {messages.map((message) => <ChatMessage key={message.id} message={message} locale={locale} onNavigate={onNavigate} />)}
           <div ref={latestRef} aria-hidden="true" />
         </div>

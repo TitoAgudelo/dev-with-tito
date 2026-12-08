@@ -65,6 +65,19 @@ Separate pushed branches off `main`, merged by the owner: `chore/next-security-u
 orphaned files. Best match: on-topic 0.160–0.261, off-topic 0.434–0.509. No threshold chosen.
 The off-topic set is clearly unrelated; add near-miss questions before choosing one.
 
+## Phase 7 status
+
+Lighthouse (median of 3, this branch): accessibility, best practices and SEO 100 on all four
+pages, mobile and desktop; performance 99-100; CLS at most 0.07. On `main`, home accessibility
+was 96. Rerun with `npm run audit:site <url> <dir>` against a production server.
+
+Still open:
+- Contrast flag on a case study stage number at 768px, probably mid-crossfade; confirm.
+- Orbit labels reach past the screen edge at 375px (`/`); header CTA does at 768px on
+  `/es/soluciones`. Check visually.
+- Rerun the audit after the chat transcript focus fix, and run it on `main` for before numbers
+  with the final script.
+
 ## Working notes
 
 - After changing roles or dates run `npm run sync:data` and `npm run build:resume`.

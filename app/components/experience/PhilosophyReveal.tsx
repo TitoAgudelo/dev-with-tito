@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -16,7 +16,7 @@ export default function PhilosophyReveal() {
     if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const context = gsap.context(() => {
       const words = gsap.utils.toArray<HTMLElement>("[data-philosophy-word]", section);
-      gsap.fromTo(words, { opacity: 0.12, y: 16, filter: "blur(4px)" }, {
+      gsap.fromTo(words, { opacity: 0.5, y: 16, filter: "blur(4px)" }, {
         opacity: 1,
         y: 0,
         filter: "blur(0px)",
@@ -33,7 +33,9 @@ export default function PhilosophyReveal() {
       <div className="experience-container">
         <p className="experience-kicker">04 · Engineering philosophy</p>
         <h2 id="philosophy-title" className="philosophy-statement">
-          {statement.split(" ").map((word, index) => <span key={`${word}-${index}`} data-philosophy-word>{word}{" "}</span>)}
+          {statement.split(" ").map((word, index) => (
+            <Fragment key={`${word}-${index}`}><span data-philosophy-word>{word}</span>{" "}</Fragment>
+          ))}
         </h2>
         <p className="philosophy-note">Clear boundaries. Short feedback loops. Systems that make the right behavior the easy behavior.</p>
       </div>

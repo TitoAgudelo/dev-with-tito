@@ -108,7 +108,7 @@ export default function AskTitoLauncher() {
         data-lenis-prevent
         hidden={!open}
       >
-        <header className="ask-launcher__header">
+        <div className="ask-launcher__header">
           <div>
             <h2 id={titleId}>{copy.panelTitle}</h2>
             <p>{copy.panelSubtitle}</p>
@@ -119,7 +119,7 @@ export default function AskTitoLauncher() {
               <span aria-hidden="true">×</span>
             </button>
           </div>
-        </header>
+        </div>
         <div className="ask-launcher__body">
           {everOpened ? (
             <AskTitoChat

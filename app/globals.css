@@ -2135,7 +2135,7 @@ select {
 
 .impact-item small {
   margin-top: 0.35rem;
-  color: #d0cec9; /* ≥ 4.5:1 on #111111 even when the item is dimmed to 0.6 */
+  color: #d0cec9; /* ≥ 4.5:1 on #111111 even when the item is dimmed to 0.65 */
   font-size: 0.75rem;
 }
 
@@ -2788,7 +2788,16 @@ select {
   .playground-grid--progress {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
 
+/* Tablets: the wider list minimum would push the heading into it. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .impact-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
   .terminal-layout {
     grid-template-columns: minmax(0, 0.9fr) minmax(24rem, 1.1fr);
     align-items: center;
@@ -2829,6 +2838,11 @@ select {
 
   .case-story {
     min-height: auto;
+  }
+
+  /* Without the scroll timeline the four stages must read one after another. */
+  .case-story__stage {
+    grid-area: auto;
   }
 }
 
@@ -2973,7 +2987,7 @@ select {
 }
 
 .ask-suggestions button>span {
-  color: #6f6d68;
+  color: #85837f;
   font-family: var(--font-family-mono);
   font-size: 0.625rem;
 }
@@ -3006,7 +3020,7 @@ select {
 .ask-message__meta {
   display: flex;
   justify-content: space-between;
-  color: #817f7a;
+  color: #85837f;
   font-family: var(--font-family-mono);
   font-size: 0.625rem;
   letter-spacing: 0.1em;
@@ -3067,7 +3081,7 @@ select {
 }
 
 .ask-sources>span {
-  color: #777570;
+  color: #85837f;
   font-family: var(--font-family-mono);
   font-size: 0.625rem;
   letter-spacing: 0.1em;
@@ -3200,7 +3214,7 @@ select {
   margin-top: 0.75rem;
   justify-content: space-between;
   gap: 1rem;
-  color: #716f6a;
+  color: #85837f;
   font-family: var(--font-family-mono);
   font-size: 0.5625rem;
 }
