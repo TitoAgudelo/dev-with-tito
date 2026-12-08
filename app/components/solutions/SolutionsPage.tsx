@@ -23,6 +23,7 @@ export default function SolutionsPage({ locale }: { readonly locale: Locale }) {
             <p className="solutions-hero__lead">{copy.hero.lead}</p>
             <div className="solutions-actions">
               <a className="button-link button-link--primary" href="#solutions-contact">{copy.hero.primaryCta}</a>
+              <a className="btn-outline" href={siteConfig.calendly.url}>{copy.hero.bookCta}</a>
               <a className="btn-outline" href="#solutions-offers">{copy.hero.secondaryCta}</a>
               <Link
                 className="solutions-switch"
@@ -95,6 +96,7 @@ export default function SolutionsPage({ locale }: { readonly locale: Locale }) {
                 <li key={model.title}><h3>{model.title}</h3><p>{model.detail}</p></li>
               ))}
             </ul>
+            {copy.engagement.referencePrice ? <p>{copy.engagement.referencePrice}</p> : null}
           </div>
           <aside className="solutions-fit" aria-labelledby="solutions-fit-title">
             <h3 id="solutions-fit-title">{copy.engagement.fitTitle}</h3>

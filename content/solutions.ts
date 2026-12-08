@@ -26,6 +26,7 @@ export interface SolutionsCopy {
     readonly title: string;
     readonly lead: string;
     readonly primaryCta: string;
+    readonly bookCta: string;
     readonly secondaryCta: string;
     readonly switchLabel: string;
   };
@@ -45,6 +46,8 @@ export interface SolutionsCopy {
     readonly kicker: string;
     readonly title: string;
     readonly models: readonly SolutionModel[];
+    /** One line under the models; hidden while null. */
+    readonly referencePrice: string | null;
     readonly fitTitle: string;
     readonly fit: readonly string[];
   };
@@ -77,6 +80,7 @@ const en: SolutionsCopy = {
     title: "Software built around your business.",
     lead: "Mobile apps, web platforms, AI assistants and full-stack products — built, modernized or reviewed by one senior engineer who stays close to the work.",
     primaryCta: "Start a conversation",
+    bookCta: "Book a 30-min call",
     secondaryCta: "See what I build",
     switchLabel: "Ver en español",
   },
@@ -152,6 +156,8 @@ const en: SolutionsCopy = {
       { title: "Ongoing partnership", detail: "A senior engineer embedded for long-term product development — the kind of engagement I prefer." },
       { title: "Review & advisory", detail: "An architecture review or technical guidance for a team facing a hard decision." },
     ],
+    // TODO(tito): reference price, one line (amount, currency and unit).
+    referencePrice: null,
     fitTitle: "Who I work with",
     fit: [
       "Startups building their first product",
@@ -188,6 +194,7 @@ const es: SolutionsCopy = {
     title: "Software construido alrededor de tu negocio.",
     lead: "Construyo, modernizo y reviso apps móviles, plataformas web, asistentes de IA y productos full-stack, y me mantengo cerca del trabajo.",
     primaryCta: "Empecemos a conversar",
+    bookCta: "Agenda una llamada de 30 min",
     secondaryCta: "Mira lo que construyo",
     switchLabel: "View in English",
   },
@@ -263,6 +270,8 @@ const es: SolutionsCopy = {
       { title: "Colaboración continua", detail: "Me integro al desarrollo de tu producto a largo plazo, el tipo de colaboración que prefiero." },
       { title: "Revisión y asesoría", detail: "Una revisión de arquitectura o guía técnica para un equipo ante una decisión difícil." },
     ],
+    // TODO(tito): reference price, one line (amount, currency and unit).
+    referencePrice: null,
     fitTitle: "Con quién trabajo",
     fit: [
       "Startups que construyen su primer producto",
