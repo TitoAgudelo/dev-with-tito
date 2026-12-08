@@ -1,10 +1,12 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Tito Agudelo — Senior Software Engineer";
+import { profile } from "../content/profile";
+
+export const alt = `Tito Agudelo — ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const OG_SUBTITLE = "Senior Software Engineer · React Native · AI · Solutions Architecture";
+const OG_SUBTITLE = `${profile.role} · React Native · AI · Solutions Architecture`;
 
 export default function OpenGraphImage() {
   return new ImageResponse(

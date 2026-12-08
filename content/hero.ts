@@ -1,7 +1,7 @@
-import { yearsExperience } from "./profile";
+import { profile, yearsExperience } from "./profile";
 
 export const heroCopy = {
-  eyebrow: "Tito Agudelo · Senior Software Engineer · Bogotá / Remote",
+  eyebrow: `Tito Agudelo · ${profile.role} · Bogotá / Remote`,
   headline: ["Mobile & AI Products.", "Built To Scale."],
   lead:
     `Senior full-stack engineer with ${yearsExperience} years shipping mobile and web products with React Native, TypeScript and Node.js at Gametime, Fanatics and TaskRabbit. I design mobile architecture, build AI products, and help teams as a solutions architect.`,

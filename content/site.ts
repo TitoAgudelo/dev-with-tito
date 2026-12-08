@@ -24,7 +24,7 @@ export const siteConfig = {
   email: "titoarturoagudelo@gmail.com",
   location: "Bogotá, Colombia",
   resume: {
-    url: "/docs/Tito-Agudelo-Resume-2025.pdf",
+    url: "/docs/Tito-Agudelo-Resume.pdf",
     label: "Résumé (PDF)",
   },
   navigation: [

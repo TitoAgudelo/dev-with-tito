@@ -1,7 +1,7 @@
-import { yearsExperience } from "./profile";
+import { profile, yearsExperience } from "./profile";
 
 export const seo = {
-  title: "Tito Agudelo — Senior Software Engineer | React Native, AI & Solutions Architecture",
+  title: `Tito Agudelo — ${profile.role} | React Native, AI & Solutions Architecture`,
   description:
     "Senior software engineer and AI engineer Tito Agudelo builds React Native and AI products (Gametime, Fanatics, TaskRabbit). Solutions architecture consulting.",
   keywords: [

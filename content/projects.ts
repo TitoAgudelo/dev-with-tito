@@ -1,3 +1,5 @@
+import { profile } from "./profile";
+
 export type ProjectLifecycle = "draft" | "review" | "published" | "archived";
 
 export interface ProjectDecision {
@@ -34,6 +36,8 @@ export interface Project {
   readonly confidentialityNote: string;
   readonly featured: boolean;
   readonly lifecycle: ProjectLifecycle;
+  /** ISO date of the last visible change; feeds the sitemap. */
+  readonly updatedAt: string;
   readonly seo: {
     readonly title: string;
     readonly description: string;
@@ -52,7 +56,7 @@ export const projects: readonly Project[] = [
       "Product engineering for a React Native experience where inventory changes quickly and customers need confidence from discovery through checkout.",
     result:
       "Contributed to a clearer, more resilient mobile purchase experience for last-minute event discovery and checkout.",
-    role: "Senior product engineer",
+    role: profile.role,
     timeframe: "Public portfolio summary",
     platforms: ["Mobile", "Backend", "Cloud"],
     technologies: ["React Native", "TypeScript", "Node.js", "Python", "AWS"],
@@ -107,6 +111,7 @@ export const projects: readonly Project[] = [
     confidentialityNote,
     featured: true,
     lifecycle: "published",
+    updatedAt: "2026-12-08",
     seo: {
       title: "Gametime Mobile Ticketing Case Study",
       description:
@@ -121,7 +126,7 @@ export const projects: readonly Project[] = [
       "Engineering across high-traffic commerce experiences where product discovery, inventory, and checkout must remain useful during demand spikes.",
     result:
       "Supported dependable customer-facing commerce flows across major sports properties and high-attention moments.",
-    role: "Full-stack product engineer",
+    role: profile.role,
     timeframe: "Public portfolio summary",
     platforms: ["Web", "Backend", "Platform"],
     technologies: ["React", "TypeScript", "Node.js", "Microservices", "AWS", "Kubernetes"],
@@ -176,6 +181,7 @@ export const projects: readonly Project[] = [
     confidentialityNote,
     featured: true,
     lifecycle: "published",
+    updatedAt: "2026-12-08",
     seo: {
       title: "Fanatics Peak Commerce Case Study",
       description:
@@ -190,7 +196,7 @@ export const projects: readonly Project[] = [
       "Marketplace product work spanning customer and provider workflows, real-time communication, and payment-adjacent integration boundaries.",
     result:
       "Contributed to scalable marketplace experiences that connected customers with local service providers.",
-    role: "Full-stack product engineer",
+    role: profile.role,
     timeframe: "Public portfolio summary",
     platforms: ["Web", "Backend", "Cloud"],
     technologies: ["React", "Ruby on Rails", "PostgreSQL", "Redis", "AWS"],
@@ -245,6 +251,7 @@ export const projects: readonly Project[] = [
     confidentialityNote,
     featured: true,
     lifecycle: "published",
+    updatedAt: "2026-12-08",
     seo: {
       title: "TaskRabbit Marketplace Case Study",
       description:

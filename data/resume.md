@@ -99,7 +99,7 @@ His approach emphasizes clear ownership, stable interfaces, incremental delivery
 
 Tito has explored and implemented AI-powered product capabilities, including LLM integrations, prompt design, embeddings, and retrieval-based knowledge experiences.
 
-His Ask Tito AI project uses Gemini embeddings and Supabase with PostgreSQL and pgvector to retrieve career-specific information for grounded responses. This independent project demonstrates practical RAG implementation and should be distinguished from client or employer projects.
+His Ask Tito project uses Gemini embeddings and Supabase with PostgreSQL and pgvector to retrieve career-specific information for grounded responses. This independent project demonstrates practical RAG implementation and should be distinguished from client or employer projects.
 
 ## Career Timeline
 

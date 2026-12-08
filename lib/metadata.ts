@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { profile } from "../content/profile";
 import { seo } from "../content/seo";
 import { siteConfig } from "../content/site";
 
@@ -8,7 +9,7 @@ const openGraphImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Tito Agudelo — Senior Software Engineer",
+  alt: `${siteConfig.name} — ${profile.role}`,
 } as const;
 
 /**

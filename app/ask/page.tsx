@@ -8,7 +8,7 @@ const AskTitoChat = dynamic(() => import("../components/ask-tito/AskTitoChat"), 
 });
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Ask Tito AI — Career Assistant",
+  title: "Ask Tito — Career Assistant",
   description: "Ask grounded questions about Tito Agudelo's experience, projects, architecture work, technical leadership, and AI systems.",
   path: "/ask",
 });
@@ -25,7 +25,7 @@ export default function AskTitoPage() {
       </header>
       <div className="experience-container ask-page__content">
         <AskTitoChat />
-        <aside className="ask-disclosure" aria-label="How Ask Tito AI works">
+        <aside className="ask-disclosure" aria-label="How Ask Tito works">
           <span>Retrieval path</span>
           <ol>
             <li>Question embedding</li><li>Chroma search</li><li>Top-five context</li><li>Grounded Qwen response</li>

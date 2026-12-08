@@ -57,9 +57,9 @@ Tito approaches AI as both a product-design and reliability challenge. Probabili
 
 His AI-related work includes exploring and implementing LLM-powered product capabilities, designing prompts, integrating AI APIs, and developing retrieval-based experiences.
 
-### Ask Tito AI
+### Ask Tito
 
-Ask Tito AI is a career-specific retrieval-augmented generation (RAG) assistant designed to answer questions about Tito's professional background, skills, projects, and engineering experience.
+Ask Tito is a career-specific retrieval-augmented generation (RAG) assistant designed to answer questions about Tito's professional background, skills, projects, and engineering experience.
 
 Its current retrieval architecture uses Google Gemini embeddings and Supabase with PostgreSQL and pgvector. Retrieved career information provides context for answer generation through an LLM provider.
 
@@ -69,7 +69,7 @@ The system is designed to ground answers in documented professional information 
 
 The public RAG Lab is an educational project focused on understanding and demonstrating retrieval workflows, knowledge representation, and grounded AI responses.
 
-It should be treated as a separate project from Ask Tito AI. Details about its implementation should be described independently rather than assumed to match Ask Tito AI's current technology stack.
+It should be treated as a separate project from Ask Tito. Details about its implementation should be described independently rather than assumed to match Ask Tito's current technology stack.
 
 Neither project should be presented as proof of undisclosed AI systems built for an employer or client.
 
