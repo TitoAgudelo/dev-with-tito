@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
         destination: "/docs/Tito-Agudelo-Resume.pdf",
         permanent: true,
       },
+      {
+        source: "/work/fanatics-peak-commerce",
+        destination: "/work/fanatics-trading-tower",
+        permanent: true,
+      },
+      {
+        source: "/work/taskrabbit-marketplace",
+        destination: "/work/taskrabbit-react-native",
+        permanent: true,
+      },
     ];
   },
 };

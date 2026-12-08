@@ -18,6 +18,8 @@ Separate pushed branches off `main`, merged by the owner: `chore/next-security-u
 
 ## Owner decisions
 
+- Case study URLs are `/work/fanatics-trading-tower` and `/work/taskrabbit-react-native`, with
+  permanent redirects from the old slugs.
 - Gametime: 12/2025 – 10/2026, via Sombra.
 - Current role: "Independent — direct engagements and Toptal".
 - Fanatics: 2024, concurrent, listed before EPAM.

@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+import sitemap from "../app/sitemap";
 import { projects } from "../content/projects";
 import { visibleMetrics } from "../lib/case-metrics";
+import nextConfig from "../next.config";
 
 const read = (relative: string) => readFile(new URL(`../${relative}`, import.meta.url), "utf8");
 const [gametime, fanatics, taskrabbit] = projects;
@@ -36,4 +38,15 @@ test("each case has a described diagram, a team slot and a Solutions link", asyn
   for (const project of projects) assert.ok(project.diagram.label.length > 60, project.slug);
   assert.match(await read("app/components/work/ArchitectureDiagram.tsx"), /role="img"[\s\S]*aria-label=\{diagram\.label\}/);
   assert.match(await read("app/(en)/work/[slug]/page.tsx"), /secondary=\{\{ href: "\/solutions"/);
+});
+
+test("renamed case study URLs redirect permanently to published pages", async () => {
+  const redirects = (await nextConfig.redirects?.()) ?? [];
+  const published = sitemap().map(({ url }) => new URL(url).pathname);
+  for (const old of ["/work/fanatics-peak-commerce", "/work/taskrabbit-marketplace"]) {
+    const redirect = redirects.find(({ source }) => source === old);
+    assert.equal(redirect && "permanent" in redirect && redirect.permanent, true, old);
+    assert.ok(published.includes(redirect!.destination), old);
+    assert.ok(!published.includes(old), old);
+  }
 });

@@ -14,7 +14,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Keep product interfaces coherent as teams, routes, data sources, and release pressure grow.",
     approach: "Define stable composition boundaries, server/client ownership, typed contracts, and a design system that makes the correct path easy to reuse.",
     technologies: ["Next.js", "React", "Design systems", "Server Components", "GraphQL"],
-    relatedProjectSlugs: ["fanatics-peak-commerce"],
+    relatedProjectSlugs: ["fanatics-trading-tower"],
   },
   {
     id: "react",
@@ -22,7 +22,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Build interactive product surfaces without allowing local state and dependencies to become system-wide complexity.",
     approach: "Use semantic component boundaries, explicit state models, server rendering by default, and focused client islands where interaction requires them.",
     technologies: ["React", "Next.js", "React Query", "Component architecture"],
-    relatedProjectSlugs: ["fanatics-peak-commerce"],
+    relatedProjectSlugs: ["fanatics-trading-tower"],
   },
   {
     id: "react-native",
@@ -30,7 +30,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Deliver dependable mobile product journeys across changing network, inventory, and device conditions.",
     approach: "Model user and request states explicitly, protect critical paths, and share contracts without forcing web-shaped abstractions onto mobile UX.",
     technologies: ["React Native", "Mobile architecture", "Native integration", "API contracts"],
-    relatedProjectSlugs: ["gametime-mobile-ticketing", "taskrabbit-marketplace"],
+    relatedProjectSlugs: ["gametime-mobile-ticketing", "taskrabbit-react-native"],
   },
   {
     id: "typescript",
@@ -38,7 +38,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Make changing system assumptions visible before they become production defects.",
     approach: "Use TypeScript at boundaries, discriminated states, narrow domain types, and runtime validation wherever untrusted data enters the system.",
     technologies: ["TypeScript", "Runtime validation", "API schemas", "Code generation"],
-    relatedProjectSlugs: ["gametime-mobile-ticketing", "fanatics-peak-commerce", "taskrabbit-marketplace"],
+    relatedProjectSlugs: ["gametime-mobile-ticketing", "fanatics-trading-tower", "taskrabbit-react-native"],
   },
   {
     id: "performance",
@@ -62,7 +62,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Give teams fast evidence that critical behavior still works as architecture and product requirements evolve.",
     approach: "Test domain rules close to the code, component contracts at interaction boundaries, and a small set of valuable journeys in real browsers.",
     technologies: ["Node test runner", "Testing Library", "Playwright", "Contract tests", "CI"],
-    relatedProjectSlugs: ["gametime-mobile-ticketing", "taskrabbit-marketplace"],
+    relatedProjectSlugs: ["gametime-mobile-ticketing", "taskrabbit-react-native"],
   },
   {
     id: "ai-assisted-engineering",
@@ -78,7 +78,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Let content teams publish safely without coupling every editorial change to application code or weakening performance and SEO.",
     approach: "Model structured content, validate lifecycle and references, separate editorial data from presentation, and make preview and publication rules explicit.",
     technologies: ["Headless CMS", "Structured content", "Content APIs", "Preview workflows", "SEO metadata"],
-    relatedProjectSlugs: ["fanatics-peak-commerce"],
+    relatedProjectSlugs: ["fanatics-trading-tower"],
   },
 ];
 

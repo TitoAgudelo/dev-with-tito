@@ -48,11 +48,11 @@ test("the résumé lives at an undated path and the old link redirects to it", a
   assert.equal(siteConfig.resume.url, "/docs/Tito-Agudelo-Resume.pdf");
   await access(new URL(`public${siteConfig.resume.url}`, root));
   const redirects = await nextConfig.redirects?.();
-  assert.deepEqual(redirects, [{
+  assert.deepEqual(redirects?.find(({ source }) => source === "/docs/Tito-Agudelo-Resume-2025.pdf"), {
     source: "/docs/Tito-Agudelo-Resume-2025.pdf",
     destination: siteConfig.resume.url,
     permanent: true,
-  }]);
+  });
   const linking = (await sourceFiles("app")).concat(await sourceFiles("content"));
   for (const file of linking) assert.doesNotMatch(await read(file), /Resume-2025/, file);
 });

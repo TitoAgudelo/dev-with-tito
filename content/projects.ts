@@ -115,7 +115,7 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    slug: "fanatics-peak-commerce",
+    slug: "fanatics-trading-tower",
     title: "Data-heavy interfaces for Trading Tower",
     organization: "Fanatics",
     summary: "Frontend engineering for Trading Tower: React and Ant Design interfaces with interactive charts, integrated with Go-based APIs.",
@@ -168,7 +168,7 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    slug: "taskrabbit-marketplace",
+    slug: "taskrabbit-react-native",
     title: "Moving a live React Native app to TypeScript",
     organization: "TaskRabbit",
     summary: "Mobile engineering on an established React Native app: product features, a JavaScript-to-TypeScript migration, and automated tests with Jest and Detox.",
