@@ -49,8 +49,7 @@ Separate pushed branches off `main`, merged by the owner: `chore/next-security-u
 
 ## Remaining, in this order (owner decision, 2026-12-08)
 
-1. **Phase 7:** Lighthouse, axe, reduced motion, screenshots and console errors. The "before"
-   scores come from `main`.
+1. Phase 7: done.
 2. The owner merges the privacy and Next.js PRs; then merge `main` into
    `chore/site-audit-fixes` and resolve the lockfile.
 3. Rebuild the Ask Tito index (**ask first**).
@@ -65,18 +64,24 @@ Separate pushed branches off `main`, merged by the owner: `chore/next-security-u
 orphaned files. Best match: on-topic 0.160–0.261, off-topic 0.434–0.509. No threshold chosen.
 The off-topic set is clearly unrelated; add near-miss questions before choosing one.
 
-## Phase 7 status
+## Phase 7 results (`862edd7`, `20b21a5`)
 
-Lighthouse (median of 3, this branch): accessibility, best practices and SEO 100 on all four
-pages, mobile and desktop; performance 99-100; CLS at most 0.07. On `main`, home accessibility
-was 96. Rerun with `npm run audit:site <url> <dir>` against a production server.
+Lighthouse, median of 3, four pages, mobile and desktop:
 
-Still open:
-- Contrast flag on a case study stage number at 768px, probably mid-crossfade; confirm.
-- Orbit labels reach past the screen edge at 375px (`/`); header CTA does at 768px on
-  `/es/soluciones`. Check visually.
-- Rerun the audit after the chat transcript focus fix, and run it on `main` for before numbers
-  with the final script.
+| | `main` | this branch |
+|---|---|---|
+| Performance | 100 | 99-100 |
+| Accessibility | 96 home, 100 others | 100 |
+| Best practices, SEO | 100 | 100 |
+| Mobile LCP | 0.90 s | 1.05 s |
+| Mobile CLS (`/about`) | 0.042 | 0.07 |
+
+axe, same script on both, page/viewport runs with a finding: serious contrast 17 to 1, other
+serious 1 to 0, moderate 20 to 0. `/rag` no longer scrolls sideways. The 404s the script reports
+on `main` are the two case study URLs renamed on this branch.
+
+Left as is: the one contrast flag is a case study stage number caught mid-fade, so
+`npm run audit:site` still exits 1. Home headings wider than their box do not collide.
 
 ## Working notes
 
