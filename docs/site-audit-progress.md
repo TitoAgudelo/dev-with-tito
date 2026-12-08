@@ -13,6 +13,7 @@ Branch: `chore/site-audit-fixes`. Last updated 2026-12-08.
 | Follow-ups: Toptal ongoing, chat kept across reloads, "EN" badges | `392aaca` |
 | Phase 4: case studies rewritten, metrics, diagrams, Solutions CTA | `5b8fd3c` |
 | Case study URLs renamed, with redirects | `aac3602` |
+| Phase 5: live AI demos featured, "In progress" cards, Ask Tito mini case | `9718124` |
 
 Separate pushed branches off `main`, merged by the owner: `chore/next-security-upgrade`
 (`b2616f1`, merge first) and `fix/resume-privacy` (`55ec55d`, merge second).
@@ -43,7 +44,6 @@ Separate pushed branches off `main`, merged by the owner: `chore/next-security-u
 
 ## Remaining
 
-- **Phase 5:** AI cards marked "In progress", and the Ask Tito mini case on `/expertise`.
 - **Phase 6:** reference price (TODO) and the 30-minute Calendly buttons.
 - **Phase 7:** Lighthouse, axe, reduced motion, screenshots and console errors. The "before"
   scores need to come from `main`.
@@ -53,4 +53,8 @@ Separate pushed branches off `main`, merged by the owner: `chore/next-security-u
 ## Working notes
 
 - After changing roles or dates run `npm run sync:data` and `npm run build:resume`.
+- To check: whether `match_career_documents` (SQL is not in the repo) applies a relevance
+  threshold, and `lib/gemini-embeddings.ts` embeds questions as `RETRIEVAL_DOCUMENT`
+  instead of `RETRIEVAL_QUERY`.
+- Owner still to review the Ask Tito mini case in `content/expertise.ts`.
 - Owner still to review the case study constraints, decisions, trade-offs and lessons.
