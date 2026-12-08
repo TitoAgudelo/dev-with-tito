@@ -65,10 +65,13 @@ const SPANISH_HREFS: Readonly<Record<string, string>> = {
   contact: `${SOLUTIONS_PATHS.es}#solutions-contact`,
 };
 
+const ENGLISH_ONLY: ReadonlySet<string> = new Set(["work", "expertise", "about"]);
+
 export function shellNavigation(locale: Locale): readonly NavigationItem[] {
   return publishedNavigation.map((item) => ({
     ...item,
     label: SHELL_COPY[locale].nav[item.id] ?? item.label,
     href: locale === "es" ? SPANISH_HREFS[item.id] ?? item.href : item.href,
+    englishOnly: locale === "es" && ENGLISH_ONLY.has(item.id),
   }));
 }

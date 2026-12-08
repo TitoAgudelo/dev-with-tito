@@ -14,7 +14,7 @@ export interface Principle {
 /** Single source for the public experience claim. Change it here and every surface follows. */
 export const yearsExperience = "13+";
 
-export const currentRole = "Independent Senior Software Engineer — consulting & open to full-time roles";
+export const currentRole = "Independent — direct engagements and Toptal";
 
 export interface ProfilePhotoSource {
   readonly src: string;

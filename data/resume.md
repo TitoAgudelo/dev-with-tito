@@ -47,7 +47,7 @@ LLM API integration, prompt engineering, Gemini embeddings, RAG workflows, vecto
 ## Professional Experience
 
 <!-- sync:timeline -->
-### Independent Senior Software Engineer — consulting & open to full-time roles
+### Independent — direct engagements and Toptal
 
 **Period:** Current
 

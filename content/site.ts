@@ -9,6 +9,8 @@ export interface NavigationItem {
   readonly match: NavigationMatch;
   readonly priority: NavigationPriority;
   readonly status: PublicationStatus;
+  /** Set on Spanish menus for pages that only exist in English. */
+  readonly englishOnly?: boolean;
 }
 
 export interface SocialProfile {

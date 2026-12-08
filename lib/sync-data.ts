@@ -36,7 +36,7 @@ function renderTimeline(): string {
 function renderCurrentRole(): string {
   const latest = experience.find((entry) => entry.end && !entry.concurrent);
   if (!latest) throw new Error("The timeline has no completed role");
-  return `Tito's current role is: ${profile.currentRole}. His most recent role was ${latest.role} at ${latest.organization}, ${formatPeriod(latest)}. That role has ended.`;
+  return `Tito's current role is: ${profile.currentRole}. He is still active with Toptal: he has freelanced through Toptal since 2016, and that is ongoing. The timeline's 01/2016 – 12/2025 freelance entry is his past freelance history. His most recent role was ${latest.role} at ${latest.organization}, ${formatPeriod(latest)}. That role has ended.`;
 }
 
 export function syncedBlocks(): readonly SyncedBlock[] {

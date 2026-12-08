@@ -4,6 +4,7 @@ import { SHELL_COPY, shellNavigation } from "../../../content/shell";
 import { siteConfig } from "../../../content/site";
 import type { Locale } from "../../../lib/i18n";
 import Container from "../foundation/Container";
+import EnglishBadge from "./EnglishBadge";
 import SiteLogo from "./SiteLogo";
 
 export default function SiteFooter({ locale }: { readonly locale: Locale }) {
@@ -18,7 +19,7 @@ export default function SiteFooter({ locale }: { readonly locale: Locale }) {
             <ul className="footer-links">
               {shellNavigation(locale).map((item) => (
                 <li key={item.id}>
-                  <Link href={item.href}>{item.label}</Link>
+                  <Link href={item.href}>{item.label}{item.englishOnly ? <EnglishBadge /> : null}</Link>
                 </li>
               ))}
               <li>

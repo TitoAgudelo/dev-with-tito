@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import type { NavigationItem } from "../../../content/site";
+import EnglishBadge from "./EnglishBadge";
 
 interface NavLinksProps {
   readonly items: readonly NavigationItem[];
@@ -36,6 +37,7 @@ export default function NavLinks({ items, presentation, onNavigate }: NavLinksPr
               onClick={onNavigate}
             >
               {item.label}
+              {item.englishOnly ? <EnglishBadge /> : null}
             </Link>
           </li>
         );

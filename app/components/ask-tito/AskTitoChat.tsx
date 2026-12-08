@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
 import { ASK_TITO_COPY } from "../../../content/ask-tito";
+import { loadTranscript, saveTranscript } from "../../../lib/chat-storage";
 import type { Locale } from "../../../lib/i18n";
 import type { AskTitoMessage, AskTitoSource, AskTitoStreamEvent } from "../../../types/ask-tito";
 import ChatMessage from "./ChatMessage";
@@ -56,6 +57,19 @@ export default function AskTitoChat({
   const latestRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => () => abortRef.current?.abort(), []);
+
+  // Restored after mount so server and client markup match.
+  useEffect(() => {
+    const stored = loadTranscript(() => window.sessionStorage);
+    setMessages((current) => [
+      ...stored.filter((item) => !current.some((message) => message.id === item.id)),
+      ...current,
+    ]);
+  }, []);
+
+  useEffect(() => {
+    if (!busy && messages.length > 0) saveTranscript(() => window.sessionStorage, messages);
+  }, [busy, messages]);
 
   useEffect(() => {
     if (messages.length === 0) return;

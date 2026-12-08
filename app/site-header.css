@@ -323,3 +323,12 @@ body:has(.experience-hero) .site-header:not([data-theme]) {
     opacity: 1;
   }
 }
+
+.english-badge {
+  margin-left: 0.25rem;
+  padding: 0 0.25rem;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  font-size: 0.625rem;
+  vertical-align: super;
+}

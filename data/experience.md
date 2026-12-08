@@ -35,13 +35,13 @@ When asked why Tito has worked with several companies or why his employment date
 ## Current Role
 
 <!-- sync:current-role -->
-Tito's current role is: Independent Senior Software Engineer — consulting & open to full-time roles. His most recent role was Senior Software Engineer at Gametime (via Sombra), 12/2025 – 10/2026. That role has ended.
+Tito's current role is: Independent — direct engagements and Toptal. He is still active with Toptal: he has freelanced through Toptal since 2016, and that is ongoing. The timeline's 01/2016 – 12/2025 freelance entry is his past freelance history. His most recent role was Senior Software Engineer at Gametime (via Sombra), 12/2025 – 10/2026. That role has ended.
 <!-- /sync:current-role -->
 
 ## Career Timeline
 
 <!-- sync:timeline -->
-### Independent Senior Software Engineer — consulting & open to full-time roles
+### Independent — direct engagements and Toptal
 
 **Period:** Current
 
