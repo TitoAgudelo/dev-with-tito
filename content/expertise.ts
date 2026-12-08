@@ -1,3 +1,9 @@
+export interface CapabilityMiniCase {
+  readonly title: string;
+  readonly points: readonly { readonly label: string; readonly detail: string }[];
+  readonly links: readonly { readonly label: string; readonly href: string }[];
+}
+
 export interface Capability {
   readonly id: string;
   readonly name: string;
@@ -5,6 +11,7 @@ export interface Capability {
   readonly approach: string;
   readonly technologies: readonly string[];
   readonly relatedProjectSlugs: readonly string[];
+  readonly miniCase?: CapabilityMiniCase;
 }
 
 export const capabilities: readonly Capability[] = [
@@ -71,6 +78,31 @@ export const capabilities: readonly Capability[] = [
     approach: "Give agents bounded context and acceptance criteria, keep deterministic checks authoritative, and require human ownership at product and production boundaries.",
     technologies: ["Coding agents", "RAG patterns", "OpenAI APIs", "AWS Bedrock", "Workflow automation"],
     relatedProjectSlugs: [],
+    miniCase: {
+      title: "Mini case: Ask Tito, the assistant on this site",
+      points: [
+        {
+          label: "Architecture",
+          detail: "A Next.js route embeds the question with Gemini (768 dimensions), searches Supabase pgvector, and streams the answer from a model served through OpenRouter.",
+        },
+        {
+          label: "Retrieval",
+          detail: "The five closest passages from my career documents become the only context, and they are returned as sources with the answer.",
+        },
+        {
+          label: "Guardrails",
+          detail: "Questions are capped at 500 characters and checked for scope and prompt injection before any model call. The model is instructed to say it has no information when that context does not cover the question, and never to invent experience or metrics.",
+        },
+        {
+          label: "Limits",
+          detail: "The scope and injection checks are keyword and pattern based, and the limit of 10 questions a minute per visitor IP is counted separately on each server instance. They reduce misuse; they do not rule it out.",
+        },
+      ],
+      links: [
+        { label: "Try Ask Tito", href: "/ask" },
+        { label: "See a separate, deterministic retrieval demo in the RAG Lab", href: "/rag" },
+      ],
+    },
   },
   {
     id: "cms-content-systems",

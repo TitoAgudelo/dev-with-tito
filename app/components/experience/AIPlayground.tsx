@@ -3,20 +3,7 @@
 import Link from "next/link";
 import type { PointerEvent } from "react";
 
-interface PlaygroundDemo {
-  readonly id: string;
-  readonly title: string;
-  readonly status: string;
-  readonly detail: string;
-  readonly href?: string;
-}
-
-const demos: readonly PlaygroundDemo[] = [
-  { id: "rag", title: "Ask Tito", status: "Live", detail: "Career-grounded retrieval with source-attributed responses.", href: "/ask" },
-  { id: "agents", title: "Agents", status: "Architecture ready", detail: "Bounded tools, observable handoffs, human approval." },
-  { id: "voice", title: "Voice AI", status: "Architecture ready", detail: "Realtime turn-taking designed around interruption." },
-  { id: "workflows", title: "Workflows", status: "Architecture ready", detail: "Typed, recoverable automation across systems." },
-];
+import { liveDemos, upcomingDemos, type PlaygroundDemo } from "../../../content/ai-playground";
 
 function handleTilt(event: PointerEvent<HTMLElement>) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -32,6 +19,18 @@ function resetTilt(event: PointerEvent<HTMLElement>) {
   event.currentTarget.style.setProperty("--tilt-y", "0deg");
 }
 
+function CardContent({ demo, position }: { readonly demo: PlaygroundDemo; readonly position: number }) {
+  return (
+    <>
+      <span className="playground-card__index">0{position}</span>
+      {demo.href ? <span className="playground-card__signal" aria-hidden="true" /> : null}
+      <h3>{demo.title}</h3>
+      <p>{demo.detail}</p>
+      <small>{demo.status}</small>
+    </>
+  );
+}
+
 export default function AIPlayground() {
   return (
     <section className="playground-section" data-nav-theme="light" aria-labelledby="playground-title">
@@ -41,14 +40,18 @@ export default function AIPlayground() {
           <p>Small, inspectable demonstrations—not vague claims about intelligence.</p>
         </header>
         <div className="playground-grid">
-          {demos.map((demo, index) => {
-            const content = <><span className="playground-card__index">0{index + 1}</span><span className="playground-card__signal" aria-hidden="true" /><h3>{demo.title}</h3><p>{demo.detail}</p><small>{demo.status}</small></>;
-            return demo.href ? (
-              <Link key={demo.id} href={demo.href} className="playground-card" onPointerMove={handleTilt} onPointerLeave={resetTilt}>{content}</Link>
-            ) : (
-              <article key={demo.id} className="playground-card" onPointerMove={handleTilt} onPointerLeave={resetTilt}>{content}</article>
-            );
-          })}
+          {liveDemos.map((demo, index) => (
+            <Link key={demo.id} href={demo.href} className="playground-card" onPointerMove={handleTilt} onPointerLeave={resetTilt}>
+              <CardContent demo={demo} position={index + 1} />
+            </Link>
+          ))}
+        </div>
+        <div className="playground-grid playground-grid--progress">
+          {upcomingDemos.map((demo, index) => (
+            <article key={demo.id} className="playground-card playground-card--progress">
+              <CardContent demo={demo} position={liveDemos.length + index + 1} />
+            </article>
+          ))}
         </div>
       </div>
     </section>

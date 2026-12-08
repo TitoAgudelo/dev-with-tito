@@ -1405,6 +1405,28 @@ select {
   list-style: none;
 }
 
+.capability-group__evidence h4 {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.capability-group__evidence dl {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.capability-group__evidence dt {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.capability-group__evidence dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
 .capability-group__evidence a {
   color: var(--color-accent-strong);
   text-decoration: underline;
@@ -2509,6 +2531,35 @@ select {
   text-transform: uppercase;
 }
 
+.playground-grid--progress {
+  margin-top: 1rem;
+}
+
+.playground-card--progress {
+  min-height: 12rem;
+  border-style: dashed;
+  background: transparent;
+  transform: none;
+  will-change: auto;
+}
+
+.playground-card--progress:hover {
+  box-shadow: none;
+}
+
+.playground-card--progress h3 {
+  font-size: var(--font-size-h3);
+}
+
+.playground-card--progress p {
+  font-size: 0.875rem;
+}
+
+.playground-card--progress .playground-card__index,
+.playground-card--progress small {
+  color: var(--color-text-secondary);
+}
+
 .terminal-section {
   padding-block: clamp(7rem, 16vw, 13rem);
   background: #111111;
@@ -2732,6 +2783,10 @@ select {
 
   .playground-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .playground-grid--progress {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .terminal-layout {
