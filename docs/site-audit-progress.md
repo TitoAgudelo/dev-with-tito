@@ -35,6 +35,7 @@ Separate pushed branches off `main`, merged by the owner: `chore/next-security-u
   "Agenda una llamada de 30 min".
 - Do not merge into `main` until the case studies are rewritten and the Ask Tito index is rebuilt.
 - Ask before reindexing Ask Tito in Supabase, and only after all content phases are done.
+- `match_career_documents` may be restricted to `service_role`.
 - AI case: use Ask Tito itself (architecture, retrieval, guardrails). Do not describe MyAdmin's AI search.
 
 ## Open `TODO(tito)`
@@ -46,15 +47,23 @@ Separate pushed branches off `main`, merged by the owner: `chore/next-security-u
 | Photo | `content/profile.ts` |
 | Reference price (EN and ES) | `content/solutions.ts` |
 
-## Remaining
+## Remaining, in this order (owner decision, 2026-12-08)
 
-- **Retrieval threshold:** run `npm run probe:distances` (needs the owner's OK), pick a value,
-  then apply `supabase/migrations/20261208000100_*` and pass `max_distance` from `lib/rag.ts`.
-  Not applied yet. Do not run `supabase db push` before then: it would apply it.
-- **Phase 7:** Lighthouse, axe, reduced motion, screenshots and console errors. The "before"
-  scores need to come from `main`.
-- **Wrap-up:** merge `main` after the two PRs (expect a lockfile conflict), rebuild Ask Tito's
-  index with the owner's OK, and draft the PR description.
+1. **Phase 7:** Lighthouse, axe, reduced motion, screenshots and console errors. The "before"
+   scores come from `main`.
+2. The owner merges the privacy and Next.js PRs; then merge `main` into
+   `chore/site-audit-fixes` and resolve the lockfile.
+3. Rebuild the Ask Tito index (**ask first**).
+4. Rerun `npm run probe:distances` and propose a threshold.
+5. Apply `supabase/migrations/20261208000100_*` and pass that threshold as `max_distance` from
+   `lib/rag.ts` (**ask first**). Do not run `supabase db push` before this: it would apply it.
+6. Push and draft the PR description.
+
+## Distance probe before reindexing (provisional)
+
+181 indexed rows, all `gemini-embedding-001`; 30 no longer match `data/` (190 chunks now); no
+orphaned files. Best match: on-topic 0.160–0.261, off-topic 0.434–0.509. No threshold chosen.
+The off-topic set is clearly unrelated; add near-miss questions before choosing one.
 
 ## Working notes
 
