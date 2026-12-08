@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { SOLUTIONS_COPY } from "../../../content/solutions";
-import { SOLUTIONS_PATHS } from "../../../lib/i18n";
-import { createPageMetadata } from "../../../lib/metadata";
-import SolutionsPage from "../../components/solutions/SolutionsPage";
+import { SOLUTIONS_COPY } from "../../../../content/solutions";
+import { SOLUTIONS_PATHS } from "../../../../lib/i18n";
+import { createPageMetadata } from "../../../../lib/metadata";
+import SolutionsPage from "../../../components/solutions/SolutionsPage";
 
 const { meta } = SOLUTIONS_COPY.es;
 

@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getNextProject, getPublishedProject, publishedProjects } from "../../../content/projects";
-import { siteConfig } from "../../../content/site";
-import { createPageMetadata } from "../../../lib/metadata";
-import ContactCTA from "../../components/content/ContactCTA";
-import JsonLd from "../../components/content/JsonLd";
-import Container from "../../components/foundation/Container";
-import CaseStudyHero from "../../components/work/CaseStudyHero";
-import CaseStudySection from "../../components/work/CaseStudySection";
-import DecisionRecord from "../../components/work/DecisionRecord";
+import { getNextProject, getPublishedProject, publishedProjects } from "../../../../content/projects";
+import { siteConfig } from "../../../../content/site";
+import { createPageMetadata } from "../../../../lib/metadata";
+import ContactCTA from "../../../components/content/ContactCTA";
+import JsonLd from "../../../components/content/JsonLd";
+import Container from "../../../components/foundation/Container";
+import CaseStudyHero from "../../../components/work/CaseStudyHero";
+import CaseStudySection from "../../../components/work/CaseStudySection";
+import DecisionRecord from "../../../components/work/DecisionRecord";
 
 interface CaseStudyPageProps {
   readonly params: Promise<{ slug: string }>;

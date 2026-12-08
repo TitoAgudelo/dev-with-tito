@@ -9,8 +9,8 @@ import {
   Lightbulb,
   FileText,
 } from "lucide-react";
-import { useRAG } from "../../../hooks/useRAG";
-import type { RAGSource } from "../../../types/rag";
+import { useRAG } from "../../../../hooks/useRAG";
+import type { RAGSource } from "../../../../types/rag";
 
 const EXAMPLES: readonly string[] = [
   "What's your experience with React and Next.js?",

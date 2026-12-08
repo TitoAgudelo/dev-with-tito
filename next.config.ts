@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Two root layouts (en, es) need one document for URLs that match neither.
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       {

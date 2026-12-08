@@ -1,9 +1,14 @@
 import type { NavigationItem } from "../../../content/site";
 import NavLinks from "./NavLinks";
 
-export default function DesktopNav({ items }: { readonly items: readonly NavigationItem[] }) {
+interface DesktopNavProps {
+  readonly items: readonly NavigationItem[];
+  readonly label: string;
+}
+
+export default function DesktopNav({ items, label }: DesktopNavProps) {
   return (
-    <nav className="desktop-nav" aria-label="Primary">
+    <nav className="desktop-nav" aria-label={label}>
       <NavLinks items={items} presentation="desktop" />
     </nav>
   );

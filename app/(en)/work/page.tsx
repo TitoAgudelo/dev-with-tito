@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
-import { additionalWork, publishedProjects } from "../../content/projects";
-import { createPageMetadata } from "../../lib/metadata";
-import ContactCTA from "../components/content/ContactCTA";
-import PageHero from "../components/content/PageHero";
-import ProjectCard from "../components/content/ProjectCard";
-import TagList from "../components/content/TagList";
-import Container from "../components/foundation/Container";
-import Section from "../components/foundation/Section";
-import SectionHeader from "../components/foundation/SectionHeader";
+import { additionalWork, publishedProjects } from "../../../content/projects";
+import { createPageMetadata } from "../../../lib/metadata";
+import ContactCTA from "../../components/content/ContactCTA";
+import PageHero from "../../components/content/PageHero";
+import ProjectCard from "../../components/content/ProjectCard";
+import TagList from "../../components/content/TagList";
+import Container from "../../components/foundation/Container";
+import Section from "../../components/foundation/Section";
+import SectionHeader from "../../components/foundation/SectionHeader";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Software Engineering Work",

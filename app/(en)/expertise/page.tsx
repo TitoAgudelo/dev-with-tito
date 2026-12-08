@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
-import { capabilities } from "../../content/expertise";
-import { publishedProjects } from "../../content/projects";
-import { createPageMetadata } from "../../lib/metadata";
-import ContactCTA from "../components/content/ContactCTA";
-import PageHero from "../components/content/PageHero";
-import Container from "../components/foundation/Container";
-import Section from "../components/foundation/Section";
-import CapabilityGroup from "../components/expertise/CapabilityGroup";
+import { capabilities } from "../../../content/expertise";
+import { publishedProjects } from "../../../content/projects";
+import { createPageMetadata } from "../../../lib/metadata";
+import ContactCTA from "../../components/content/ContactCTA";
+import PageHero from "../../components/content/PageHero";
+import Container from "../../components/foundation/Container";
+import Section from "../../components/foundation/Section";
+import CapabilityGroup from "../../components/expertise/CapabilityGroup";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Frontend, Mobile, Platform, and AI Expertise",

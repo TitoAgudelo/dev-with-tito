@@ -15,7 +15,8 @@ const FULL_PAGE_PATH = "/ask";
 
 /**
  * Floating, non-modal chat. The conversation stays mounted once opened, so
- * closing the panel or changing route never throws the transcript away.
+ * closing the panel or changing route keeps the transcript. Crossing between the
+ * English and Spanish root layouts reloads the document and starts it afresh.
  */
 export default function AskTitoLauncher() {
   const pathname = usePathname();

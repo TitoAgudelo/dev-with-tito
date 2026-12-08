@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { profile } from "../content/profile";
 import { seo } from "../content/seo";
+import { SHELL_COPY } from "../content/shell";
 import { siteConfig } from "../content/site";
 
 /** A page-level openGraph object drops the file-based image, so subpages name it. */
@@ -9,7 +9,7 @@ const openGraphImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: `${siteConfig.name} — ${profile.role}`,
+  alt: SHELL_COPY.en.shareImageAlt,
 } as const;
 
 /**
@@ -30,11 +30,13 @@ export const rootMetadata: Metadata = {
     siteName: siteConfig.siteName,
     locale: "en_US",
     type: "website",
+    images: [openGraphImage],
   },
   twitter: {
     card: "summary_large_image",
     title: seo.title,
     description: seo.description,
+    images: [openGraphImage.url],
   },
   robots: {
     index: true,
@@ -56,6 +58,7 @@ export const homeMetadata: Metadata = {
     firstName: "Tito",
     lastName: "Agudelo",
     username: "titoagudelo",
+    images: [openGraphImage],
   },
 };
 
@@ -76,6 +79,7 @@ export function createPageMetadata({
   ogLocale = "en_US",
 }: PageMetadataInput): Metadata {
   const canonical = new URL(path, siteConfig.canonicalOrigin).toString();
+  const image = { ...openGraphImage, alt: SHELL_COPY[ogLocale === "es_CO" ? "es" : "en"].shareImageAlt };
 
   return {
     title,
@@ -88,7 +92,7 @@ export function createPageMetadata({
       siteName: siteConfig.siteName,
       locale: ogLocale,
       type: "website",
-      images: [openGraphImage],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",

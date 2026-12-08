@@ -3,12 +3,18 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
+import type { ShellCopy } from "../../../content/shell";
 import type { NavigationItem } from "../../../content/site";
 import { nextFocus } from "../../../lib/focus-trap";
 import { lockScroll, unlockScroll } from "../../../lib/scroll-lock";
 import NavLinks from "./NavLinks";
 
-export default function MobileNav({ items }: { readonly items: readonly NavigationItem[] }) {
+interface MobileNavProps {
+  readonly items: readonly NavigationItem[];
+  readonly copy: ShellCopy;
+}
+
+export default function MobileNav({ items, copy }: MobileNavProps) {
   const pathname = usePathname();
   // Stored per route, so any navigation closes the menu, including browser Back.
   const [openedAt, setOpenedAt] = useState<string | null>(null);
@@ -72,7 +78,7 @@ export default function MobileNav({ items }: { readonly items: readonly Navigati
         className="mobile-nav__toggle"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? "Close navigation" : "Open navigation"}
+        aria-label={open ? copy.closeNavigation : copy.openNavigation}
         onClick={() => setOpenedAt(open ? null : pathname)}
       >
         <span aria-hidden="true" className="mobile-nav__icon">
@@ -84,7 +90,7 @@ export default function MobileNav({ items }: { readonly items: readonly Navigati
 
       {open ? (
         <div ref={panelRef} id={panelId} className="mobile-nav__panel" data-lenis-prevent>
-          <nav aria-label="Primary">
+          <nav aria-label={copy.primaryNavigation}>
             <NavLinks items={items} presentation="mobile" onNavigate={closeAfterNavigate} />
           </nav>
         </div>

@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 test("premium home exposes the complete seven-section narrative", async () => {
-  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const page = await readFile(new URL("../app/(en)/page.tsx", import.meta.url), "utf8");
   for (const component of [
     "HeroExperience",
     "ImpactMetrics",

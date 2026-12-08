@@ -5,6 +5,7 @@ import test from "node:test";
 import robots from "../app/robots";
 import sitemap from "../app/sitemap";
 import { heroCopy } from "../content/hero";
+import { SHELL_COPY } from "../content/shell";
 import { getImpactMetrics, profile, yearsExperience } from "../content/profile";
 import { siteConfig } from "../content/site";
 import { createPageMetadata, homeMetadata, rootMetadata } from "../lib/metadata";
@@ -30,7 +31,7 @@ test("the public site name is the person, not the retired brand", async () => {
 test("experience is one fixed value, not computed from a start year", async () => {
   assert.equal(yearsExperience, "13+");
   assert.ok(getImpactMetrics().some(({ value }) => value === `${yearsExperience} years`));
-  for (const path of ["../content/profile.ts", "../app/page.tsx", "../lib/rag/retriever.ts"]) {
+  for (const path of ["../content/profile.ts", "../app/(en)/page.tsx", "../lib/rag/retriever.ts"]) {
     assert.doesNotMatch(await source(path), /getYearsExperience|careerStartYear/);
   }
 });
@@ -67,7 +68,7 @@ test("homepage-only fields never leak to child routes through the root layout", 
   assert.equal(homeMetadata.title, undefined, "a page title would bypass the layout default");
   assert.match(JSON.stringify(homeMetadata.openGraph), /"type":"profile"/);
   assert.match(JSON.stringify(homeMetadata.openGraph), /"firstName":"Tito"/);
-  assert.match(await source("../app/page.tsx"), /metadata: Metadata = homeMetadata/);
+  assert.match(await source("../app/(en)/page.tsx"), /metadata: Metadata = homeMetadata/);
 });
 
 test("the homepage graph links WebSite, Person, ProfilePage and Service by @id", () => {
@@ -95,7 +96,7 @@ test("sameAs only lists real URLs and the graph survives a JSON round trip", () 
 });
 
 test("the homepage renders the graph instead of a standalone Person", async () => {
-  const page = await source("../app/page.tsx");
+  const page = await source("../app/(en)/page.tsx");
   assert.match(page, /buildHomeStructuredData/);
   assert.doesNotMatch(page, /"@type": "Person"/);
 });
@@ -150,8 +151,8 @@ test("section headings carry honest keywords", async () => {
 
 test("the footer states identity and marks owned profiles with rel=me", async () => {
   const footer = await source("../app/components/shell/SiteFooter.tsx");
-  assert.match(footer, /owner\.role/);
-  assert.match(footer, /siteConfig\.location/);
+  assert.match(footer, /copy\.roleLine/);
+  assert.ok(SHELL_COPY.en.roleLine.startsWith(`${profile.role} · Bogotá, Colombia`));
   assert.match(footer, /rel="me noreferrer"/);
 });
 
@@ -176,11 +177,11 @@ test("subpages keep the OG image and do not repeat the name in their title", asy
   const metadata = createPageMetadata({ title: "Example", description: "Example description", path: "/example" });
   assert.match(JSON.stringify(metadata.openGraph), /"url":"\/opengraph-image"/);
   assert.match(JSON.stringify(metadata.twitter), /\/opengraph-image/);
-  assert.doesNotMatch(await source("../app/about/page.tsx"), /title: "[^"]*Tito Agudelo/);
+  assert.doesNotMatch(await source("../app/(en)/about/page.tsx"), /title: "[^"]*Tito Agudelo/);
 });
 
 test("the About page does not claim a different title", async () => {
-  assert.doesNotMatch(await source("../app/about/page.tsx"), /lead software engineer/i);
+  assert.doesNotMatch(await source("../app/(en)/about/page.tsx"), /lead software engineer/i);
 });
 
 test("the role highlight reacts to reduced-motion changes mid-session", async () => {

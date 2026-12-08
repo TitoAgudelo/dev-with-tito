@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { createPageMetadata } from "../../lib/metadata";
-import ContactCTA from "../components/content/ContactCTA";
+import { createPageMetadata } from "../../../lib/metadata";
+import ContactCTA from "../../components/content/ContactCTA";
 import RAGHero from "./_components/RAGHero";
 import RAGAbout from "./_components/RAGAbout";
 import RAGFocus from "./_components/RAGFocus";

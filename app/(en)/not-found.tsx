@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import Container from "./components/foundation/Container";
+import Container from "../components/foundation/Container";
 
 export default function NotFoundPage() {
   return (

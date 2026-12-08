@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { heroCopy } from "../content/hero";
+import { SHELL_COPY } from "../content/shell";
 
 const read = (path: string) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -56,9 +58,11 @@ test("the header keeps its landmarks and the hero CTA copy", async () => {
   const header = await read("app/components/shell/SiteHeader.tsx");
 
   assert.match(header, /<header/);
-  assert.match(header, /heroCopy\.primaryCta\.label/);
-  assert.match(await read("app/components/shell/DesktopNav.tsx"), /aria-label="Primary"/);
-  assert.match(await read("app/layout.tsx"), /<SkipLink/);
+  assert.match(header, /copy\.cta/);
+  assert.equal(SHELL_COPY.en.cta, heroCopy.primaryCta.label);
+  assert.equal(SHELL_COPY.en.primaryNavigation, "Primary");
+  assert.match(await read("app/components/shell/DesktopNav.tsx"), /aria-label=\{label\}/);
+  assert.match(await read("app/components/shell/SiteDocument.tsx"), /<SkipLink/);
 });
 
 test("glass lives on a pseudo-element and only while scrolled", async () => {
@@ -97,6 +101,6 @@ test("the hero reaches the top of the viewport without moving its content", asyn
 });
 
 test("the home page tints browser chrome to match the hero", async () => {
-  assert.match(await read("app/page.tsx"), /themeColor: "#090a20"/);
+  assert.match(await read("app/(en)/page.tsx"), /themeColor: "#090a20"/);
   assert.match(await read("app/site-header.css"), /html:has\(\.experience-hero\)[\s\S]*?background: #090a20/);
 });

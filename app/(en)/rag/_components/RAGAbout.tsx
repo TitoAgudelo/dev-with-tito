@@ -1,4 +1,4 @@
-import { yearsExperience } from "../../../content/profile";
+import { yearsExperience } from "../../../../content/profile";
 
 const facts: ReadonlyArray<{ label: string; value: string }> = [
   { label: "Years in software", value: yearsExperience },

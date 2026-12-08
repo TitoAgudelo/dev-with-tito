@@ -1,9 +1,9 @@
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 
-import { createPageMetadata } from "../../lib/metadata";
+import { createPageMetadata } from "../../../lib/metadata";
 
-const AskTitoChat = dynamic(() => import("../components/ask-tito/AskTitoChat"), {
+const AskTitoChat = dynamic(() => import("../../components/ask-tito/AskTitoChat"), {
   loading: () => <div className="ask-console ask-console--loading" role="status">Preparing the career assistant…</div>,
 });
 

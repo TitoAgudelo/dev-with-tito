@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
 
-import { featuredProjects } from "../content/projects";
-import { yearsExperience } from "../content/profile";
-import { siteConfig } from "../content/site";
-import { homeMetadata } from "../lib/metadata";
-import { buildHomeStructuredData } from "../lib/structured-data";
-import JsonLd from "./components/content/JsonLd";
-import AIPlayground from "./components/experience/AIPlayground";
-import CapabilityOrbit from "./components/experience/CapabilityOrbit";
-import CaseStudyStories from "./components/experience/CaseStudyStories";
-import ExperienceMotionProvider from "./components/experience/ExperienceMotionProvider";
-import HeroExperience from "./components/experience/HeroExperience";
-import ImpactMetrics, { type ExperienceMetric } from "./components/experience/ImpactMetrics";
-import PhilosophyReveal from "./components/experience/PhilosophyReveal";
-import SolutionsTeaser from "./components/experience/SolutionsTeaser";
-import TerminalCTA from "./components/experience/TerminalCTA";
+import { featuredProjects } from "../../content/projects";
+import { yearsExperience } from "../../content/profile";
+import { siteConfig } from "../../content/site";
+import { homeMetadata } from "../../lib/metadata";
+import { buildHomeStructuredData } from "../../lib/structured-data";
+import JsonLd from "../components/content/JsonLd";
+import AIPlayground from "../components/experience/AIPlayground";
+import CapabilityOrbit from "../components/experience/CapabilityOrbit";
+import CaseStudyStories from "../components/experience/CaseStudyStories";
+import ExperienceMotionProvider from "../components/experience/ExperienceMotionProvider";
+import HeroExperience from "../components/experience/HeroExperience";
+import ImpactMetrics, { type ExperienceMetric } from "../components/experience/ImpactMetrics";
+import PhilosophyReveal from "../components/experience/PhilosophyReveal";
+import SolutionsTeaser from "../components/experience/SolutionsTeaser";
+import TerminalCTA from "../components/experience/TerminalCTA";
 
 export const metadata: Metadata = homeMetadata;
 
