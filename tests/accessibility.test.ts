@@ -87,3 +87,17 @@ test("the impact heading keeps enough width next to the list on tablets", async 
   const stylesheet = await source("../app/globals.css");
   assert.match(stylesheet, /@media \(min-width: 48rem\) and \(max-width: 63\.99rem\) \{\s*\.impact-layout \{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
 });
+
+test("the wider Spanish menu stays collapsed until it fits", async () => {
+  const stylesheet = await source("../app/site-header.css");
+  const rule = stylesheet.slice(stylesheet.indexOf("@media (min-width: 48rem) and (max-width: 63.99rem)"));
+  assert.match(rule, /html\[lang="es"\] \.desktop-nav \{\s*display: none;/);
+  assert.match(rule, /html\[lang="es"\] \.mobile-nav \{\s*display: block;/);
+  assert.match(await source("../app/components/shell/MobileNav.tsx"), /lang === "es" \? "\(min-width: 64rem\)" : "\(min-width: 48rem\)"/);
+});
+
+test("orbit labels stay inside narrow phones", async () => {
+  const stylesheet = await source("../app/globals.css");
+  assert.doesNotMatch(stylesheet, /translateX\(min\(38vw, 20rem\)\)/);
+  assert.equal(stylesheet.match(/translateX\(min\(38vw, calc\(50vw - 3\.25rem\), 20rem\)\)/g)?.length, 3);
+});

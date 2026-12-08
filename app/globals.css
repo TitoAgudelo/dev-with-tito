@@ -2281,11 +2281,11 @@ select {
 
 @keyframes node-orbit {
   from {
-    transform: rotate(var(--node-angle)) translateX(min(38vw, 20rem)) rotate(calc(var(--node-angle) * -1));
+    transform: rotate(var(--node-angle)) translateX(min(38vw, calc(50vw - 3.25rem), 20rem)) rotate(calc(var(--node-angle) * -1));
   }
 
   to {
-    transform: rotate(calc(var(--node-angle) + 360deg)) translateX(min(38vw, 20rem)) rotate(calc((var(--node-angle) + 360deg) * -1));
+    transform: rotate(calc(var(--node-angle) + 360deg)) translateX(min(38vw, calc(50vw - 3.25rem), 20rem)) rotate(calc((var(--node-angle) + 360deg) * -1));
   }
 }
 
@@ -2833,7 +2833,7 @@ select {
 
   .orbit-nodes li {
     animation: none;
-    transform: rotate(var(--node-angle)) translateX(min(38vw, 20rem)) rotate(calc(var(--node-angle) * -1));
+    transform: rotate(var(--node-angle)) translateX(min(38vw, calc(50vw - 3.25rem), 20rem)) rotate(calc(var(--node-angle) * -1));
   }
 
   .case-story {

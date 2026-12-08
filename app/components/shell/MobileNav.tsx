@@ -24,7 +24,10 @@ export default function MobileNav({ items, copy }: MobileNavProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia("(min-width: 48rem)");
+    const desktopQuery = window.matchMedia(
+      // Must match the breakpoint where site-header.css hides the menu.
+      document.documentElement.lang === "es" ? "(min-width: 64rem)" : "(min-width: 48rem)",
+    );
     const closeAtDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) setOpenedAt(null);
     };
