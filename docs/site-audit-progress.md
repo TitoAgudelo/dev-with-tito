@@ -12,6 +12,7 @@ Branch: `chore/site-audit-fixes`. Last updated 2026-12-08.
 | Phase 3: Spanish shell, `<html lang>` per locale, sitemap alternates | `a11e625` |
 | Follow-ups: Toptal ongoing, chat kept across reloads, "EN" badges | `392aaca` |
 | Phase 4: case studies rewritten, metrics, diagrams, Solutions CTA | `5b8fd3c` |
+| Case study URLs renamed, with redirects | `aac3602` |
 
 Separate pushed branches off `main`, merged by the owner: `chore/next-security-upgrade`
 (`b2616f1`, merge first) and `fix/resume-privacy` (`55ec55d`, merge second).
