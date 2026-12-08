@@ -1,7 +1,7 @@
 import { loadEnvConfig } from "@next/env";
 import { loadIngestionRecords } from "../lib/ingestion";
 import { getSupabaseAdmin } from "../lib/supabase-admin";
-import { generateGeminiEmbedding } from "../lib/gemini-embeddings";
+import { GEMINI_EMBEDDING_MODEL, generateGeminiEmbedding } from "../lib/gemini-embeddings";
 
 loadEnvConfig(process.cwd());
 
@@ -45,7 +45,7 @@ async function main(): Promise<void> {
 
     const { data: updated, error: updateError } = await supabase
       .from("documents")
-      .update({ embedding_gemini: embedding })
+      .update({ embedding_gemini: embedding, embedding_model: GEMINI_EMBEDDING_MODEL })
       .eq("chunk_id", record.id)
       .is("embedding_gemini", null)
       .select("chunk_id");

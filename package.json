@@ -17,6 +17,7 @@
     "audit:prod": "npm audit --omit=dev --audit-level=high",
     "migrate:gemini": "tsx scripts/migrate-gemini.ts",
     "ingest:gemini": "tsx scripts/ingest-gemini.ts",
+    "probe:distances": "tsx scripts/probe-distances.ts",
     "build:resume": "tsx scripts/build-resume.tsx",
     "sync:data": "tsx scripts/sync-data.ts"
   },
