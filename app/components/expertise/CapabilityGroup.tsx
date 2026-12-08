@@ -19,6 +19,7 @@ export default function CapabilityGroup({
         <p><strong>Approach:</strong> {capability.approach}</p>
         <TagList label={`${capability.name} technologies and practices`} items={capability.technologies} />
       </div>
+      {projects.length > 0 || capability.id === "ai-assisted-engineering" ? (
       <div className="capability-group__evidence">
         <h3>Supporting evidence</h3>
         {projects.length > 0 ? (
@@ -35,6 +36,7 @@ export default function CapabilityGroup({
           </p>
         )}
       </div>
+      ) : null}
     </article>
   );
 }

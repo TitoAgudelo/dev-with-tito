@@ -33,7 +33,7 @@ export const profile = {
   summary:
     "I help teams turn complex product requirements into reliable software: clear interfaces, maintainable architecture, accessible experiences, and delivery systems that hold up beyond launch.",
   shortBiography:
-    "My career has moved from hands-on frontend delivery into full-stack architecture and technical leadership. I have worked across marketplaces, high-traffic commerce, event ticketing, food technology, and enterprise process software.",
+    "My career has moved from hands-on frontend delivery into full-stack architecture and technical leadership. I have worked across marketplaces, commerce, event ticketing, food technology, and enterprise process software.",
   collaboration:
     "I work best in small, accountable groups where product, design, and engineering share context early. I write decisions down, surface tradeoffs before they become surprises, and keep progress visible across distributed teams.",
   leadership:

@@ -13,7 +13,7 @@ import SectionHeader from "../../components/foundation/SectionHeader";
 export const metadata: Metadata = createPageMetadata({
   title: "Software Engineering Work",
   description:
-    "NDA-safe software engineering case studies across mobile ticketing, peak-demand commerce, marketplaces, and enterprise product delivery.",
+    "NDA-safe software engineering case studies across mobile ticketing, data-heavy web tools, marketplaces, and enterprise product delivery.",
   path: "/work",
 });
 

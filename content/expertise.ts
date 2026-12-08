@@ -14,7 +14,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Keep product interfaces coherent as teams, routes, data sources, and release pressure grow.",
     approach: "Define stable composition boundaries, server/client ownership, typed contracts, and a design system that makes the correct path easy to reuse.",
     technologies: ["Next.js", "React", "Design systems", "Server Components", "GraphQL"],
-    relatedProjectSlugs: ["fanatics-peak-commerce", "taskrabbit-marketplace"],
+    relatedProjectSlugs: ["fanatics-peak-commerce"],
   },
   {
     id: "react",
@@ -22,7 +22,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Build interactive product surfaces without allowing local state and dependencies to become system-wide complexity.",
     approach: "Use semantic component boundaries, explicit state models, server rendering by default, and focused client islands where interaction requires them.",
     technologies: ["React", "Next.js", "React Query", "Component architecture"],
-    relatedProjectSlugs: ["fanatics-peak-commerce", "taskrabbit-marketplace"],
+    relatedProjectSlugs: ["fanatics-peak-commerce"],
   },
   {
     id: "react-native",
@@ -30,7 +30,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Deliver dependable mobile product journeys across changing network, inventory, and device conditions.",
     approach: "Model user and request states explicitly, protect critical paths, and share contracts without forcing web-shaped abstractions onto mobile UX.",
     technologies: ["React Native", "Mobile architecture", "Native integration", "API contracts"],
-    relatedProjectSlugs: ["gametime-mobile-ticketing"],
+    relatedProjectSlugs: ["gametime-mobile-ticketing", "taskrabbit-marketplace"],
   },
   {
     id: "typescript",
@@ -38,7 +38,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Make changing system assumptions visible before they become production defects.",
     approach: "Use TypeScript at boundaries, discriminated states, narrow domain types, and runtime validation wherever untrusted data enters the system.",
     technologies: ["TypeScript", "Runtime validation", "API schemas", "Code generation"],
-    relatedProjectSlugs: ["gametime-mobile-ticketing", "fanatics-peak-commerce"],
+    relatedProjectSlugs: ["gametime-mobile-ticketing", "fanatics-peak-commerce", "taskrabbit-marketplace"],
   },
   {
     id: "performance",
@@ -46,7 +46,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Preserve responsiveness and comprehension when product scope, traffic, and third-party dependencies increase.",
     approach: "Budget JavaScript, CSS, fonts, images, and data; prioritize the customer task; measure production routes; and treat regressions as release failures.",
     technologies: ["Core Web Vitals", "Bundle analysis", "Caching", "Server rendering", "Profiling"],
-    relatedProjectSlugs: ["fanatics-peak-commerce", "gametime-mobile-ticketing"],
+    relatedProjectSlugs: ["gametime-mobile-ticketing"],
   },
   {
     id: "accessibility",
@@ -54,7 +54,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Ensure product journeys remain understandable and operable across input methods, assistive technology, zoom, and user preferences.",
     approach: "Start with semantic HTML, keyboard and focus behavior, resilient states, WCAG AA contrast, reflow, and manual validation alongside automation.",
     technologies: ["WCAG 2.2 AA", "Semantic HTML", "ARIA", "axe", "Screen readers"],
-    relatedProjectSlugs: ["taskrabbit-marketplace"],
+    relatedProjectSlugs: [],
   },
   {
     id: "testing",
@@ -62,7 +62,7 @@ export const capabilities: readonly Capability[] = [
     problemStatement: "Give teams fast evidence that critical behavior still works as architecture and product requirements evolve.",
     approach: "Test domain rules close to the code, component contracts at interaction boundaries, and a small set of valuable journeys in real browsers.",
     technologies: ["Node test runner", "Testing Library", "Playwright", "Contract tests", "CI"],
-    relatedProjectSlugs: ["gametime-mobile-ticketing", "fanatics-peak-commerce", "taskrabbit-marketplace"],
+    relatedProjectSlugs: ["gametime-mobile-ticketing", "taskrabbit-marketplace"],
   },
   {
     id: "ai-assisted-engineering",

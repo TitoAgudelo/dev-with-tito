@@ -1,3 +1,4 @@
+import type { CaseMetric } from "../lib/case-metrics";
 import { experience, formatPeriod } from "./career";
 import { profile } from "./profile";
 
@@ -16,7 +17,17 @@ export interface ProjectOutcome {
   readonly qualification: string;
 }
 
+export interface CaseDiagram {
+  /** Read by screen readers in place of the drawing. */
+  readonly label: string;
+  readonly layers: readonly (readonly string[])[];
+}
+
 export interface Project {
+  readonly metrics: readonly CaseMetric[];
+  /** Omitted until confirmed. */
+  readonly teamSize?: string;
+  readonly diagram: CaseDiagram;
   readonly slug: string;
   readonly title: string;
   readonly organization: string;
@@ -51,212 +62,162 @@ const confidentialityNote =
 export const projects: readonly Project[] = [
   {
     slug: "gametime-mobile-ticketing",
-    title: "A mobile-first path through time-sensitive ticketing",
+    title: "Turning new users into mobile app users",
     organization: "Gametime",
-    summary:
-      "Product engineering for a React Native experience where inventory changes quickly and customers need confidence from discovery through checkout.",
-    result:
-      "Contributed to a clearer, more resilient mobile purchase experience for last-minute event discovery and checkout.",
+    summary: "New-user activation work on a mobile-first ticket marketplace: helping people who had just arrived adopt the Gametime app and keep using it.",
+    result: "Built and shipped activation experiences aimed at a funnel of 40–60k new users, with experimentation and messaging to support app adoption.",
     role: profile.role,
     timeframe: formatPeriod(experience.find(({ id }) => id === "gametime")!),
-    platforms: ["Mobile", "Backend", "Cloud"],
-    technologies: ["React Native", "TypeScript", "Node.js", "Python", "AWS"],
+    platforms: ["Mobile", "Web"],
+    technologies: ["React Native", "TypeScript", "Statsig", "Braze", "Bitrise"],
     capabilityIds: ["react-native", "performance", "testing", "typescript"],
-    challenge:
-      "A time-sensitive marketplace has to present changing inventory, pricing, and purchase state without making the customer carry the system's complexity.",
-    constraints: [
-      "Inventory and price state can change while a customer is deciding.",
-      "Mobile networks and device conditions make partial failure a normal operating condition.",
-      "Purchase feedback must be immediate and unambiguous without exposing internal systems.",
-    ],
-    approach: [
-      "Keep the mobile experience centered on the customer's next decision, with explicit loading, unavailable, retry, and confirmed states.",
-      "Separate presentation state from service boundaries so individual flows can evolve without coupling the entire application.",
-      "Treat instrumentation and failure recovery as part of the feature contract rather than post-release diagnostics.",
-    ],
+    challenge: "A new visitor is not yet a user. The work was to give new people a clear reason and an easy path to install the app, finish onboarding, and come back.",
+    constraints: ["Engineering and marketing shared the same journey, so changes had to serve both.", "Permission and age-related prompts had to respect platform and policy requirements.", "Experiments had to ship to iOS and Android without destabilizing the core product."],
+    approach: ["Treat activation as a funnel and work on the steps where new users decide whether to continue.", "Ship changes behind feature flags so ideas could be compared before being rolled out.", "Connect messaging and deep links so a returning user lands where the message promised."],
     decisions: [
       {
-        title: "Model purchase states explicitly",
-        context: "Optimistic interfaces can become misleading when inventory changes quickly.",
-        decision: "Represent transitional and terminal states directly in the UI and API contracts.",
-        tradeoff: "More state modelling up front in exchange for clearer recovery and fewer ambiguous outcomes.",
+        title: "Experiment before rolling out",
+        context: "Opinions about onboarding are easy to hold and hard to verify.",
+        decision: "Put activation changes behind Statsig flags and A/B tests.",
+        tradeoff: "More setup per change in exchange for safer releases.",
       },
       {
-        title: "Optimize the critical path first",
-        context: "Mobile checkout performance matters more than decorative work outside the conversion path.",
-        decision: "Prioritize discovery-to-purchase responsiveness and defer nonessential client work.",
-        tradeoff: "A stricter feature budget, with a more dependable core journey.",
+        title: "Treat deep links as part of onboarding",
+        context: "Messages only help adoption if they open the right place in the app.",
+        decision: "Integrate Braze messaging, deep linking, and event tracking together.",
+        tradeoff: "More integration work across app and marketing in exchange for a continuous journey.",
       },
     ],
-    implementation: [
-      "Component boundaries aligned to product states rather than screen-shaped abstractions.",
-      "Typed service contracts and defensive handling for stale or unavailable inventory.",
-      "Focused validation around high-value purchase and recovery paths.",
-    ],
+    implementation: ["Onboarding, push notification enrollment, and permission flows in React Native.", "Statsig feature flags and A/B testing, with analytics events on key flows.", "Bitrise pipelines for automated builds, tests, and releases."],
     outcomes: [
-      {
-        label: "Customer clarity",
-        detail: "Purchase state and recovery paths remained understandable during time-sensitive interactions.",
-        qualification: "Qualitative contribution; internal conversion metrics are not disclosed.",
-      },
-      {
-        label: "Delivery resilience",
-        detail: "The product flow treated partial failure as a designed state instead of an exceptional blank screen.",
-        qualification: "Architecture-level outcome within a broader team effort.",
-      },
+      { label: "Activation experiments", detail: "The team could ship and compare activation ideas on a regular cadence.", qualification: "Team effort; experiment results are not disclosed." },
+      { label: "Connected journey", detail: "Messaging, deep links, and onboarding were handled as one path into the app.", qualification: "Qualitative contribution within product, growth, and design collaboration." },
     ],
-    lessons: [
-      "In a changing marketplace, trustworthy state communication is as important as raw request speed.",
-      "The best mobile abstractions follow user decisions and failure boundaries, not visual repetition alone.",
+    lessons: ["Activation is shared work: engineering, marketing, and design each own part of the same funnel.", "A flag and an event on every change make growth work something you can check instead of argue about."],
+    metrics: [
+      // TODO(tito): state the time period behind the 40–60k figure.
+      { value: "40–60k", label: "New users in the activation funnel", note: "The audience this work targeted, not a measured uplift" },
+      { label: "Activation rate change", note: "Needs a shareable figure" },
+      { label: "App adoption or retention change", note: "Needs a shareable figure" },
     ],
+    // TODO(tito): add teamSize for Gametime.
+    diagram: {
+      label: "Gametime activation flow: new users arrive from web and campaigns, deep links open the React Native app, onboarding is varied by feature flags, and analytics and lifecycle messaging bring users back.",
+      layers: [["Web and campaigns"], ["Deep links"], ["App onboarding", "Feature flags"], ["Analytics", "Messaging"]],
+    },
     confidentialityNote,
     featured: true,
     lifecycle: "published",
     updatedAt: "2026-12-08",
     seo: {
-      title: "Gametime Mobile Ticketing Case Study",
-      description:
-        "An NDA-safe case study on React Native architecture, purchase-state clarity, performance, and resilient mobile ticketing delivery.",
+      title: "Gametime New-User Activation Case Study",
+      description: "An NDA-safe case study on new-user activation and mobile app adoption at Gametime: onboarding, experimentation, deep links, and lifecycle messaging.",
     },
   },
   {
     slug: "fanatics-peak-commerce",
-    title: "Frontend resilience for peak-demand sports commerce",
+    title: "Data-heavy interfaces for Trading Tower",
     organization: "Fanatics",
-    summary:
-      "Engineering across high-traffic commerce experiences where product discovery, inventory, and checkout must remain useful during demand spikes.",
-    result:
-      "Supported dependable customer-facing commerce flows across major sports properties and high-attention moments.",
+    summary: "Frontend engineering for Trading Tower: React and Ant Design interfaces with interactive charts, integrated with Go-based APIs.",
+    result: "Delivered typed, chart-driven product screens connected to backend and machine-learning-related functionality.",
     role: profile.role,
     timeframe: "2024",
-    platforms: ["Web", "Backend", "Platform"],
-    technologies: ["React", "TypeScript", "Node.js", "Microservices", "AWS", "Kubernetes"],
-    capabilityIds: ["frontend-architecture", "react", "performance", "testing"],
-    challenge:
-      "Demand can rise sharply around games and releases, putting the most valuable customer paths under the greatest technical pressure.",
-    constraints: [
-      "Traffic shape changes quickly and unevenly across discovery and checkout.",
-      "Inventory and personalization depend on multiple service boundaries.",
-      "Customer experience must degrade predictably when a dependency is slow or unavailable.",
-    ],
-    approach: [
-      "Protect the primary commerce journey with clear data ownership, bounded client work, and explicit dependency states.",
-      "Use performance budgets and observable service behavior to make peak-readiness a continuous engineering concern.",
-      "Coordinate frontend and service changes through versioned contracts and focused release validation.",
-    ],
+    platforms: ["Web"],
+    technologies: ["React", "TypeScript", "Ant Design", "OpenAPI", "Go APIs"],
+    capabilityIds: ["frontend-architecture", "react", "typescript"],
+    challenge: "Complex, data-driven information had to be readable and usable, while the interface stayed in step with the contracts of Go-based services.",
+    constraints: ["Dense information had to stay clear in charts and data components.", "Frontend code depended on backend contracts owned in another language.", "The product combined several technologies, including machine-learning-related features."],
+    approach: ["Build screens from reusable components on top of Ant Design.", "Use OpenAPI specifications to keep frontend types consistent with the backend.", "Investigate problems across both the interface and the API integration layer."],
     decisions: [
       {
-        title: "Keep failure local",
-        context: "A slow secondary dependency should not erase the entire commerce experience.",
-        decision: "Design independent loading and recovery boundaries around noncritical modules.",
-        tradeoff: "Additional component states in exchange for a more resilient customer journey.",
+        title: "Generate the contract instead of copying it",
+        context: "Hand-written types drift from backend services.",
+        decision: "Use OpenAPI specifications with generated API clients and types.",
+        tradeoff: "A generation step to maintain in exchange for consistency between frontend and backend.",
       },
       {
-        title: "Budget work on the conversion path",
-        context: "Every client dependency competes with product content and checkout responsiveness.",
-        decision: "Evaluate JavaScript and data cost against its value to the customer task.",
-        tradeoff: "Fewer convenience abstractions and more deliberate dependency review.",
+        title: "Compose on an established component library",
+        context: "Data-heavy tools need many consistent controls.",
+        decision: "Build on Ant Design with reusable frontend components.",
+        tradeoff: "Less visual freedom in exchange for faster, consistent screens.",
       },
     ],
-    implementation: [
-      "React interfaces organized around independently recoverable product regions.",
-      "Service integration patterns that made loading, stale, unavailable, and success states visible.",
-      "Release checks focused on high-demand routes and critical commerce behavior.",
-    ],
+    implementation: ["React and TypeScript features with Ant Design components.", "Interactive charts and data visualization for complex information.", "Integration with Go-based APIs using OpenAPI-generated types."],
     outcomes: [
-      {
-        label: "Peak-path resilience",
-        detail: "Critical customer flows were treated as isolated, observable paths rather than one all-or-nothing page.",
-        qualification: "Qualitative contribution; traffic and commercial metrics remain confidential.",
-      },
-      {
-        label: "Cross-layer clarity",
-        detail: "Frontend behavior and service expectations were aligned through explicit contracts and states.",
-        qualification: "Delivered as part of a cross-functional engineering organization.",
-      },
+      { label: "Readable data", detail: "Complex information was presented through interactive charts and data-driven components.", qualification: "Qualitative contribution; internal metrics are not disclosed." },
+      { label: "Typed integration", detail: "Frontend and backend stayed aligned through shared API specifications.", qualification: "Delivered as part of a cross-functional team." },
     ],
-    lessons: [
-      "Peak readiness is a property of everyday architecture and release discipline, not a one-time load-test event.",
-      "Graceful degradation starts with deciding which customer task must remain available.",
+    lessons: ["In data-heavy products, the API contract is part of the interface design.", "Working next to a Go backend rewards reading both sides of a problem before changing either."],
+    metrics: [
+      { label: "Screens or features shipped", note: "Needs a shareable figure" },
+      { label: "Chart or data load time", note: "Needs a shareable figure" },
+      { label: "API surface covered by generated types", note: "Needs a shareable figure" },
     ],
+    // TODO(tito): add teamSize for Fanatics.
+    diagram: {
+      label: "Trading Tower architecture: a React interface built with Ant Design components and charts uses API clients generated from OpenAPI specifications to call Go services and machine-learning-related features.",
+      layers: [["Ant Design UI", "Charts"], ["Generated API client"], ["Go APIs", "ML features"]],
+    },
     confidentialityNote,
     featured: true,
     lifecycle: "published",
     updatedAt: "2026-12-08",
     seo: {
-      title: "Fanatics Peak Commerce Case Study",
-      description:
-        "An NDA-safe case study on React commerce architecture, performance budgets, service boundaries, and peak-demand resilience.",
+      title: "Fanatics Trading Tower Case Study",
+      description: "An NDA-safe case study on Trading Tower at Fanatics: React and Ant Design interfaces, data visualization, and typed integration with Go APIs.",
     },
   },
   {
     slug: "taskrabbit-marketplace",
-    title: "Clear product boundaries in a two-sided marketplace",
+    title: "Moving a live React Native app to TypeScript",
     organization: "TaskRabbit",
-    summary:
-      "Marketplace product work spanning customer and provider workflows, real-time communication, and payment-adjacent integration boundaries.",
-    result:
-      "Contributed to scalable marketplace experiences that connected customers with local service providers.",
+    summary: "Mobile engineering on an established React Native app: product features, a JavaScript-to-TypeScript migration, and automated tests with Jest and Detox.",
+    result: "Improved type safety in a production mobile codebase and added automated tests while product work continued.",
     role: profile.role,
     timeframe: "2020",
-    platforms: ["Web", "Backend", "Cloud"],
-    technologies: ["React", "Ruby on Rails", "PostgreSQL", "Redis", "AWS"],
-    capabilityIds: ["frontend-architecture", "react", "accessibility", "testing"],
-    challenge:
-      "A two-sided marketplace has to keep distinct customer, provider, messaging, and transaction concerns coherent without turning every product change into a system-wide change.",
-    constraints: [
-      "Multiple user roles have different goals and state transitions.",
-      "Real-time communication and transaction boundaries require trustworthy feedback.",
-      "Existing platform contracts must evolve without interrupting active workflows.",
-    ],
-    approach: [
-      "Organize interface and service boundaries around marketplace responsibilities and user intent.",
-      "Make asynchronous states and role-specific actions explicit in both interaction design and implementation.",
-      "Deliver changes incrementally so new behavior can coexist with established workflows.",
-    ],
+    platforms: ["Mobile"],
+    technologies: ["React Native", "TypeScript", "Jest", "Detox", "REST APIs"],
+    capabilityIds: ["react-native", "typescript", "testing"],
+    challenge: "A mature app used by a large customer base needed stronger typing and safer changes without pausing feature delivery.",
+    constraints: ["The migration could not disrupt ongoing development.", "Existing architecture and patterns had to be understood before changing them.", "The app depended on backend REST APIs and real-time services."],
+    approach: ["Migrate incrementally, adding types where the code was already being understood and changed.", "Cover behavior with Jest and Detox tests.", "Share the work through code review."],
     decisions: [
       {
-        title: "Prefer domain boundaries over page boundaries",
-        context: "The same marketplace responsibilities appear across multiple screens and user journeys.",
-        decision: "Group behavior around stable domain responsibilities rather than route-specific duplication.",
-        tradeoff: "More deliberate modelling with less accidental coupling as journeys evolve.",
+        title: "Migrate in steps",
+        context: "A single rewrite would stall a product in active use.",
+        decision: "Move JavaScript to TypeScript incrementally alongside feature work.",
+        tradeoff: "A mixed codebase for a while in exchange for continuous delivery.",
       },
       {
-        title: "Expose asynchronous state",
-        context: "Messaging and transaction-adjacent actions do not complete instantaneously.",
-        decision: "Represent pending, confirmed, unavailable, and retryable outcomes in the product contract.",
-        tradeoff: "Additional states to test in exchange for user trust and operational clarity.",
+        title: "Test on the device flows",
+        context: "Unit tests alone do not show that a mobile journey still works.",
+        decision: "Use Detox for end-to-end flows and Jest for logic.",
+        tradeoff: "Slower end-to-end runs in exchange for more confidence in releases.",
       },
     ],
-    implementation: [
-      "React product surfaces integrated with established Rails and data-service boundaries.",
-      "Explicit handling for asynchronous marketplace communication and transactions.",
-      "Incremental delivery designed to preserve established user paths.",
-    ],
+    implementation: ["React Native features and maintenance.", "JavaScript-to-TypeScript migration.", "Jest and Detox tests, REST and real-time integrations."],
     outcomes: [
-      {
-        label: "Maintainable product change",
-        detail: "Marketplace responsibilities could evolve with clearer separation between user journeys and underlying services.",
-        qualification: "Architectural contribution within a mature team and platform.",
-      },
-      {
-        label: "Trustworthy feedback",
-        detail: "Asynchronous actions were represented as understandable product states.",
-        qualification: "Qualitative outcome; internal marketplace metrics are not disclosed.",
-      },
+      { label: "Safer changes", detail: "Types made the codebase easier to understand, maintain, and extend.", qualification: "Qualitative contribution within an established team." },
+      { label: "Automated checks", detail: "Jest and Detox tests were written and maintained alongside the app.", qualification: "Internal quality metrics are not disclosed." },
     ],
-    lessons: [
-      "Two-sided products become easier to evolve when user roles and domain responsibilities are explicit.",
-      "Reliable feedback is a cross-layer contract, not a frontend-only detail.",
+    lessons: ["A migration succeeds when it moves with the product instead of competing with it.", "Types and end-to-end tests catch different mistakes; a live app needs both."],
+    metrics: [
+      { label: "Share of codebase migrated", note: "Needs a shareable figure" },
+      { label: "Detox flows covered", note: "Needs a shareable figure" },
+      { label: "Crash or regression change", note: "Needs a shareable figure" },
     ],
+    // TODO(tito): add teamSize for TaskRabbit.
+    diagram: {
+      label: "TaskRabbit mobile architecture: React Native screens written in TypeScript call REST APIs and real-time services, with Jest tests for logic and Detox tests for end-to-end flows.",
+      layers: [["React Native screens"], ["TypeScript modules", "Jest and Detox"], ["REST APIs", "Real-time"]],
+    },
     confidentialityNote,
     featured: true,
     lifecycle: "published",
     updatedAt: "2026-12-08",
     seo: {
-      title: "TaskRabbit Marketplace Case Study",
-      description:
-        "An NDA-safe case study on React marketplace architecture, domain boundaries, asynchronous states, and incremental delivery.",
+      title: "TaskRabbit React Native Case Study",
+      description: "An NDA-safe case study on TaskRabbit's React Native app: incremental TypeScript migration, Jest and Detox testing, and production code quality.",
     },
   },
 ];

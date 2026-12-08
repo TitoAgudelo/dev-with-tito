@@ -3279,3 +3279,42 @@ select {
     animation: none;
   }
 }
+.case-diagram {
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+}
+
+.case-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-4);
+  margin: 0 0 var(--space-6);
+}
+
+.case-metrics div {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-metrics dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.case-metrics dd:first-of-type {
+  order: -1;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+}
+
+.conversion-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.conversion-cta__actions > a {
+  white-space: nowrap;
+}

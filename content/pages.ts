@@ -4,8 +4,8 @@
  */
 export const staticPages = [
   { path: "", updatedAt: "2026-12-08" },
-  { path: "/work", updatedAt: "2026-09-09" },
-  { path: "/expertise", updatedAt: "2026-09-09" },
+  { path: "/work", updatedAt: "2026-12-08" },
+  { path: "/expertise", updatedAt: "2026-12-08" },
   { path: "/about", updatedAt: "2026-12-08" },
   { path: "/solutions", updatedAt: "2026-12-08" },
   { path: "/es/soluciones", updatedAt: "2026-12-08" },

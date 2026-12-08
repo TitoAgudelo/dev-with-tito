@@ -8,7 +8,9 @@ import { createPageMetadata } from "../../../../lib/metadata";
 import ContactCTA from "../../../components/content/ContactCTA";
 import JsonLd from "../../../components/content/JsonLd";
 import Container from "../../../components/foundation/Container";
+import ArchitectureDiagram from "../../../components/work/ArchitectureDiagram";
 import CaseStudyHero from "../../../components/work/CaseStudyHero";
+import ImpactMetrics from "../../../components/work/ImpactMetrics";
 import CaseStudySection from "../../../components/work/CaseStudySection";
 import DecisionRecord from "../../../components/work/DecisionRecord";
 
@@ -70,6 +72,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <ol className="numbered-list">{project.approach.map((item) => <li key={item}>{item}</li>)}</ol>
         </CaseStudySection>
 
+        <CaseStudySection id="architecture" title="Simplified architecture">
+          <ArchitectureDiagram diagram={project.diagram} />
+        </CaseStudySection>
+
         <CaseStudySection id="decisions" title="Key decisions">
           <div className="decision-grid">
             {project.decisions.map((decision) => <DecisionRecord key={decision.title} decision={decision} />)}
@@ -81,6 +87,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </CaseStudySection>
 
         <CaseStudySection id="outcomes" title="Outcomes and attribution">
+          <ImpactMetrics metrics={project.metrics} />
           <div className="outcome-grid">
             {project.outcomes.map((outcome) => (
               <article key={outcome.label}>
@@ -101,7 +108,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           {nextProject ? <Link href={`/work/${nextProject.slug}`}>Next case: {nextProject.organization} →</Link> : null}
         </nav>
       </Container>
-      <ContactCTA />
+      <ContactCTA secondary={{ href: "/solutions", label: "See how I can help" }} />
     </>
   );
 }
