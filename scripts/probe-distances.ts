@@ -6,7 +6,7 @@ import { loadEnvConfig } from "@next/env";
 
 import { GEMINI_EMBEDDING_MODEL, generateGeminiEmbedding } from "../lib/gemini-embeddings";
 import { loadIngestionRecords } from "../lib/ingestion";
-import { PROBE_QUESTIONS, summarizeProbe } from "../lib/retrieval-probe";
+import { PROBE_QUESTIONS, summarizeProbe, type ProbeTopic } from "../lib/retrieval-probe";
 import { getSupabaseAdmin } from "../lib/supabase-admin";
 
 loadEnvConfig(process.cwd());
@@ -39,7 +39,7 @@ async function reportIndex(): Promise<void> {
 async function main(): Promise<void> {
   await reportIndex();
 
-  const results: { topic: "on" | "off"; distances: number[] }[] = [];
+  const results: { topic: ProbeTopic; distances: number[] }[] = [];
   print("topic lang best   5th    top match             question");
 
   for (const probe of PROBE_QUESTIONS) {
@@ -65,6 +65,8 @@ async function main(): Promise<void> {
   print(summary.midpoint === null
     ? "The groups overlap: no single threshold separates them."
     : `Midpoint between the groups:  ${summary.midpoint}\nAt that value, the thinnest on-topic question keeps ${summary.fewestKeptOnTopic} of 5 passages.`);
+  if (summary.closestNearMiss !== null) print(`Closest near-miss best match: ${summary.closestNearMiss.toFixed(4)}`);
+  if (summary.nearMissesUnderMidpoint !== null) print(`Near misses still getting context at the midpoint: ${summary.nearMissesUnderMidpoint}`);
 }
 
 main().catch((error: unknown) => {
