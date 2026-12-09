@@ -1,6 +1,7 @@
 import type { ChatCompletionMessageParam } from "openai/resources/chat/completions";
 
 import type { AskTitoMetadata, AskTitoSource } from "../types/ask-tito";
+import { detectLanguage } from "./detect-language";
 import { getSupabaseAdmin } from "./supabase-admin";
 import {
   GEMINI_EMBEDDING_MODEL,
@@ -9,13 +10,23 @@ import {
 import { getOpenRouterClient, getOpenRouterModel } from "./openrouter";
 
 export const UNAVAILABLE_RESPONSE = "I don't have information about that.";
+export const UNAVAILABLE_RESPONSE_ES = "No tengo información sobre eso.";
 export const OUT_OF_SCOPE_RESPONSE = "Ask me about Tito's experience, projects, leadership, or technical background.";
+export const OUT_OF_SCOPE_RESPONSE_ES = "Pregúntame sobre la experiencia, los proyectos, el liderazgo o el perfil técnico de Tito.";
 export const MAX_QUESTION_LENGTH = 500;
 const TOP_K = 5;
 const CACHE_TTL_MS = 60_000;
 const retrievalCache = new Map<string, { expiresAt: number; value: readonly AskTitoSource[] }>();
 
-const SYSTEM_PROMPT = `You are Tito's Career Assistant.
+export function outOfScopeResponse(question: string): string {
+  return detectLanguage(question) === "es" ? OUT_OF_SCOPE_RESPONSE_ES : OUT_OF_SCOPE_RESPONSE;
+}
+
+export function unavailableResponse(question: string): string {
+  return detectLanguage(question) === "es" ? UNAVAILABLE_RESPONSE_ES : UNAVAILABLE_RESPONSE;
+}
+
+const systemPrompt = (fallback: string) => `You are Tito's Career Assistant.
 
 You only answer questions using the supplied context.
 
@@ -23,7 +34,7 @@ Rules:
 - Never invent experience.
 - Never fabricate metrics.
 - Never guess.
-- If information is unavailable, say exactly: "${UNAVAILABLE_RESPONSE}"
+- If information is unavailable, say exactly: "${fallback}"
 - Answer professionally and keep answers concise.
 - Prioritize measurable impact when it is explicitly present in context.
 - Highlight leadership and architecture experience when relevant.
@@ -113,6 +124,14 @@ function isMetadata(value: unknown): value is AskTitoMetadata {
   );
 }
 
+export function buildMatchRequest(queryEmbedding: number[]) {
+  return {
+    query_embedding: queryEmbedding,
+    query_model: GEMINI_EMBEDDING_MODEL,
+    match_count: TOP_K,
+  };
+}
+
 export async function retrieveCareerContext(
   question: string,
 ): Promise<readonly AskTitoSource[]> {
@@ -127,11 +146,7 @@ export async function retrieveCareerContext(
 
   const { data, error } = await getSupabaseAdmin().rpc(
     "match_career_documents",
-    {
-      query_embedding: queryEmbedding,
-      query_model: GEMINI_EMBEDDING_MODEL,
-      match_count: TOP_K,
-    },
+    buildMatchRequest(queryEmbedding),
   );
 
   if (error) {
@@ -190,13 +205,13 @@ export async function retrieveCareerContext(
   return sources;
 }
 
-function buildMessages(question: string, sources: readonly AskTitoSource[]): ChatCompletionMessageParam[] {
+export function buildMessages(question: string, sources: readonly AskTitoSource[]): ChatCompletionMessageParam[] {
   const context = sources.map((source, index) =>
     `[SOURCE ${index + 1}]\nTitle: ${source.title}\nType: ${source.source}\n${source.excerpt}`,
   ).join("\n\n");
 
   return [
-    { role: "system", content: SYSTEM_PROMPT },
+    { role: "system", content: systemPrompt(unavailableResponse(question)) },
     {
       role: "user",
       content: `CONTEXT:\n\n<retrieved_context>\n${context}\n</retrieved_context>\n\nQUESTION:\n\n${question}\n\nANSWER:`,

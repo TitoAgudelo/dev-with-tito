@@ -3,7 +3,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { gsap } from "gsap";
 
-const technologies = ["AWS", "Kubernetes", "Kafka", "OpenAI", "Anthropic", "Terraform", "Postgres", "Redis"] as const;
+const technologies = ["AWS", "OpenAI", "Anthropic", "Terraform", "Postgres", "Redis"] as const;
 
 export default function CapabilityOrbit() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -41,7 +41,7 @@ export default function CapabilityOrbit() {
           <div className="orbit-ring orbit-ring--outer" aria-hidden="true" />
           <div className="orbit-ring orbit-ring--inner" aria-hidden="true" />
           <div className="orbit-core"><span>AI</span><strong>Architecture</strong><small>Human in the loop</small></div>
-          <ul className="orbit-nodes">
+          <ul className="orbit-nodes" style={{ "--node-count": technologies.length } as CSSProperties}>
             {technologies.map((technology, index) => (
               <li key={technology} style={{ "--node-index": index } as CSSProperties}>{technology}</li>
             ))}

@@ -101,3 +101,21 @@ test("orbit labels stay inside narrow phones", async () => {
   assert.doesNotMatch(stylesheet, /translateX\(min\(38vw, 20rem\)\)/);
   assert.equal(stylesheet.match(/translateX\(min\(38vw, calc\(50vw - 3\.25rem\), 20rem\)\)/g)?.length, 3);
 });
+
+test("orbit labels keep equal spacing, so they do not pile up on phones", async () => {
+  const stylesheet = await source("../app/globals.css");
+  assert.doesNotMatch(stylesheet, /animation-delay: calc\(var\(--node-index\)/);
+});
+
+test("the orbit spaces however many labels it has evenly", async () => {
+  const stylesheet = await source("../app/globals.css");
+  const orbit = await source("../app/components/experience/CapabilityOrbit.tsx");
+  assert.match(stylesheet, /--node-angle: calc\(var\(--node-index\) \* 360deg \/ var\(--node-count\)\);/);
+  assert.match(orbit, /"--node-count": technologies\.length/);
+  assert.doesNotMatch(orbit, /Kubernetes/);
+});
+
+test("the orbit does not list technologies the owner has not used", async () => {
+  const orbit = await source("../app/components/experience/CapabilityOrbit.tsx");
+  assert.doesNotMatch(orbit, /Kafka|Kubernetes/);
+});

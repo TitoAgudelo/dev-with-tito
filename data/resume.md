@@ -78,7 +78,7 @@ LLM API integration, prompt engineering, Gemini embeddings, RAG workflows, vecto
 Engagements in this period:
 
 - Fanatics — Trading Tower (2024, concurrent): React and Ant Design interfaces with charts, integrated with Go-based APIs.
-- EPAM Systems — Lead Software Engineer (2023 – 2025): Technical leadership as a Lead Software Engineer.
+- EPAM Systems — Lead Software Engineer (2023 – 2025): Technical leadership as a Lead Software Engineer. Infrastructure-as-code experience with Terraform.
 - TaskRabbit — Mobile engineering (2020): React Native features, TypeScript migration, and Detox tests.
 - Google Fiber — Web (2017): Website redesign with Web Components and JavaScript.
 
@@ -140,6 +140,12 @@ His Ask Tito project uses Gemini embeddings and Supabase with PostgreSQL and pgv
 Tito began his professional development career in 2012. His experience spans frontend development, full-stack product engineering, mobile applications, consulting, technical leadership, and AI-related product experimentation.
 
 The timeline above summarizes his professional progression and selected engagements; it is not intended to imply uninterrupted employment in each listed role or separate full-time positions for overlapping clients.
+
+## Education
+
+<!-- sync:education -->
+- Bachelor's degree in Computer Science, Universidad Piloto de Colombia, 2007 – 2012
+<!-- /sync:education -->
 
 ## Public Measurement Note
 

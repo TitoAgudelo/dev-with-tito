@@ -4,11 +4,11 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import {
   AskTitoValidationError,
-  OUT_OF_SCOPE_RESPONSE,
-  UNAVAILABLE_RESPONSE,
   classifyQuestion,
   createGroundedAnswerStream,
+  outOfScopeResponse,
   retrieveCareerContext,
+  unavailableResponse,
   validateQuestion,
 } from "../../../lib/rag";
 
@@ -228,7 +228,7 @@ export async function POST(request: NextRequest) {
     if (classification !== "allowed") {
       logInfo(requestId, stage, "Returning out-of-scope response");
 
-      return staticStream(OUT_OF_SCOPE_RESPONSE, requestId);
+      return staticStream(outOfScopeResponse(question), requestId);
     }
 
     stage = "retrieve_context";
@@ -245,7 +245,7 @@ export async function POST(request: NextRequest) {
     if (sources.length === 0) {
       logInfo(requestId, stage, "No context sources found");
 
-      return staticStream(UNAVAILABLE_RESPONSE, requestId);
+      return staticStream(unavailableResponse(question), requestId);
     }
 
     stage = "create_completion";

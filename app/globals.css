@@ -2259,7 +2259,7 @@ select {
 }
 
 .orbit-nodes li {
-  --node-angle: calc(var(--node-index) * 45deg);
+  --node-angle: calc(var(--node-index) * 360deg / var(--node-count));
   position: absolute;
   top: calc(50% - 1.25rem);
   left: calc(50% - 3rem);
@@ -2275,7 +2275,6 @@ select {
   font-family: var(--font-family-mono);
   font-size: clamp(0.5625rem, 1.3vw, 0.75rem);
   animation: node-orbit 34s linear infinite;
-  animation-delay: calc(var(--node-index) * -0.32s);
   will-change: transform;
 }
 

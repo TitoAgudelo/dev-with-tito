@@ -18,8 +18,9 @@ Branch: `chore/site-audit-fixes`. Last updated 2026-12-08.
 | `match_career_documents` versioned, `max_distance` proposal, distance probe | `6448caf` |
 | Phase 6: 30-minute booking button, reference price slot | `b15ac7d` |
 
-Separate pushed branches off `main`, merged by the owner: `chore/next-security-upgrade`
-(`b2616f1`, merge first) and `fix/resume-privacy` (`55ec55d`, merge second).
+2026-12-08: PR #9 merged this branch (up to `83055f8`) into `main` and it deployed, ahead of the
+index rebuild. The résumé privacy fix (`55ec55d`) went in with it. `chore/next-security-upgrade`
+(`b2616f1`) is still not merged. Later commits on this branch are not in `main`.
 
 ## Owner decisions
 
@@ -47,22 +48,32 @@ Separate pushed branches off `main`, merged by the owner: `chore/next-security-u
 | Photo | `content/profile.ts` |
 | Reference price (EN and ES) | `content/solutions.ts` |
 
-## Remaining, in this order (owner decision, 2026-12-08)
+## Remaining, in this order
 
-1. Phase 7: done.
-2. The owner merges the privacy and Next.js PRs; then merge `main` into
-   `chore/site-audit-fixes` and resolve the lockfile.
-3. Rebuild the Ask Tito index (**ask first**).
-4. Rerun `npm run probe:distances` and propose a threshold.
-5. Apply `supabase/migrations/20261208000100_*` and pass that threshold as `max_distance` from
+1. The owner merges `chore/next-security-upgrade`; then merge `main` into this branch, resolve the
+   lockfile, run `npm run check`, push.
+2. The owner confirms the threshold.
+3. Apply `supabase/migrations/20261208000100_*` and pass the threshold as `max_distance` from
    `lib/rag.ts` (**ask first**). Do not run `supabase db push` before this: it would apply it.
-6. Push and draft the PR description.
+4. Open the follow-up PR; the owner merges to deploy.
 
-## Distance probe before reindexing (provisional)
+After any later change to `data/`, rerun `npm run ingest:gemini` (**ask first**: it is the
+production index).
 
-181 indexed rows, all `gemini-embedding-001`; 30 no longer match `data/` (190 chunks now); no
-orphaned files. Best match: on-topic 0.160–0.261, off-topic 0.434–0.509. No threshold chosen.
-The off-topic set is clearly unrelated; add near-miss questions before choosing one.
+## Distance probe after reindexing (2026-12-08)
+
+Reindexed at `3476752`: 191 chunks, 43 embedded, 148 reused, 33 outdated rows removed. All rows
+are `gemini-embedding-001` and match `data/`.
+
+| Questions (10 each) | Best match |
+|---|---|
+| On-topic | 0.160 - 0.261 (fifth passage up to 0.278) |
+| Near miss | 0.206 - 0.301 |
+| Off-topic | 0.434 - 0.509 |
+
+Proposed `max_distance`: **0.35**, not yet confirmed. On-topic questions keep 5 of 5 passages and
+off-topic ones keep none, which returns the fixed "no information" reply. It does not filter near
+misses: all ten still get context, so the system prompt has to refuse them.
 
 ## Phase 7 results (`862edd7`, `20b21a5`)
 
@@ -80,12 +91,31 @@ axe, same script on both, page/viewport runs with a finding: serious contrast 17
 serious 1 to 0, moderate 20 to 0. `/rag` no longer scrolls sideways. The 404s the script reports
 on `main` are the two case study URLs renamed on this branch.
 
-Left as is: the one contrast flag is a case study stage number caught mid-fade, so
-`npm run audit:site` still exits 1. Home headings wider than their box do not collide.
+Re-audited 2026-12-08, both columns above reproduced against `main` at `4678b9c`.
+
+- Chat transcript: reachable by keyboard, visible focus ring and scrolls with the keys at 375 and 1440px.
+- Stage number contrast at 768px: accepted by the owner as a mid-animation state (see
+  "Documented audit exceptions").
+- Orbit labels at 375px: they stayed on screen but piled on each other while animating (also on
+  `main`). Fixed by removing the per-node `animation-delay`. At 320px they still overlap by about 13px.
+- Header button on `/es/soluciones` at 768px: fits, next to the menu button.
+
+Lighthouse for this branch was measured before the orbit change.
+
+## Documented audit exceptions
+
+Listed in `scripts/audit-exceptions.mjs`. `npm run audit:site` prints them and does not fail on them.
+
+| Rule | Where | Why accepted |
+|---|---|---|
+| `color-contrast` | Case study stage number (`0N / 04`), home and contact at 768px with motion on | Sampled partway through the scroll-driven cross-fade. A visitor who stops scrolling there does see faded text. |
+
+The same finding at another width, or on any other element, still fails the run.
 
 ## Working notes
 
 - After changing roles or dates run `npm run sync:data` and `npm run build:resume`.
 - Ask Tito does not filter on `distance` today: all five rows reach the model.
+- Kubernetes is not part of the owner's experience: do not list it.
 - Owner still to review the Ask Tito mini case in `content/expertise.ts`.
 - Owner still to review the case study constraints, decisions, trade-offs and lessons.
