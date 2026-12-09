@@ -50,27 +50,25 @@ index rebuild. The résumé privacy fix (`55ec55d`) went in with it. `chore/next
 
 ## Remaining, in this order
 
-1. **Ask Tito is down in production** (503, seen 2026-12-08): the chat model
-   `dots-studio/dots-3-note-preview:free` was withdrawn from OpenRouter. The owner sets
-   `OPENROUTER_CHAT_MODEL=anthropic/claude-haiku-5.5` in Vercel and `.env.local`, and redeploys.
-2. The owner runs `supabase/migrations/20261208000100_*` in the Supabase SQL editor (no database
-   password or CLI on the development machine). Confirmed threshold: 0.35.
-3. Only then push the commit that sends `max_distance`, and rerun `npm run eval:near-misses`.
-4. The owner merges `chore/next-security-upgrade`; then merge `main` into this branch, resolve the
-   lockfile, run `npm run check`, push.
-5. Open the follow-up PR; the owner merges to deploy.
+1. **Ask Tito is still down in production** (503, last seen 2026-12-08 after the owner reported the
+   model change): check the Vercel function logs for the request id. The code and `.env.local`
+   use `anthropic/claude-haiku-5.5`.
+2. Merge the follow-up PR. It includes the Next.js security upgrade (15.5.29, sharp 0.35.6,
+   source-map-js 1.3.0; `npm audit --omit=dev` reports 0). Production runs a critical Next.js
+   vulnerability until it ships. `chore/next-security-upgrade` can be closed.
+3. After that deploy, run `npm run eval:near-misses -- https://tito.website`.
+
+Done: the migration (verified 2026-12-08: `max_distance` in the signature, filters by model name,
+only the service role can call it), the 0.35 threshold in `lib/rag.ts` (on-topic and near-miss
+questions keep 5 passages, off-topic keep 0), the reindex, and bilingual replies.
 
 After any later change to `data/`, rerun `npm run ingest:gemini` (**ask first**: it is the
 production index).
 
-Checked again after the owner reported steps 1, 2 and 4 done: none had taken effect (live site
-503, `.env.local` unchanged, the database still runs the old function, `main` still at `b224751`).
-The off-scope reply is now bilingual and pushed. The threshold commit stays local.
-
 ## Near-miss eval (2026-12-08)
 
 `npm run eval:near-misses` asks the ten near misses through the chat route. 10 of 10 passed with
-`anthropic/claude-haiku-5.5`, before the threshold was sent (it removes none of their passages).
+`anthropic/claude-haiku-5.5`, again with the threshold and Next.js 15.5.29.
 No prompt tightening was needed; the refusal sentence now follows the question's language.
 
 ## Distance probe after reindexing (2026-12-08)
