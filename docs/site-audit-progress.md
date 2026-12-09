@@ -63,6 +63,10 @@ index rebuild. The résumé privacy fix (`55ec55d`) went in with it. `chore/next
 After any later change to `data/`, rerun `npm run ingest:gemini` (**ask first**: it is the
 production index).
 
+Checked again after the owner reported steps 1, 2 and 4 done: none had taken effect (live site
+503, `.env.local` unchanged, the database still runs the old function, `main` still at `b224751`).
+The off-scope reply is now bilingual and pushed. The threshold commit stays local.
+
 ## Near-miss eval (2026-12-08)
 
 `npm run eval:near-misses` asks the ten near misses through the chat route. 10 of 10 passed with
