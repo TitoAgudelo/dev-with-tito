@@ -18,9 +18,9 @@ Branch: `chore/site-audit-fixes`. Last updated 2026-12-08.
 | `match_career_documents` versioned, `max_distance` proposal, distance probe | `6448caf` |
 | Phase 6: 30-minute booking button, reference price slot | `b15ac7d` |
 
-Separate pushed branches off `main`, for the owner to merge: `chore/next-security-upgrade`
-(`b2616f1`, merge first) and `fix/resume-privacy` (`55ec55d`, merge second). Checked 2026-12-08:
-neither is in `origin/main` (`4678b9c`), and `origin/chore/site-audit-fixes` is behind the local branch.
+2026-12-08: PR #9 merged this branch (up to `83055f8`) into `main` and it deployed, ahead of the
+index rebuild. The résumé privacy fix (`55ec55d`) went in with it. `chore/next-security-upgrade`
+(`b2616f1`) is still not merged. Later commits on this branch are not in `main`.
 
 ## Owner decisions
 
@@ -48,16 +48,16 @@ neither is in `origin/main` (`4678b9c`), and `origin/chore/site-audit-fixes` is 
 | Photo | `content/profile.ts` |
 | Reference price (EN and ES) | `content/solutions.ts` |
 
-## Remaining, in this order (owner decision, 2026-12-08)
+## Remaining, in this order
 
 The index lives in the same Supabase project as production, so it is rebuilt right before the
-final deploy: the live assistant changes as soon as it runs, ahead of the new site.
+final deploy. The live assistant is still answering from the old index.
 
-1. The owner opens and merges `chore/next-security-upgrade`, then `fix/resume-privacy`.
-2. Merge `main` into `chore/site-audit-fixes`, resolve the lockfile, run `npm run check`, push.
-3. Finish the content: Kafka and Terraform (waiting on which projects), then draft the PR
-   description and have the owner review it.
-4. When the PR is ready to merge: `npm run ingest:gemini` (**ask first**).
+1. The owner opens and merges `chore/next-security-upgrade`; then merge `main` into this branch,
+   resolve the lockfile, run `npm run check`, push.
+2. Finish the content: Kafka and Terraform (waiting on which projects).
+3. Open the follow-up PR for the commits that are not in `main`.
+4. When it is ready to merge: `npm run ingest:gemini` (**ask first**).
 5. `npm run probe:distances` and propose a threshold.
 6. Apply `supabase/migrations/20261208000100_*` and pass that threshold as `max_distance` from
    `lib/rag.ts` (**ask first**). Do not run `supabase db push` before this: it would apply it.
