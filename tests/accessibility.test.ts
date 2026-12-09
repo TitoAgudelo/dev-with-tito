@@ -106,3 +106,11 @@ test("orbit labels keep equal spacing, so they do not pile up on phones", async 
   const stylesheet = await source("../app/globals.css");
   assert.doesNotMatch(stylesheet, /animation-delay: calc\(var\(--node-index\)/);
 });
+
+test("the orbit spaces however many labels it has evenly", async () => {
+  const stylesheet = await source("../app/globals.css");
+  const orbit = await source("../app/components/experience/CapabilityOrbit.tsx");
+  assert.match(stylesheet, /--node-angle: calc\(var\(--node-index\) \* 360deg \/ var\(--node-count\)\);/);
+  assert.match(orbit, /"--node-count": technologies\.length/);
+  assert.doesNotMatch(orbit, /Kubernetes/);
+});

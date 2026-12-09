@@ -2259,7 +2259,7 @@ select {
 }
 
 .orbit-nodes li {
-  --node-angle: calc(var(--node-index) * 45deg);
+  --node-angle: calc(var(--node-index) * 360deg / var(--node-count));
   position: absolute;
   top: calc(50% - 1.25rem);
   left: calc(50% - 3rem);
