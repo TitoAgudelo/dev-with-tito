@@ -101,3 +101,8 @@ test("orbit labels stay inside narrow phones", async () => {
   assert.doesNotMatch(stylesheet, /translateX\(min\(38vw, 20rem\)\)/);
   assert.equal(stylesheet.match(/translateX\(min\(38vw, calc\(50vw - 3\.25rem\), 20rem\)\)/g)?.length, 3);
 });
+
+test("orbit labels keep equal spacing, so they do not pile up on phones", async () => {
+  const stylesheet = await source("../app/globals.css");
+  assert.doesNotMatch(stylesheet, /animation-delay: calc\(var\(--node-index\)/);
+});
