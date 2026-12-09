@@ -15,6 +15,8 @@ export const OUT_OF_SCOPE_RESPONSE = "Ask me about Tito's experience, projects, 
 export const OUT_OF_SCOPE_RESPONSE_ES = "Pregúntame sobre la experiencia, los proyectos, el liderazgo o el perfil técnico de Tito.";
 export const MAX_QUESTION_LENGTH = 500;
 const TOP_K = 5;
+/** Cosine distance. Off-topic questions probe at 0.43 or more, on-topic passages at 0.28 or less. */
+export const MAX_DISTANCE = 0.35;
 const CACHE_TTL_MS = 60_000;
 const retrievalCache = new Map<string, { expiresAt: number; value: readonly AskTitoSource[] }>();
 
@@ -129,6 +131,7 @@ export function buildMatchRequest(queryEmbedding: number[]) {
     query_embedding: queryEmbedding,
     query_model: GEMINI_EMBEDDING_MODEL,
     match_count: TOP_K,
+    max_distance: MAX_DISTANCE,
   };
 }
 
