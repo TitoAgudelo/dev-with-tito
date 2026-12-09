@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { getImpactMetrics, profile } from "../../../content/profile";
+import { siteConfig } from "../../../content/site";
 import Container from "../foundation/Container";
 import MetricGroup from "../content/MetricGroup";
 
@@ -20,7 +21,7 @@ export default function HomeHero() {
           <div className="hero-actions">
             <Link href="/work" className="button-link button-link--primary">View selected work</Link>
             <Link href="/#contact" className="btn-outline">Start a conversation</Link>
-            <Link href="/docs/Tito-Agudelo-Resume-2025.pdf" className="text-link">Open résumé <span aria-hidden="true">(PDF)</span></Link>
+            <Link href={siteConfig.resume.url} className="text-link">Open résumé <span aria-hidden="true">(PDF)</span></Link>
           </div>
         </div>
         <div className="home-hero__portrait">

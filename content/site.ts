@@ -9,6 +9,8 @@ export interface NavigationItem {
   readonly match: NavigationMatch;
   readonly priority: NavigationPriority;
   readonly status: PublicationStatus;
+  /** Set on Spanish menus for pages that only exist in English. */
+  readonly englishOnly?: boolean;
 }
 
 export interface SocialProfile {
@@ -23,8 +25,9 @@ export const siteConfig = {
   canonicalOrigin: "https://tito.website",
   email: "titoarturoagudelo@gmail.com",
   location: "Bogotá, Colombia",
+  calendly: { url: "https://calendly.com/titoarturoagudelo/30min" },
   resume: {
-    url: "/docs/Tito-Agudelo-Resume-2025.pdf",
+    url: "/docs/Tito-Agudelo-Resume.pdf",
     label: "Résumé (PDF)",
   },
   navigation: [

@@ -45,7 +45,7 @@ const KNOWLEDGE_BASE: readonly RAGDocument[] = [
     id: "automation",
     title: "AI automation and workflows",
     content:
-      "Tito's AI-assisted engineering approach combines probabilistic tools with deterministic checks. Agent, voice, and workflow concepts on this site are explicitly marked as future demo architecture until working prototypes and evidence are available.",
+      "Tito's AI-assisted engineering approach combines probabilistic tools with deterministic checks. Agent, voice, and workflow concepts on this site are explicitly marked as in progress until working prototypes and evidence are available.",
     tags: ["automation", "agents", "llm", "workflow", "reliability"],
   },
   {

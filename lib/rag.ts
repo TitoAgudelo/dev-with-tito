@@ -123,7 +123,7 @@ export async function retrieveCareerContext(
     return cached.value;
   }
 
-  const queryEmbedding = await generateGeminiEmbedding(question);
+  const queryEmbedding = await generateGeminiEmbedding(question, "RETRIEVAL_QUERY");
 
   const { data, error } = await getSupabaseAdmin().rpc(
     "match_career_documents",

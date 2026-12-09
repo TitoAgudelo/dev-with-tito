@@ -49,7 +49,7 @@ test("unrelated questions stream the fixed career-scope response without provide
 });
 
 test("Ask Tito page lazy-loads the premium chat island", async () => {
-  const page = await readFile(new URL("../app/ask/page.tsx", import.meta.url), "utf8");
+  const page = await readFile(new URL("../app/(en)/ask/page.tsx", import.meta.url), "utf8");
   assert.match(page, /dynamic\(\(\) => import/);
   assert.match(page, /Ask Tito/);
   assert.match(page, /retrieved career context/i);

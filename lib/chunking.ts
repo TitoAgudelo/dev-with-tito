@@ -7,7 +7,8 @@ export const CHUNK_SIZE = 800;
 export const CHUNK_OVERLAP = 150;
 
 function markdownBlocks(markdown: string): string[] {
-  const lines = markdown.replaceAll("\r\n", "\n").split("\n");
+  const visible = markdown.replace(/<!--[\s\S]*?-->/g, "");
+  const lines = visible.replaceAll("\r\n", "\n").split("\n");
   const blocks: string[] = [];
   let current: string[] = [];
   let mode: "text" | "list" = "text";

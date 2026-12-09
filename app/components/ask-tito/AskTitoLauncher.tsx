@@ -15,7 +15,8 @@ const FULL_PAGE_PATH = "/ask";
 
 /**
  * Floating, non-modal chat. The conversation stays mounted once opened, so
- * closing the panel or changing route never throws the transcript away.
+ * closing the panel or changing route keeps the transcript. Crossing between the
+ * English and Spanish root layouts reloads the document and starts it afresh.
  */
 export default function AskTitoLauncher() {
   const pathname = usePathname();
@@ -107,7 +108,7 @@ export default function AskTitoLauncher() {
         data-lenis-prevent
         hidden={!open}
       >
-        <header className="ask-launcher__header">
+        <div className="ask-launcher__header">
           <div>
             <h2 id={titleId}>{copy.panelTitle}</h2>
             <p>{copy.panelSubtitle}</p>
@@ -118,7 +119,7 @@ export default function AskTitoLauncher() {
               <span aria-hidden="true">×</span>
             </button>
           </div>
-        </header>
+        </div>
         <div className="ask-launcher__body">
           {everOpened ? (
             <AskTitoChat

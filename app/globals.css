@@ -1062,6 +1062,31 @@ select {
   color: var(--color-text-secondary);
 }
 
+.career-badge {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  border: var(--border-width-1) solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: 0.75em;
+}
+
+.career-entry .career-engagements {
+  padding-left: 0;
+  list-style: none;
+}
+
+.career-engagements span:not(.career-badge) {
+  display: block;
+}
+
+.profile-photo {
+  width: min(100%, 18rem);
+  height: auto;
+  border-radius: var(--space-2);
+}
+
 .career-entry ul {
   display: flex;
   margin: var(--space-2) 0 0;
@@ -1378,6 +1403,28 @@ select {
   flex-direction: column;
   gap: var(--space-3);
   list-style: none;
+}
+
+.capability-group__evidence h4 {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.capability-group__evidence dl {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.capability-group__evidence dt {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.capability-group__evidence dd {
+  margin: 0;
+  color: var(--color-text-secondary);
 }
 
 .capability-group__evidence a {
@@ -2088,7 +2135,7 @@ select {
 
 .impact-item small {
   margin-top: 0.35rem;
-  color: #d0cec9; /* ≥ 4.5:1 on #111111 even when the item is dimmed to 0.6 */
+  color: #d0cec9; /* ≥ 4.5:1 on #111111 even when the item is dimmed to 0.65 */
   font-size: 0.75rem;
 }
 
@@ -2234,11 +2281,11 @@ select {
 
 @keyframes node-orbit {
   from {
-    transform: rotate(var(--node-angle)) translateX(min(38vw, 20rem)) rotate(calc(var(--node-angle) * -1));
+    transform: rotate(var(--node-angle)) translateX(min(38vw, calc(50vw - 3.25rem), 20rem)) rotate(calc(var(--node-angle) * -1));
   }
 
   to {
-    transform: rotate(calc(var(--node-angle) + 360deg)) translateX(min(38vw, 20rem)) rotate(calc((var(--node-angle) + 360deg) * -1));
+    transform: rotate(calc(var(--node-angle) + 360deg)) translateX(min(38vw, calc(50vw - 3.25rem), 20rem)) rotate(calc((var(--node-angle) + 360deg) * -1));
   }
 }
 
@@ -2484,6 +2531,35 @@ select {
   text-transform: uppercase;
 }
 
+.playground-grid--progress {
+  margin-top: 1rem;
+}
+
+.playground-card--progress {
+  min-height: 12rem;
+  border-style: dashed;
+  background: transparent;
+  transform: none;
+  will-change: auto;
+}
+
+.playground-card--progress:hover {
+  box-shadow: none;
+}
+
+.playground-card--progress h3 {
+  font-size: var(--font-size-h3);
+}
+
+.playground-card--progress p {
+  font-size: 0.875rem;
+}
+
+.playground-card--progress .playground-card__index,
+.playground-card--progress small {
+  color: var(--color-text-secondary);
+}
+
 .terminal-section {
   padding-block: clamp(7rem, 16vw, 13rem);
   background: #111111;
@@ -2709,6 +2785,19 @@ select {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .playground-grid--progress {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tablets: the wider list minimum would push the heading into it. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .impact-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
   .terminal-layout {
     grid-template-columns: minmax(0, 0.9fr) minmax(24rem, 1.1fr);
     align-items: center;
@@ -2744,15 +2833,20 @@ select {
 
   .orbit-nodes li {
     animation: none;
-    transform: rotate(var(--node-angle)) translateX(min(38vw, 20rem)) rotate(calc(var(--node-angle) * -1));
+    transform: rotate(var(--node-angle)) translateX(min(38vw, calc(50vw - 3.25rem), 20rem)) rotate(calc(var(--node-angle) * -1));
   }
 
   .case-story {
     min-height: auto;
   }
+
+  /* Without the scroll timeline the four stages must read one after another. */
+  .case-story__stage {
+    grid-area: auto;
+  }
 }
 
-/* Ask Tito AI -------------------------------------------------------------- */
+/* Ask Tito -------------------------------------------------------------- */
 .ask-page {
   position: relative;
   min-height: 100svh;
@@ -2893,7 +2987,7 @@ select {
 }
 
 .ask-suggestions button>span {
-  color: #6f6d68;
+  color: #85837f;
   font-family: var(--font-family-mono);
   font-size: 0.625rem;
 }
@@ -2926,7 +3020,7 @@ select {
 .ask-message__meta {
   display: flex;
   justify-content: space-between;
-  color: #817f7a;
+  color: #85837f;
   font-family: var(--font-family-mono);
   font-size: 0.625rem;
   letter-spacing: 0.1em;
@@ -2987,7 +3081,7 @@ select {
 }
 
 .ask-sources>span {
-  color: #777570;
+  color: #85837f;
   font-family: var(--font-family-mono);
   font-size: 0.625rem;
   letter-spacing: 0.1em;
@@ -3120,7 +3214,7 @@ select {
   margin-top: 0.75rem;
   justify-content: space-between;
   gap: 1rem;
-  color: #716f6a;
+  color: #85837f;
   font-family: var(--font-family-mono);
   font-size: 0.5625rem;
 }
@@ -3253,4 +3347,43 @@ select {
   .ask-typing i {
     animation: none;
   }
+}
+.case-diagram {
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+}
+
+.case-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-4);
+  margin: 0 0 var(--space-6);
+}
+
+.case-metrics div {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-metrics dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.case-metrics dd:first-of-type {
+  order: -1;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+}
+
+.conversion-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.conversion-cta__actions > a {
+  white-space: nowrap;
 }

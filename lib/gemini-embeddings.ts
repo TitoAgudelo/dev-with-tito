@@ -39,21 +39,31 @@ function normalizeEmbedding(values: readonly number[]): number[] {
   return values.map((value) => value / norm);
 }
 
+export type EmbeddingTaskType = "RETRIEVAL_DOCUMENT" | "RETRIEVAL_QUERY";
+
+/** Indexed chunks use the document type; visitor questions use the query type. */
+export function buildEmbeddingRequest(
+  input: string,
+  taskType: EmbeddingTaskType = "RETRIEVAL_DOCUMENT",
+) {
+  return {
+    model: GEMINI_EMBEDDING_MODEL,
+    contents: input,
+    config: { outputDimensionality: EMBEDDING_DIMENSIONS, taskType },
+  };
+}
+
 export async function generateGeminiEmbedding(
   input: string,
+  taskType?: EmbeddingTaskType,
 ): Promise<number[]> {
   if (!input.trim()) {
     throw new Error("No se puede generar un embedding de texto vacío.");
   }
 
-  const response = await getClient().models.embedContent({
-    model: GEMINI_EMBEDDING_MODEL,
-    contents: input,
-    config: {
-      outputDimensionality: EMBEDDING_DIMENSIONS,
-      taskType: "RETRIEVAL_DOCUMENT",
-    },
-  });
+  const response = await getClient().models.embedContent(
+    buildEmbeddingRequest(input, taskType),
+  );
 
   const values = response.embeddings?.[0]?.values;
 

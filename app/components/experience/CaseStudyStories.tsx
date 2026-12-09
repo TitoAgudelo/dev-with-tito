@@ -64,12 +64,12 @@ export default function CaseStudyStories({ projects }: { readonly projects: read
               </aside>
               <div className="case-story__stages">
                 {stages.map((stage, index) => (
-                  <section key={stage.label} className="case-story__stage" data-case-stage aria-labelledby={`${project.slug}-${stage.label}`}>
+                  <div key={stage.label} className="case-story__stage" data-case-stage>
                     <span>0{index + 1} / 04</span>
-                    <h4 id={`${project.slug}-${stage.label}`}>{stage.label}</h4>
+                    <h4>{stage.label}</h4>
                     <p>{stage.text}</p>
                     {index === stages.length - 1 ? <Link href={`/work/${project.slug}`}>Read the complete case study <span aria-hidden="true">↗</span></Link> : null}
-                  </section>
+                  </div>
                 ))}
               </div>
             </div>

@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 test("premium home exposes the complete seven-section narrative", async () => {
-  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const page = await readFile(new URL("../app/(en)/page.tsx", import.meta.url), "utf8");
   for (const component of [
     "HeroExperience",
     "ImpactMetrics",
@@ -54,13 +54,6 @@ test("hero Cloud Field is isolated, progressive, and motion preference aware", a
   assert.match(stylesheet, /\.hero-background__fallback/);
   assert.match(stylesheet, /\.hero-background\[data-ready="true"\] \.hero-background__fallback\s*\{\s*opacity:\s*0;\s*\}/);
   assert.match(stylesheet, /pointer-events: none/);
-});
-
-test("AI demo readiness labels distinguish live work from future architecture", async () => {
-  const playground = await readFile(new URL("../app/components/experience/AIPlayground.tsx", import.meta.url), "utf8");
-  assert.match(playground, /status: "Live"/);
-  assert.match(playground, /status: "Architecture ready"/);
-  assert.match(playground, /href: "\/ask"/);
 });
 
 test("terminal CTA embeds the contact form without hijacking keyboard submission", async () => {

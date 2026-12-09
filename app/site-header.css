@@ -296,6 +296,17 @@ body:has(.experience-hero) .site-header:not([data-theme]) {
   }
 }
 
+/* Spanish labels plus the "EN" badges do not fit beside the button on tablets. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  html[lang="es"] .desktop-nav {
+    display: none;
+  }
+
+  html[lang="es"] .mobile-nav {
+    display: block;
+  }
+}
+
 /* "Work with me" no longer fits beside the logo and toggle; the menu's Contact link covers it. */
 @media (max-width: 22.49rem) {
   .site-header__cta {
@@ -322,4 +333,13 @@ body:has(.experience-hero) .site-header:not([data-theme]) {
     background: Canvas;
     opacity: 1;
   }
+}
+
+.english-badge {
+  margin-left: 0.25rem;
+  padding: 0 0.25rem;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  font-size: 0.625rem;
+  vertical-align: super;
 }

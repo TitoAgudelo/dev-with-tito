@@ -1,5 +1,11 @@
 # Gametime — Senior Software Engineer, Mobile and Growth Engineering
 
+**Period:** 12/2025 – 10/2026, via Sombra. This role has ended.
+
+## New-User Activation
+
+Tito worked on new-user activation, with a funnel of 40–60k new users, and on strategies to drive those users to adopt and keep using the Gametime mobile app. The time period behind that figure is not stated, and no uplift figure is published.
+
 ## Project Overview
 
 Tito Agudelo worked at Gametime on a mobile-first ticket marketplace, contributing to product development initiatives focused on new user acquisition, onboarding, growth experimentation, and improving the customer experience.

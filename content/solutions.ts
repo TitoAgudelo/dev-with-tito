@@ -26,6 +26,7 @@ export interface SolutionsCopy {
     readonly title: string;
     readonly lead: string;
     readonly primaryCta: string;
+    readonly bookCta: string;
     readonly secondaryCta: string;
     readonly switchLabel: string;
   };
@@ -45,6 +46,8 @@ export interface SolutionsCopy {
     readonly kicker: string;
     readonly title: string;
     readonly models: readonly SolutionModel[];
+    /** One line under the models; hidden while null. */
+    readonly referencePrice: string | null;
     readonly fitTitle: string;
     readonly fit: readonly string[];
   };
@@ -77,6 +80,7 @@ const en: SolutionsCopy = {
     title: "Software built around your business.",
     lead: "Mobile apps, web platforms, AI assistants and full-stack products — built, modernized or reviewed by one senior engineer who stays close to the work.",
     primaryCta: "Start a conversation",
+    bookCta: "Book a 30-min call",
     secondaryCta: "See what I build",
     switchLabel: "Ver en español",
   },
@@ -135,7 +139,7 @@ const en: SolutionsCopy = {
     ],
   },
   process: {
-    kicker: "How we work",
+    kicker: "How I work",
     title: "Four steps, in small increments.",
     steps: [
       { title: "Understand", detail: "The business problem, the existing technical environment, the constraints and the outcome you want." },
@@ -152,6 +156,8 @@ const en: SolutionsCopy = {
       { title: "Ongoing partnership", detail: "A senior engineer embedded for long-term product development — the kind of engagement I prefer." },
       { title: "Review & advisory", detail: "An architecture review or technical guidance for a team facing a hard decision." },
     ],
+    // TODO(tito): reference price, one line (amount, currency and unit).
+    referencePrice: null,
     fitTitle: "Who I work with",
     fit: [
       "Startups building their first product",
@@ -163,9 +169,9 @@ const en: SolutionsCopy = {
     kicker: "Contact",
     title: "Tell me what you need to build.",
     lead: "Share the problem, the context and the outcome you are after.",
-    emailCta: "Email Tito",
+    emailCta: "Email me",
     emailSubject: "Custom solution inquiry",
-    askFirst: "Ask Tito AI first",
+    askFirst: "Ask Tito first",
     askFirstQuestion: "Can Tito build a custom app for my business?",
     formSubject: "Custom solution inquiry",
   },
@@ -186,8 +192,9 @@ const es: SolutionsCopy = {
   hero: {
     kicker: "Soluciones a medida",
     title: "Software construido alrededor de tu negocio.",
-    lead: "Apps móviles, plataformas web, asistentes de IA y productos full-stack: construidos, modernizados o revisados por un ingeniero senior que se mantiene cerca del trabajo.",
+    lead: "Construyo, modernizo y reviso apps móviles, plataformas web, asistentes de IA y productos full-stack, y me mantengo cerca del trabajo.",
     primaryCta: "Empecemos a conversar",
+    bookCta: "Agenda una llamada de 30 min",
     secondaryCta: "Mira lo que construyo",
     switchLabel: "View in English",
   },
@@ -246,7 +253,7 @@ const es: SolutionsCopy = {
     ],
   },
   process: {
-    kicker: "Cómo trabajamos",
+    kicker: "Cómo trabajo",
     title: "Cuatro pasos, en incrementos pequeños.",
     steps: [
       { title: "Entender", detail: "El problema de negocio, el entorno técnico actual, las restricciones y el resultado que buscas." },
@@ -260,9 +267,11 @@ const es: SolutionsCopy = {
     title: "Elige el formato que encaje.",
     models: [
       { title: "Proyecto definido", detail: "Un producto, funcionalidad o migración específica con un resultado acordado." },
-      { title: "Colaboración continua", detail: "Un ingeniero senior integrado al desarrollo del producto a largo plazo, el tipo de colaboración que prefiero." },
+      { title: "Colaboración continua", detail: "Me integro al desarrollo de tu producto a largo plazo, el tipo de colaboración que prefiero." },
       { title: "Revisión y asesoría", detail: "Una revisión de arquitectura o guía técnica para un equipo ante una decisión difícil." },
     ],
+    // TODO(tito): reference price, one line (amount, currency and unit).
+    referencePrice: null,
     fitTitle: "Con quién trabajo",
     fit: [
       "Startups que construyen su primer producto",
@@ -274,9 +283,9 @@ const es: SolutionsCopy = {
     kicker: "Contacto",
     title: "Cuéntame qué necesitas construir.",
     lead: "Comparte el problema, el contexto y el resultado que buscas.",
-    emailCta: "Escríbele a Tito",
+    emailCta: "Escríbeme",
     emailSubject: "Consulta de solución a medida",
-    askFirst: "Pregúntale primero a Tito AI",
+    askFirst: "Pregúntale primero a Ask Tito",
     askFirstQuestion: "¿Puede Tito construir una aplicación a medida para mi negocio?",
     formSubject: "Consulta de solución a medida",
   },

@@ -1,5 +1,7 @@
 # Fanatics — Trading Tower
 
+**Period:** 2024 (freelance, concurrent with EPAM Systems)
+
 ## Project Overview
 
 Tito Agudelo contributed to Trading Tower at Fanatics, working on a technically challenging and interesting product that combined modern frontend engineering, data visualization, API integration, and machine learning-related functionality.

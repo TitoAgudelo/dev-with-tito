@@ -358,7 +358,7 @@ export async function POST(request: NextRequest) {
     ));
 
     return jsonError(
-      "Ask Tito AI is temporarily unavailable. Please try again later.",
+      "Ask Tito is temporarily unavailable. Please try again later.",
       503,
       requestId,
     );

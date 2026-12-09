@@ -63,13 +63,13 @@ test("sitemap contains canonical content routes and excludes the contact fragmen
 
 test("all Phase 2 route entry points exist", async () => {
   for (const path of [
-    "../app/page.tsx",
-    "../app/work/page.tsx",
-    "../app/work/[slug]/page.tsx",
-    "../app/expertise/page.tsx",
-    "../app/about/page.tsx",
-    "../app/ask/page.tsx",
-    "../app/contact/page.tsx",
+    "../app/(en)/page.tsx",
+    "../app/(en)/work/page.tsx",
+    "../app/(en)/work/[slug]/page.tsx",
+    "../app/(en)/expertise/page.tsx",
+    "../app/(en)/about/page.tsx",
+    "../app/(en)/ask/page.tsx",
+    "../app/(en)/contact/page.tsx",
   ]) {
     const source = await readFile(new URL(path, import.meta.url), "utf8");
     assert.ok(source.length > 0);
