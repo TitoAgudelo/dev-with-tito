@@ -8,7 +8,7 @@ import { POST } from "../app/api/chat/route";
 import { FALLBACK_ANSWERS, SUGGESTED_QUESTIONS } from "../content/ask-tito";
 import { detectLanguage } from "../lib/detect-language";
 import { nearMissProblems } from "../lib/near-miss-eval";
-import { buildMessages, outOfScopeResponse, unavailableResponse } from "../lib/rag";
+import { MAX_DISTANCE, buildMatchRequest, buildMessages, outOfScopeResponse, unavailableResponse } from "../lib/rag";
 import { PROBE_QUESTIONS } from "../lib/retrieval-probe";
 
 test("the language of every probe and suggested question is detected", () => {
@@ -36,6 +36,12 @@ test("the prompt asks for the refusal sentence in the question's language only",
   assert.match(prompt("¿Tito necesita visa?"), /say exactly: "No tengo información sobre eso\."/);
   assert.doesNotMatch(prompt("¿Tito necesita visa?"), /I don't have information/);
   assert.match(prompt("Has Tito shipped a Flutter app?"), /say exactly: "I don't have information about that\."/);
+});
+
+test("retrieval sends the confirmed distance threshold", () => {
+  assert.equal(MAX_DISTANCE, 0.35);
+  assert.equal(buildMatchRequest([0.1]).max_distance, 0.35);
+  assert.equal(buildMatchRequest([0.1]).match_count, 5);
 });
 
 test("a refusal with only supported numbers passes", () => {

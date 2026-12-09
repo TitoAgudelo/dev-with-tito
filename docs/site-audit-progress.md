@@ -43,22 +43,44 @@ index rebuild. The résumé privacy fix (`55ec55d`) went in with it. `chore/next
 
 | What | Where |
 |---|---|
-| Time period for 40–60k | `content/projects.ts`, Gametime metrics |
-| Other metrics and team size, all three cases (shown only in development) | `content/projects.ts` |
-| Photo | `content/profile.ts` |
-| Reference price (EN and ES) | `content/solutions.ts` |
+| Time period behind the 40-60k figure | `content/projects.ts:98`, Gametime metrics |
+| Team size, Gametime, Fanatics and TaskRabbit (other metrics too; shown only in development) | `content/projects.ts:103, 156, 209` |
+| Reference price, one line each: amount, currency and unit (EN and ES) | `content/solutions.ts:159, 273` |
+| Portrait photo: add to `public/` and set `{ src, width, height }` | `content/profile.ts:25` |
 
-## Remaining, in this order
+Also for the owner: review the Ask Tito mini case in `content/expertise.ts`, and the case study
+constraints, decisions, trade-offs and lessons. After adding facts to `content/`, run
+`npm run sync:data` and `npm run build:resume`, then reindex (**ask first**).
 
-1. The owner merges `chore/next-security-upgrade`; then merge `main` into this branch, resolve the
-   lockfile, run `npm run check`, push.
-2. The owner confirms the threshold.
-3. Apply `supabase/migrations/20261208000100_*` and pass the threshold as `max_distance` from
-   `lib/rag.ts` (**ask first**). Do not run `supabase db push` before this: it would apply it.
-4. Open the follow-up PR; the owner merges to deploy.
+## Final state (2026-12-09)
+
+Live (`main` at `7a53c95`, PR #10): the site audit work, the reindexed Ask Tito, the Spanish
+no-information reply, the working chat model, and the near-miss eval, which passes 10 of 10 against
+https://tito.website.
+
+**Not live yet: the follow-up PR from `chore/site-audit-fixes`** (the 0.35 `max_distance`
+threshold, the Next.js security upgrade, the Kubernetes/Kafka orbit fix, Terraform and tools in
+`data/`, the bilingual off-scope reply, 14px widget text with fixed padding, and these docs). The
+database migration is already applied, so merging it is safe.
+
+- Until it merges, production runs Next.js 15.5.25 with a critical advisory (the branch has 15.5.29;
+  `npm audit --omit=dev` reports 0).
+- `chore/next-security-upgrade` (`b2616f1`) is not in `main`. Once the follow-up PR merges, the
+  branch is fully contained in it and can be closed.
+- After the merge, rerun `npm run eval:near-misses -- https://tito.website`.
+
+Done and verified: the migration (signature has `max_distance`, filters by model name, only the
+service role can call it); on-topic and near-miss questions keep 5 passages at 0.35 and off-topic
+keep 0; the reindex (191 chunks, all matching `data/`).
 
 After any later change to `data/`, rerun `npm run ingest:gemini` (**ask first**: it is the
 production index).
+
+## Near-miss eval (2026-12-08)
+
+`npm run eval:near-misses` asks the ten near misses through the chat route. 10 of 10 passed with
+`anthropic/claude-haiku-5.5`, again with the threshold and Next.js 15.5.29.
+No prompt tightening was needed; the refusal sentence now follows the question's language.
 
 ## Distance probe after reindexing (2026-12-08)
 
@@ -71,7 +93,7 @@ are `gemini-embedding-001` and match `data/`.
 | Near miss | 0.206 - 0.301 |
 | Off-topic | 0.434 - 0.509 |
 
-Proposed `max_distance`: **0.35**, not yet confirmed. On-topic questions keep 5 of 5 passages and
+`max_distance`: **0.35**, confirmed by the owner. On-topic questions keep 5 of 5 passages and
 off-topic ones keep none, which returns the fixed "no information" reply. It does not filter near
 misses: all ten still get context, so the system prompt has to refuse them.
 

@@ -119,3 +119,16 @@ test("the orbit does not list technologies the owner has not used", async () => 
   const orbit = await source("../app/components/experience/CapabilityOrbit.tsx");
   assert.doesNotMatch(orbit, /Kafka|Kubernetes/);
 });
+
+test("the floating chat reads at 14px with a 1.5 line height, and the full page keeps its larger text", async () => {
+  const stylesheet = await source("../app/globals.css");
+  assert.match(stylesheet, /\.ask-console--panel \.ask-message__body p,\s*\.ask-console--panel \.ask-message--user \.ask-message__body p \{\s*font-size: 0\.875rem;\s*letter-spacing: 0;\s*line-height: 1\.5;/);
+  assert.match(stylesheet, /\.ask-message__body p \{[^}]*font-size: clamp\(1\.1rem, 2\.2vw, 1\.5rem\);/);
+  assert.match(stylesheet, /\.ask-message--user \.ask-message__body p \{[^}]*font-size: clamp\(0\.95rem, 1\.8vw, 1\.15rem\);/);
+});
+
+test("the floating chat keeps its message padding at 24px instead of growing with the viewport", async () => {
+  const stylesheet = await source("../app/globals.css");
+  assert.match(stylesheet, /\.ask-console--panel \.ask-message \{\s*padding: 1\.5rem;\s*\}/);
+  assert.match(stylesheet, /\.ask-message \{[^}]*padding: clamp\(1\.5rem, 4vw, 3\.5rem\);/);
+});
