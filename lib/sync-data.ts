@@ -4,7 +4,7 @@
  */
 import { experience, formatPeriod, type ExperienceEntry } from "../content/career";
 import { profile } from "../content/profile";
-import { education } from "../content/resume";
+import { education, infrastructureAsCode, otherTools, skills } from "../content/resume";
 
 export interface SyncedBlock {
   readonly file: string;
@@ -40,8 +40,14 @@ function renderCurrentRole(): string {
   return `Tito's current role is: ${profile.currentRole}. He is still active with Toptal: he has freelanced through Toptal since 2016, and that is ongoing. The timeline's 01/2016 – 12/2025 freelance entry is his past freelance history. His most recent role was ${latest.role} at ${latest.organization}, ${formatPeriod(latest)}. That role has ended.`;
 }
 
+function renderTools(): string {
+  const lines = [...skills.lines, `Also used: ${otherTools.join(", ")}`, infrastructureAsCode];
+  return lines.map((line) => `- ${line}`).join("\n");
+}
+
 export function syncedBlocks(): readonly SyncedBlock[] {
   return [
+    { file: "data/skills.md", id: "tools", body: renderTools() },
     { file: "data/experience.md", id: "current-role", body: renderCurrentRole() },
     { file: "data/experience.md", id: "timeline", body: renderTimeline() },
     { file: "data/resume.md", id: "timeline", body: renderTimeline() },

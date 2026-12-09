@@ -3,7 +3,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { gsap } from "gsap";
 
-const technologies = ["AWS", "Kafka", "OpenAI", "Anthropic", "Terraform", "Postgres", "Redis"] as const;
+const technologies = ["AWS", "OpenAI", "Anthropic", "Terraform", "Postgres", "Redis"] as const;
 
 export default function CapabilityOrbit() {
   const stageRef = useRef<HTMLDivElement>(null);

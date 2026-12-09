@@ -31,18 +31,24 @@ export const education: ResumeSection = {
   lines: ["Bachelor's degree in Computer Science, Universidad Piloto de Colombia, 2007 – 2012"],
 };
 
+export const skills: ResumeSection = {
+  title: "Skills",
+  lines: [
+    "Frontend: React, Next.js, TypeScript, Vue, Nuxt, Angular, Redux, Zustand, Tailwind CSS, Ant Design",
+    "Mobile: React Native, Expo, React Native CLI, Detox, TestFlight, Android Studio, Xcode",
+    "Backend and APIs: Node.js, Express, GraphQL, REST, OpenAPI Codegen, Go, Python (FastAPI), Prisma",
+    "Data and auth: PostgreSQL, MySQL, Supabase, Firebase, NextAuth, Cognito",
+    "AI and automation: OpenAI API, Claude, AWS Bedrock, LangChain, CrewAI, n8n, RAG pipelines",
+    "Testing and delivery: Jest, Cypress, Bitrise, Azure Pipelines, AWS, Vercel",
+  ],
+};
+
+/** Used and confirmed by the owner, but not printed in the résumé's skill lines. */
+export const otherTools = ["React Query", "Playwright"] as const;
+export const infrastructureAsCode = "Infrastructure as code: Terraform (EPAM Systems, 2023 – 2025)";
+
 const sections: readonly ResumeSection[] = [
-  {
-    title: "Skills",
-    lines: [
-      "Frontend: React, Next.js, TypeScript, Vue, Nuxt, Angular, Redux, Zustand, Tailwind CSS, Ant Design",
-      "Mobile: React Native, Expo, React Native CLI, Detox, TestFlight, Android Studio, Xcode",
-      "Backend and APIs: Node.js, Express, GraphQL, REST, OpenAPI Codegen, Go, Python (FastAPI), Prisma",
-      "Data and auth: PostgreSQL, MySQL, Supabase, Firebase, NextAuth, Cognito",
-      "AI and automation: OpenAI API, Claude, AWS Bedrock, LangChain, CrewAI, n8n, RAG pipelines",
-      "Testing and delivery: Jest, Cypress, Bitrise, Azure Pipelines, AWS, Vercel",
-    ],
-  },
+  skills,
   education,
   {
     title: "Mentoring",

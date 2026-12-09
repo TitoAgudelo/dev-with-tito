@@ -72,7 +72,7 @@ Tito's current role is: Independent — direct engagements and Toptal. He is sti
 Engagements in this period:
 
 - Fanatics — Trading Tower (2024, concurrent): React and Ant Design interfaces with charts, integrated with Go-based APIs.
-- EPAM Systems — Lead Software Engineer (2023 – 2025): Technical leadership as a Lead Software Engineer.
+- EPAM Systems — Lead Software Engineer (2023 – 2025): Technical leadership as a Lead Software Engineer. Infrastructure-as-code experience with Terraform.
 - TaskRabbit — Mobile engineering (2020): React Native features, TypeScript migration, and Detox tests.
 - Google Fiber — Web (2017): Website redesign with Web Components and JavaScript.
 
@@ -88,7 +88,7 @@ Engagements in this period:
 
 **Period:** 2023–2025
 
-Tito worked as a Lead Software Engineer at EPAM Systems. Project-specific responsibilities should be added when verified.
+Tito worked as a Lead Software Engineer at EPAM Systems, where he gained infrastructure-as-code experience with Terraform. Project-specific responsibilities should be added when verified.
 
 ## Earlier Companies
 

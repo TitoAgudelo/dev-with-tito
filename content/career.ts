@@ -87,7 +87,7 @@ export const experience: readonly ExperienceEntry[] = [
         id: "epam",
         name: "EPAM Systems — Lead Software Engineer",
         period: "2023 – 2025",
-        summary: "Technical leadership as a Lead Software Engineer.",
+        summary: "Technical leadership as a Lead Software Engineer. Infrastructure-as-code experience with Terraform.",
       },
       {
         id: "taskrabbit",

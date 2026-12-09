@@ -109,3 +109,21 @@ test("Ask Tito knows the degree the résumé states", async () => {
   assert.match(degree, /Computer Science, Universidad Piloto de Colombia/);
   assert.ok((await readFile("data/resume.md", "utf8")).includes(degree));
 });
+
+test("Terraform is stated as EPAM infrastructure-as-code experience", async () => {
+  const epam = experience.flatMap((item) => item.engagements ?? []).find((item) => item.id === "epam");
+  assert.match(epam!.summary, /infrastructure-as-code experience with Terraform/i);
+  for (const file of ["data/experience.md", "data/resume.md", "data/skills.md"]) {
+    assert.match(await read(file), /Terraform/, file);
+  }
+  assert.match((await read("data/experience.md")).split("## EPAM Systems")[1].split("\n## ")[0], /Terraform/);
+});
+
+test("Ask Tito's documents name every tool the owner confirmed", async () => {
+  const skills = await read("data/skills.md");
+  const confirmed = [
+    "MySQL", "NextAuth", "Cognito", "AWS Bedrock", "LangChain", "CrewAI", "n8n",
+    "React Query", "Playwright", "Vercel", "Xcode", "Android Studio", "TestFlight", "React Native CLI",
+  ];
+  for (const tool of confirmed) assert.ok(skills.includes(tool), tool);
+});

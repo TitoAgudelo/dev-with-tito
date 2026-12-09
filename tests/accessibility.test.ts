@@ -114,3 +114,8 @@ test("the orbit spaces however many labels it has evenly", async () => {
   assert.match(orbit, /"--node-count": technologies\.length/);
   assert.doesNotMatch(orbit, /Kubernetes/);
 });
+
+test("the orbit does not list technologies the owner has not used", async () => {
+  const orbit = await source("../app/components/experience/CapabilityOrbit.tsx");
+  assert.doesNotMatch(orbit, /Kafka|Kubernetes/);
+});

@@ -434,6 +434,19 @@ Tito's versatility should not be interpreted as identical depth in every technol
 
 ## 12. Technology Summary
 
+### Tools Tito Has Used
+
+<!-- sync:tools -->
+- Frontend: React, Next.js, TypeScript, Vue, Nuxt, Angular, Redux, Zustand, Tailwind CSS, Ant Design
+- Mobile: React Native, Expo, React Native CLI, Detox, TestFlight, Android Studio, Xcode
+- Backend and APIs: Node.js, Express, GraphQL, REST, OpenAPI Codegen, Go, Python (FastAPI), Prisma
+- Data and auth: PostgreSQL, MySQL, Supabase, Firebase, NextAuth, Cognito
+- AI and automation: OpenAI API, Claude, AWS Bedrock, LangChain, CrewAI, n8n, RAG pipelines
+- Testing and delivery: Jest, Cypress, Bitrise, Azure Pipelines, AWS, Vercel
+- Also used: React Query, Playwright
+- Infrastructure as code: Terraform (EPAM Systems, 2023 – 2025)
+<!-- /sync:tools -->
+
 ### Primary Engineering Ecosystem
 
 React Native, React, Next.js, TypeScript, JavaScript, Node.js, mobile architecture, frontend architecture, API integration, and full-stack product development.
