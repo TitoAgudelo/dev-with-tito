@@ -18,8 +18,9 @@ Branch: `chore/site-audit-fixes`. Last updated 2026-12-08.
 | `match_career_documents` versioned, `max_distance` proposal, distance probe | `6448caf` |
 | Phase 6: 30-minute booking button, reference price slot | `b15ac7d` |
 
-Separate pushed branches off `main`, merged by the owner: `chore/next-security-upgrade`
-(`b2616f1`, merge first) and `fix/resume-privacy` (`55ec55d`, merge second).
+Separate pushed branches off `main`, for the owner to merge: `chore/next-security-upgrade`
+(`b2616f1`, merge first) and `fix/resume-privacy` (`55ec55d`, merge second). Checked 2026-12-08:
+neither is in `origin/main` (`4678b9c`), and `origin/chore/site-audit-fixes` is behind the local branch.
 
 ## Owner decisions
 
@@ -62,7 +63,8 @@ Separate pushed branches off `main`, merged by the owner: `chore/next-security-u
 
 181 indexed rows, all `gemini-embedding-001`; 30 no longer match `data/` (190 chunks now); no
 orphaned files. Best match: on-topic 0.160–0.261, off-topic 0.434–0.509. No threshold chosen.
-The off-topic set is clearly unrelated; add near-miss questions before choosing one.
+The off-topic set is clearly unrelated, so ten near-miss questions were added afterwards. They
+have not been run yet; they are reported separately and do not move the midpoint.
 
 ## Phase 7 results (`862edd7`, `20b21a5`)
 
@@ -80,12 +82,22 @@ axe, same script on both, page/viewport runs with a finding: serious contrast 17
 serious 1 to 0, moderate 20 to 0. `/rag` no longer scrolls sideways. The 404s the script reports
 on `main` are the two case study URLs renamed on this branch.
 
-Left as is: the one contrast flag is a case study stage number caught mid-fade, so
-`npm run audit:site` still exits 1. Home headings wider than their box do not collide.
+Re-audited 2026-12-08, both columns above reproduced against `main` at `4678b9c`.
+
+- Chat transcript: reachable by keyboard, visible focus ring and scrolls with the keys at 375 and 1440px.
+- Stage number contrast at 768px: left as is. It fails only partway through the scroll-driven
+  cross-fade, so `npm run audit:site` still exits 1. A visitor who stops scrolling there does see
+  faded text.
+- Orbit labels at 375px: they stayed on screen but piled on each other while animating (also on
+  `main`). Fixed by removing the per-node `animation-delay`. At 320px they still overlap by about 13px.
+- Header button on `/es/soluciones` at 768px: fits, next to the menu button.
+
+Lighthouse for this branch was measured before the orbit change.
 
 ## Working notes
 
 - After changing roles or dates run `npm run sync:data` and `npm run build:resume`.
 - Ask Tito does not filter on `distance` today: all five rows reach the model.
+- The degree in `content/resume.ts` is not in `data/`, so Ask Tito cannot answer about it.
 - Owner still to review the Ask Tito mini case in `content/expertise.ts`.
 - Owner still to review the case study constraints, decisions, trade-offs and lessons.
