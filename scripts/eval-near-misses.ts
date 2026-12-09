@@ -2,7 +2,8 @@
  * Sends the near-miss questions through the real chat route (scope check, retrieval, model)
  * and prints every answer. Exits 1 if one does not refuse, or states a number that is not in
  * the retrieved passages. Read the answers too. Calls Gemini, Supabase and OpenRouter.
- * Usage: npm run eval:near-misses
+ * Usage: npm run eval:near-misses              (this checkout's route)
+ *        npm run eval:near-misses -- <baseUrl> (a deployed site)
  */
 import { loadEnvConfig } from "@next/env";
 import { NextRequest } from "next/server";
@@ -16,13 +17,17 @@ loadEnvConfig(process.cwd());
 console.info = () => {};
 
 const print = (line: string) => process.stdout.write(`${line}\n`);
+const baseUrl = process.argv[2];
 
 async function ask(question: string, index: number): Promise<{ answer: string; passages: string[] }> {
-  const response = await POST(new NextRequest("http://localhost/api/chat", {
+  const request = {
     method: "POST",
     headers: { "content-type": "application/json", "x-forwarded-for": `eval-${index}` },
     body: JSON.stringify({ question }),
-  }));
+  };
+  const response = baseUrl
+    ? await fetch(new URL("/api/chat", baseUrl), request)
+    : await POST(new NextRequest("http://localhost/api/chat", request));
   if (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);
 
   const events = (await response.text()).split("\n").filter(Boolean).map((line) => JSON.parse(line));
@@ -35,7 +40,7 @@ async function ask(question: string, index: number): Promise<{ answer: string; p
 }
 
 async function main(): Promise<void> {
-  print(`Model: ${getOpenRouterModel()}`);
+  print(baseUrl ? `Target: ${baseUrl} (model set on that deployment)` : `Model: ${getOpenRouterModel()}`);
   const probes = PROBE_QUESTIONS.filter((item) => item.topic === "near");
   let failed = 0;
   for (const [index, probe] of probes.entries()) {

@@ -4,9 +4,9 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import {
   AskTitoValidationError,
-  OUT_OF_SCOPE_RESPONSE,
   classifyQuestion,
   createGroundedAnswerStream,
+  outOfScopeResponse,
   retrieveCareerContext,
   unavailableResponse,
   validateQuestion,
@@ -228,7 +228,7 @@ export async function POST(request: NextRequest) {
     if (classification !== "allowed") {
       logInfo(requestId, stage, "Returning out-of-scope response");
 
-      return staticStream(OUT_OF_SCOPE_RESPONSE, requestId);
+      return staticStream(outOfScopeResponse(question), requestId);
     }
 
     stage = "retrieve_context";

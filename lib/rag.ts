@@ -12,10 +12,15 @@ import { getOpenRouterClient, getOpenRouterModel } from "./openrouter";
 export const UNAVAILABLE_RESPONSE = "I don't have information about that.";
 export const UNAVAILABLE_RESPONSE_ES = "No tengo información sobre eso.";
 export const OUT_OF_SCOPE_RESPONSE = "Ask me about Tito's experience, projects, leadership, or technical background.";
+export const OUT_OF_SCOPE_RESPONSE_ES = "Pregúntame sobre la experiencia, los proyectos, el liderazgo o el perfil técnico de Tito.";
 export const MAX_QUESTION_LENGTH = 500;
 const TOP_K = 5;
 const CACHE_TTL_MS = 60_000;
 const retrievalCache = new Map<string, { expiresAt: number; value: readonly AskTitoSource[] }>();
+
+export function outOfScopeResponse(question: string): string {
+  return detectLanguage(question) === "es" ? OUT_OF_SCOPE_RESPONSE_ES : OUT_OF_SCOPE_RESPONSE;
+}
 
 export function unavailableResponse(question: string): string {
   return detectLanguage(question) === "es" ? UNAVAILABLE_RESPONSE_ES : UNAVAILABLE_RESPONSE;

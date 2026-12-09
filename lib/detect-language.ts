@@ -5,7 +5,7 @@ const SPANISH_WORDS: ReadonlySet<string> = new Set([
   "que", "el", "la", "los", "las", "de", "del", "con", "para", "por", "una", "como", "cual",
   "cuales", "cuanto", "cuantos", "donde", "quien", "tiene", "puede", "sabe", "trabaja", "cobra",
   "sobre", "experiencia", "proyectos", "necesito", "necesita", "su", "ha", "en", "habla", "conoce",
-  "usa", "esta", "trabajo", "trabajado",
+  "usa", "esta", "trabajo", "trabajado", "un", "dame", "escribe",
 ]);
 
 const ENGLISH_WORDS: ReadonlySet<string> = new Set([
