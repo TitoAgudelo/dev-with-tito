@@ -50,14 +50,18 @@ neither is in `origin/main` (`4678b9c`), and `origin/chore/site-audit-fixes` is 
 
 ## Remaining, in this order (owner decision, 2026-12-08)
 
-1. Phase 7: done.
-2. The owner merges the privacy and Next.js PRs; then merge `main` into
-   `chore/site-audit-fixes` and resolve the lockfile.
-3. Rebuild the Ask Tito index (**ask first**).
-4. Rerun `npm run probe:distances` and propose a threshold.
-5. Apply `supabase/migrations/20261208000100_*` and pass that threshold as `max_distance` from
+The index lives in the same Supabase project as production, so it is rebuilt right before the
+final deploy: the live assistant changes as soon as it runs, ahead of the new site.
+
+1. The owner opens and merges `chore/next-security-upgrade`, then `fix/resume-privacy`.
+2. Merge `main` into `chore/site-audit-fixes`, resolve the lockfile, run `npm run check`, push.
+3. Finish the content: Kafka and Terraform (waiting on which projects), then draft the PR
+   description and have the owner review it.
+4. When the PR is ready to merge: `npm run ingest:gemini` (**ask first**).
+5. `npm run probe:distances` and propose a threshold.
+6. Apply `supabase/migrations/20261208000100_*` and pass that threshold as `max_distance` from
    `lib/rag.ts` (**ask first**). Do not run `supabase db push` before this: it would apply it.
-6. Push and draft the PR description.
+7. Run `npm run check`, push, and the owner merges to deploy. Keep steps 4-7 in one sitting.
 
 ## Distance probe before reindexing (provisional)
 
@@ -85,19 +89,28 @@ on `main` are the two case study URLs renamed on this branch.
 Re-audited 2026-12-08, both columns above reproduced against `main` at `4678b9c`.
 
 - Chat transcript: reachable by keyboard, visible focus ring and scrolls with the keys at 375 and 1440px.
-- Stage number contrast at 768px: left as is. It fails only partway through the scroll-driven
-  cross-fade, so `npm run audit:site` still exits 1. A visitor who stops scrolling there does see
-  faded text.
+- Stage number contrast at 768px: accepted by the owner as a mid-animation state (see
+  "Documented audit exceptions").
 - Orbit labels at 375px: they stayed on screen but piled on each other while animating (also on
   `main`). Fixed by removing the per-node `animation-delay`. At 320px they still overlap by about 13px.
 - Header button on `/es/soluciones` at 768px: fits, next to the menu button.
 
 Lighthouse for this branch was measured before the orbit change.
 
+## Documented audit exceptions
+
+Listed in `scripts/audit-exceptions.mjs`. `npm run audit:site` prints them and does not fail on them.
+
+| Rule | Where | Why accepted |
+|---|---|---|
+| `color-contrast` | Case study stage number (`0N / 04`), home and contact at 768px with motion on | Sampled partway through the scroll-driven cross-fade. A visitor who stops scrolling there does see faded text. |
+
+The same finding at another width, or on any other element, still fails the run.
+
 ## Working notes
 
 - After changing roles or dates run `npm run sync:data` and `npm run build:resume`.
 - Ask Tito does not filter on `distance` today: all five rows reach the model.
-- The degree in `content/resume.ts` is not in `data/`, so Ask Tito cannot answer about it.
+- Kubernetes is not part of the owner's experience: do not list it.
 - Owner still to review the Ask Tito mini case in `content/expertise.ts`.
 - Owner still to review the case study constraints, decisions, trade-offs and lessons.

@@ -1,6 +1,7 @@
 /**
  * Audits a running production build: Lighthouse, axe, console, overflow and screenshots.
  * Exits 1 on a failed page, a serious or critical axe violation, a console message or sideways scroll.
+ * Accepted findings are listed in audit-exceptions.mjs; they are printed but do not fail the run.
  * It cannot see elements overlapping each other: read the screenshots too.
  * Usage: node scripts/audit-site.mjs <baseUrl> <outputDir> [--skip-lighthouse]
  */
@@ -11,6 +12,8 @@ import AxeBuilder from "@axe-core/playwright";
 import * as chromeLauncher from "chrome-launcher";
 import lighthouse, { desktopConfig } from "lighthouse";
 import { chromium } from "playwright";
+
+import { splitKnownExceptions } from "./audit-exceptions.mjs";
 
 const [base, output, ...flags] = process.argv.slice(2);
 if (!base || !output) throw new Error("Usage: node scripts/audit-site.mjs <baseUrl> <outputDir>");
@@ -157,16 +160,19 @@ async function runBrowserChecks() {
 await mkdir(output, { recursive: true });
 const report = await runBrowserChecks();
 const scores = flags.includes("--skip-lighthouse") ? null : await runLighthouse();
-await writeFile(path.join(output, "report.json"), JSON.stringify({ scores, ...report }, null, 2));
+const { violations, known } = splitKnownExceptions(report.axe);
+await writeFile(path.join(output, "report.json"), JSON.stringify({ scores, ...report, axe: violations, known }, null, 2));
 
 const byRule = new Map();
-for (const violation of report.axe) {
+for (const violation of violations) {
   const key = `${violation.impact} ${violation.id}`;
   byRule.set(key, [...(byRule.get(key) ?? []), violation]);
 }
 log("\nAXE");
 for (const [rule, found] of byRule) log(`  ${rule}: ${new Set(found.map((v) => v.tag)).size} page/viewport runs, e.g. ${found[0].tag} -> ${[...new Set(found.flatMap((v) => v.nodes.map((n) => n.target)))].slice(0, 6).join(" | ")}`);
 log(`  needs a human look (axe could not decide): ${report.incomplete.join(", ") || "nothing"}`);
+log(`KNOWN EXCEPTIONS (${known.length})`);
+for (const line of new Set(known.map((finding) => `${finding.id}: ${finding.tag}`))) log(`  ${line}`);
 log(`FAILED PAGES (${report.failed.length})`);
 for (const line of report.failed.slice(0, 8)) log(`  ${line}`);
 log(`CONSOLE (${report.console.length})`);
@@ -174,7 +180,7 @@ for (const line of [...new Set(report.console.map((entry) => entry.replace(/^\S+
 log(`OVERFLOW (${report.overflow.length})`);
 for (const item of report.overflow.slice(0, 12)) log(`  ${item.tag}: wide=${item.wide} clipped=${JSON.stringify(item.clipped.slice(0, 3))} offscreen=${JSON.stringify(item.offscreen.slice(0, 3))} spilling=${JSON.stringify(item.spilling.slice(0, 3))}`);
 
-const blocking = report.axe.some((violation) => ["serious", "critical"].includes(violation.impact))
+const blocking = violations.some((violation) => ["serious", "critical"].includes(violation.impact))
   || report.failed.length > 0
   || report.console.length > 0
   || report.overflow.some((item) => item.wide > 0);
