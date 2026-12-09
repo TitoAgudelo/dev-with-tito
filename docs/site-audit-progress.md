@@ -43,24 +43,35 @@ index rebuild. The résumé privacy fix (`55ec55d`) went in with it. `chore/next
 
 | What | Where |
 |---|---|
-| Time period for 40–60k | `content/projects.ts`, Gametime metrics |
-| Other metrics and team size, all three cases (shown only in development) | `content/projects.ts` |
-| Photo | `content/profile.ts` |
-| Reference price (EN and ES) | `content/solutions.ts` |
+| Time period behind the 40-60k figure | `content/projects.ts:98`, Gametime metrics |
+| Team size, Gametime, Fanatics and TaskRabbit (other metrics too; shown only in development) | `content/projects.ts:103, 156, 209` |
+| Reference price, one line each: amount, currency and unit (EN and ES) | `content/solutions.ts:159, 273` |
+| Portrait photo: add to `public/` and set `{ src, width, height }` | `content/profile.ts:25` |
 
-## Remaining, in this order
+Also for the owner: review the Ask Tito mini case in `content/expertise.ts`, and the case study
+constraints, decisions, trade-offs and lessons. After adding facts to `content/`, run
+`npm run sync:data` and `npm run build:resume`, then reindex (**ask first**).
 
-1. **Ask Tito is still down in production** (503, last seen 2026-12-08 after the owner reported the
-   model change): check the Vercel function logs for the request id. The code and `.env.local`
-   use `anthropic/claude-haiku-5.5`.
-2. Merge the follow-up PR. It includes the Next.js security upgrade (15.5.29, sharp 0.35.6,
-   source-map-js 1.3.0; `npm audit --omit=dev` reports 0). Production runs a critical Next.js
-   vulnerability until it ships. `chore/next-security-upgrade` can be closed.
-3. After that deploy, run `npm run eval:near-misses -- https://tito.website`.
+## Final state (2026-12-09)
 
-Done: the migration (verified 2026-12-08: `max_distance` in the signature, filters by model name,
-only the service role can call it), the 0.35 threshold in `lib/rag.ts` (on-topic and near-miss
-questions keep 5 passages, off-topic keep 0), the reindex, and bilingual replies.
+Live (`main` at `7a53c95`, PR #10): the site audit work, the reindexed Ask Tito, the Spanish
+no-information reply, the working chat model, and the near-miss eval, which passes 10 of 10 against
+https://tito.website.
+
+**Not live yet: the follow-up PR from `chore/site-audit-fixes`** (8 commits: the 0.35 `max_distance`
+threshold, the Next.js security upgrade, the Kubernetes/Kafka orbit fix, Terraform and tools in
+`data/`, the bilingual off-scope reply, 14px widget text with fixed padding, and these docs). The
+database migration is already applied, so merging it is safe.
+
+- Until it merges, production runs Next.js 15.5.25 with a critical advisory (the branch has 15.5.29;
+  `npm audit --omit=dev` reports 0).
+- `chore/next-security-upgrade` (`b2616f1`) is not in `main`. Once the follow-up PR merges, the
+  branch is fully contained in it and can be closed.
+- After the merge, rerun `npm run eval:near-misses -- https://tito.website`.
+
+Done and verified: the migration (signature has `max_distance`, filters by model name, only the
+service role can call it); on-topic and near-miss questions keep 5 passages at 0.35 and off-topic
+keep 0; the reindex (191 chunks, all matching `data/`).
 
 After any later change to `data/`, rerun `npm run ingest:gemini` (**ask first**: it is the
 production index).
