@@ -58,7 +58,7 @@ Live (`main` at `7a53c95`, PR #10): the site audit work, the reindexed Ask Tito,
 no-information reply, the working chat model, and the near-miss eval, which passes 10 of 10 against
 https://tito.website.
 
-**Not live yet: the follow-up PR from `chore/site-audit-fixes`** (8 commits: the 0.35 `max_distance`
+**Not live yet: the follow-up PR from `chore/site-audit-fixes`** (the 0.35 `max_distance`
 threshold, the Next.js security upgrade, the Kubernetes/Kafka orbit fix, Terraform and tools in
 `data/`, the bilingual off-scope reply, 14px widget text with fixed padding, and these docs). The
 database migration is already applied, so merging it is safe.
