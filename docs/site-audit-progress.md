@@ -50,15 +50,24 @@ index rebuild. The résumé privacy fix (`55ec55d`) went in with it. `chore/next
 
 ## Remaining, in this order
 
-1. The owner merges `chore/next-security-upgrade`; then merge `main` into this branch, resolve the
+1. **Ask Tito is down in production** (503, seen 2026-12-08): the chat model
+   `dots-studio/dots-3-note-preview:free` was withdrawn from OpenRouter. The owner sets
+   `OPENROUTER_CHAT_MODEL=anthropic/claude-haiku-5.5` in Vercel and `.env.local`, and redeploys.
+2. The owner runs `supabase/migrations/20261208000100_*` in the Supabase SQL editor (no database
+   password or CLI on the development machine). Confirmed threshold: 0.35.
+3. Only then push the commit that sends `max_distance`, and rerun `npm run eval:near-misses`.
+4. The owner merges `chore/next-security-upgrade`; then merge `main` into this branch, resolve the
    lockfile, run `npm run check`, push.
-2. The owner confirms the threshold.
-3. Apply `supabase/migrations/20261208000100_*` and pass the threshold as `max_distance` from
-   `lib/rag.ts` (**ask first**). Do not run `supabase db push` before this: it would apply it.
-4. Open the follow-up PR; the owner merges to deploy.
+5. Open the follow-up PR; the owner merges to deploy.
 
 After any later change to `data/`, rerun `npm run ingest:gemini` (**ask first**: it is the
 production index).
+
+## Near-miss eval (2026-12-08)
+
+`npm run eval:near-misses` asks the ten near misses through the chat route. 10 of 10 passed with
+`anthropic/claude-haiku-5.5`, before the threshold was sent (it removes none of their passages).
+No prompt tightening was needed; the refusal sentence now follows the question's language.
 
 ## Distance probe after reindexing (2026-12-08)
 
@@ -71,7 +80,7 @@ are `gemini-embedding-001` and match `data/`.
 | Near miss | 0.206 - 0.301 |
 | Off-topic | 0.434 - 0.509 |
 
-Proposed `max_distance`: **0.35**, not yet confirmed. On-topic questions keep 5 of 5 passages and
+`max_distance`: **0.35**, confirmed by the owner. On-topic questions keep 5 of 5 passages and
 off-topic ones keep none, which returns the fixed "no information" reply. It does not filter near
 misses: all ten still get context, so the system prompt has to refuse them.
 
