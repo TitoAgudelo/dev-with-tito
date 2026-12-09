@@ -3049,6 +3049,14 @@ select {
   font-size: clamp(0.95rem, 1.8vw, 1.15rem);
 }
 
+/* The floating chat is a narrow panel: 14px for both sides of the conversation. */
+.ask-console--panel .ask-message__body p,
+.ask-console--panel .ask-message--user .ask-message__body p {
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
 .ask-typing {
   display: flex;
   min-height: 2rem;
