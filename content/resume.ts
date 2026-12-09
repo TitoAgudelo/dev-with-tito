@@ -26,6 +26,11 @@ export interface Resume {
   readonly sections: readonly ResumeSection[];
 }
 
+export const education: ResumeSection = {
+  title: "Education",
+  lines: ["Bachelor's degree in Computer Science, Universidad Piloto de Colombia, 2007 – 2012"],
+};
+
 const sections: readonly ResumeSection[] = [
   {
     title: "Skills",
@@ -38,10 +43,7 @@ const sections: readonly ResumeSection[] = [
       "Testing and delivery: Jest, Cypress, Bitrise, Azure Pipelines, AWS, Vercel",
     ],
   },
-  {
-    title: "Education",
-    lines: ["Bachelor's degree in Computer Science, Universidad Piloto de Colombia, 2007 – 2012"],
-  },
+  education,
   {
     title: "Mentoring",
     lines: ["Toptal Global Mentors, 2016 – Present", "The Collab Lab, 2020"],

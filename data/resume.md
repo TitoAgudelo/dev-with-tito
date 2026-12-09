@@ -141,6 +141,12 @@ Tito began his professional development career in 2012. His experience spans fro
 
 The timeline above summarizes his professional progression and selected engagements; it is not intended to imply uninterrupted employment in each listed role or separate full-time positions for overlapping clients.
 
+## Education
+
+<!-- sync:education -->
+- Bachelor's degree in Computer Science, Universidad Piloto de Colombia, 2007 – 2012
+<!-- /sync:education -->
+
 ## Public Measurement Note
 
 Confidential employer and client metrics—including revenue, conversion, traffic, uptime, and user volumes—are not published in this portfolio. Quantified business outcomes should not be inferred where verified figures are unavailable.

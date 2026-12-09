@@ -103,3 +103,9 @@ test("the current-role statement only calls an ended role ended", () => {
 test("case studies label their dates as a period", async () => {
   assert.match(await read("app/components/work/CaseStudyHero.tsx"), /<dt>Period<\/dt><dd>\{project\.timeframe\}/);
 });
+
+test("Ask Tito knows the degree the résumé states", async () => {
+  const degree = buildResume().sections.find(({ title }) => title === "Education")!.lines[0];
+  assert.match(degree, /Computer Science, Universidad Piloto de Colombia/);
+  assert.ok((await readFile("data/resume.md", "utf8")).includes(degree));
+});

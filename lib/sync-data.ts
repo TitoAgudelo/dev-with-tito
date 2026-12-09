@@ -1,9 +1,10 @@
 /**
- * Renders the parts of Ask Tito's documents that state dates and roles. The rest
- * of each file is hand-written narrative and is left untouched.
+ * Renders the parts of Ask Tito's documents that state dates, roles and education.
+ * The rest of each file is hand-written narrative and is left untouched.
  */
 import { experience, formatPeriod, type ExperienceEntry } from "../content/career";
 import { profile } from "../content/profile";
+import { education } from "../content/resume";
 
 export interface SyncedBlock {
   readonly file: string;
@@ -44,6 +45,7 @@ export function syncedBlocks(): readonly SyncedBlock[] {
     { file: "data/experience.md", id: "current-role", body: renderCurrentRole() },
     { file: "data/experience.md", id: "timeline", body: renderTimeline() },
     { file: "data/resume.md", id: "timeline", body: renderTimeline() },
+    { file: "data/resume.md", id: "education", body: education.lines.map((line) => `- ${line}`).join("\n") },
   ];
 }
 
