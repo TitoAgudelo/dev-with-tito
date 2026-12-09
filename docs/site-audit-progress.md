@@ -50,25 +50,30 @@ index rebuild. The résumé privacy fix (`55ec55d`) went in with it. `chore/next
 
 ## Remaining, in this order
 
-The index lives in the same Supabase project as production, so it is rebuilt right before the
-final deploy. The live assistant is still answering from the old index.
-
-1. The owner opens and merges `chore/next-security-upgrade`; then merge `main` into this branch,
-   resolve the lockfile, run `npm run check`, push.
-2. Finish the content: Kafka and Terraform (waiting on which projects).
-3. Open the follow-up PR for the commits that are not in `main`.
-4. When it is ready to merge: `npm run ingest:gemini` (**ask first**).
-5. `npm run probe:distances` and propose a threshold.
-6. Apply `supabase/migrations/20261208000100_*` and pass that threshold as `max_distance` from
+1. The owner merges `chore/next-security-upgrade`; then merge `main` into this branch, resolve the
+   lockfile, run `npm run check`, push.
+2. The owner confirms the threshold.
+3. Apply `supabase/migrations/20261208000100_*` and pass the threshold as `max_distance` from
    `lib/rag.ts` (**ask first**). Do not run `supabase db push` before this: it would apply it.
-7. Run `npm run check`, push, and the owner merges to deploy. Keep steps 4-7 in one sitting.
+4. Open the follow-up PR; the owner merges to deploy.
 
-## Distance probe before reindexing (provisional)
+After any later change to `data/`, rerun `npm run ingest:gemini` (**ask first**: it is the
+production index).
 
-181 indexed rows, all `gemini-embedding-001`; 30 no longer match `data/` (190 chunks now); no
-orphaned files. Best match: on-topic 0.160–0.261, off-topic 0.434–0.509. No threshold chosen.
-The off-topic set is clearly unrelated, so ten near-miss questions were added afterwards. They
-have not been run yet; they are reported separately and do not move the midpoint.
+## Distance probe after reindexing (2026-12-08)
+
+Reindexed at `3476752`: 191 chunks, 43 embedded, 148 reused, 33 outdated rows removed. All rows
+are `gemini-embedding-001` and match `data/`.
+
+| Questions (10 each) | Best match |
+|---|---|
+| On-topic | 0.160 - 0.261 (fifth passage up to 0.278) |
+| Near miss | 0.206 - 0.301 |
+| Off-topic | 0.434 - 0.509 |
+
+Proposed `max_distance`: **0.35**, not yet confirmed. On-topic questions keep 5 of 5 passages and
+off-topic ones keep none, which returns the fixed "no information" reply. It does not filter near
+misses: all ten still get context, so the system prompt has to refuse them.
 
 ## Phase 7 results (`862edd7`, `20b21a5`)
 
