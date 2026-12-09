@@ -18,6 +18,7 @@
     "migrate:gemini": "tsx scripts/migrate-gemini.ts",
     "ingest:gemini": "tsx scripts/ingest-gemini.ts",
     "probe:distances": "tsx scripts/probe-distances.ts",
+    "eval:near-misses": "tsx scripts/eval-near-misses.ts",
     "build:resume": "tsx scripts/build-resume.tsx",
     "audit:site": "node scripts/audit-site.mjs",
     "sync:data": "tsx scripts/sync-data.ts"

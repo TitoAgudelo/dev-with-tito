@@ -5,10 +5,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import {
   AskTitoValidationError,
   OUT_OF_SCOPE_RESPONSE,
-  UNAVAILABLE_RESPONSE,
   classifyQuestion,
   createGroundedAnswerStream,
   retrieveCareerContext,
+  unavailableResponse,
   validateQuestion,
 } from "../../../lib/rag";
 
@@ -245,7 +245,7 @@ export async function POST(request: NextRequest) {
     if (sources.length === 0) {
       logInfo(requestId, stage, "No context sources found");
 
-      return staticStream(UNAVAILABLE_RESPONSE, requestId);
+      return staticStream(unavailableResponse(question), requestId);
     }
 
     stage = "create_completion";
