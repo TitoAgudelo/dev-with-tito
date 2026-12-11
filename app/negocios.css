@@ -492,7 +492,7 @@
 /* Request form */
 .solicitud-wrap { max-width: 44rem; margin-inline: auto; scroll-margin-top: 6rem; }
 .solicitud-card { padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--c-paper); border: 2px solid var(--c-ink); border-radius: 1.25rem; box-shadow: 6px 6px 0 var(--c-ink); }
-.solicitud-card h1 { font-family: var(--n-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 0.95; outline: none; margin-top: 0.5rem; }
+.solicitud-card h1 { font-family: var(--n-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.04; outline: none; margin-top: 0.5rem; }
 .solicitud-progress { height: 5px; border-radius: 999px; background: #e9e5dc; overflow: hidden; margin-bottom: 1.25rem; }
 .solicitud-progress span { display: block; height: 100%; background: var(--n-blue-deep); border-radius: inherit; transition: width 0.3s ease; }
 .solicitud-step { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--n-blue-deep); }
@@ -528,3 +528,12 @@ textarea.solicitud-input { resize: vertical; line-height: 1.5; }
 .negocios-legal p { margin-top: 0.6rem; color: var(--n-muted); line-height: 1.65; }
 .negocios-legal__meta { color: var(--n-muted) !important; font-size: 0.88rem; }
 .c-doc--featured .c-doc__head { padding-right: 4.6rem; }
+/* Desktop: the three quote cards share one row grid, so title, description, price and list line up across cards. */
+@media (min-width: 821px) {
+  .c-doc { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+  .c-doc__body { display: contents; }
+  .c-doc__body > * { padding-inline: 0.8rem; margin: 0; }
+  .c-doc__body > h3 { padding-top: 0.9rem; }
+  .c-doc__body > p { padding-top: 0.55rem; }
+  .c-doc__body > ul { padding-top: 0.55rem; padding-bottom: 0.5rem; align-content: start; }
+}
