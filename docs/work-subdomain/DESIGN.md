@@ -1,6 +1,6 @@
 # work.tito.website — Design spec: "La conversación" · "Atardecer en la Sabana"
 
-Status: approved by Tito (2026-12-10). Implemented (uncommitted) in this repo; this file is the source of truth for future changes.
+Status: approved by Tito (2026-12-10). Implemented on branch feat/work-subdomain; this file is the source of truth for future changes.
 
 ## 1. Purpose
 
