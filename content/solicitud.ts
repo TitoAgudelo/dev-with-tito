@@ -25,22 +25,21 @@ export const TIMELINE_OPTIONS = [
 ] as const satisfies readonly Option[];
 
 /**
- * Budget ranges in COP.
- * TODO(tito): ajustar a los valores de los planes de Coopetrol.
+ * Budget ranges in COP; they bracket the plan prices in content/negocios.ts.
  */
 export const BUDGET_OPTIONS = [
-  { id: "menos_2m", label: "Menos de $2 millones" },
+  { id: "menos_2m", label: "Hasta $2 millones" },
   { id: "2_5m", label: "$2 a $5 millones" },
-  { id: "5_15m", label: "$5 a $15 millones" },
-  { id: "mas_15m", label: "Más de $15 millones" },
+  { id: "5_12m", label: "$5 a $12 millones" },
+  { id: "mas_12m", label: "Más de $12 millones" },
   { id: "no_se", label: "Aún no lo sé" },
 ] as const satisfies readonly Option[];
 
 /**
  * Shown under the budget step so expectations are clear before submitting.
- * TODO(tito): precio mínimo de una página web (Coopetrol, plan 1). null oculta la línea.
+ * Keep in sync with the "Presencia" plan price. null hides the line.
  */
-export const WEB_MINIMUM_NOTE: string | null = null;
+export const WEB_MINIMUM_NOTE: string | null = "Las páginas web empiezan desde $1.500.000.";
 
 export const SECTOR_OPTIONS = [
   { id: "comida", label: "Restaurante / comida" },

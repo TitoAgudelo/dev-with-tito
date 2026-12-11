@@ -207,16 +207,14 @@ export const NEGOCIOS_COPY = {
         id: "presencia",
         name: "Presencia",
         forWho: "Para negocios que aún no tienen página o necesitan renovarla.",
-        // TODO(tito): precio desde, p. ej. "$1.500.000".
-        fromPrice: null,
+        fromPrice: "$1.500.000",
         includes: ["Landing de una página", "Diseño adaptado al celular", "Botón de WhatsApp y Google Maps", "SEO básico y dominio configurado"],
       },
       {
         id: "negocio",
         name: "Negocio",
         forWho: "Para empresas que quieren vender o captar clientes en línea.",
-        // TODO(tito): precio desde.
-        fromPrice: null,
+        fromPrice: "$4.500.000",
         includes: ["Sitio de varias secciones", "Administrador para editar contenido", "Catálogo o tienda", "Asistente de IA para preguntas frecuentes"],
         featured: true,
       },
@@ -224,8 +222,7 @@ export const NEGOCIOS_COPY = {
         id: "medida",
         name: "A la medida",
         forWho: "Para procesos propios: apps móviles, sistemas internos o integraciones.",
-        // TODO(tito): precio desde.
-        fromPrice: null,
+        fromPrice: "$12.000.000",
         includes: ["App móvil o sistema web", "Integración con WhatsApp, pagos u otros sistemas", "Entregas por etapas", "Soporte y mejoras continuas"],
       },
     ] satisfies readonly NegocioPlan[],
