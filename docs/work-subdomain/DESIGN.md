@@ -96,7 +96,7 @@ Background: warm cream with large, soft radial gradients (sun, lilac, coral, sky
 | Database | `supabase/migrations/20261210000000_leads.sql` |
 
 ## 6. Open items (owner: Tito)
-- Plan "desde" prices and budget ranges based on the Coopetrol proposal (`TODO(tito)` in `content/negocios.ts` and `content/solicitud.ts`).
+- ~~Plan "desde" prices and budget ranges~~ — done: Presencia $1.500.000, Negocio $4.500.000, A la medida $12.000.000; budget ranges bracket them (ids `5_12m`, `mas_12m`).
 - Official client logos in `public/logos/` (monogram tiles until then); confirm any NDA-restricted names.
 - Huckberry is confirmed (on Tito's Toptal profile: React developer, e-commerce with Next.js).
 - Review the privacy policy text (Ley 1581 de 2012).
