@@ -4,7 +4,7 @@ import test from "node:test";
 
 import { capabilities } from "../content/expertise";
 import { publishedProjects } from "../content/projects";
-import sitemap from "../app/sitemap";
+import { buildSitemap } from "../lib/crawl";
 import { POST as submitContact } from "../app/api/send/route";
 
 const requiredCapabilities = [
@@ -51,14 +51,14 @@ test("published case studies satisfy the NDA-safe structural gate", () => {
 });
 
 test("sitemap contains canonical content routes and excludes the contact fragment", () => {
-  const urls = sitemap().map(({ url }) => url);
+  const urls = buildSitemap(null).map(({ url }) => url);
   for (const path of ["", "/work", "/expertise", "/about", "/ask", "/rag"]) {
     assert.ok(urls.includes(`https://tito.website${path}`));
   }
   for (const project of publishedProjects) {
     assert.ok(urls.includes(`https://tito.website/work/${project.slug}`));
   }
-  assert.ok(urls.every((url) => !url.includes("#contact") && !url.endsWith("/contact")));
+  assert.ok(urls.every((url) => !url.includes("#contact")));
 });
 
 test("all Phase 2 route entry points exist", async () => {

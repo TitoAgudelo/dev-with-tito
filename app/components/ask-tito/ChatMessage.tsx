@@ -46,7 +46,7 @@ function ChatMessageComponent({ message, locale, onNavigate }: ChatMessageProps)
       {isFallback ? (
         <p className="ask-fallback-hint">
           {copy.fallbackHint}{" "}
-          <Link href="/#contact" onClick={onNavigate}>{copy.fallbackLink}</Link>
+          <Link href="/contact" onClick={onNavigate}>{copy.fallbackLink}</Link>
         </p>
       ) : null}
       {sources.length > 0 ? (

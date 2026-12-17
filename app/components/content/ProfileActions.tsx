@@ -13,7 +13,7 @@ export default function ProfileActions() {
           </a>
         </li>
       ))}
-      <li><Link className="btn-outline" href="/#contact">Contact</Link></li>
+      <li><Link className="btn-outline" href="/contact">Contact</Link></li>
     </ul>
   );
 }

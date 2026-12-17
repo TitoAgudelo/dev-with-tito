@@ -20,7 +20,7 @@ export default function ContactCTA({
             <p className="type-body">{description}</p>
           </div>
           <div className="conversion-cta__actions">
-            <Link href="/#contact" className="button-link button-link--primary">Start a conversation</Link>
+            <Link href="/contact" className="button-link button-link--primary">Start a conversation</Link>
             {secondary ? <Link href={secondary.href} className="btn-outline">{secondary.label}</Link> : null}
           </div>
         </div>

@@ -1,15 +1,8 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
 
-import { siteConfig } from "../content/site";
+import { buildRobots } from "../lib/crawl";
 
-export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/"],
-    },
-    sitemap: `${siteConfig.canonicalOrigin}/sitemap.xml`,
-    host: siteConfig.canonicalOrigin,
-  };
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  return buildRobots((await headers()).get("host"));
 }

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { access, readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 
-import sitemap from "../app/sitemap";
+import { buildSitemap } from "../lib/crawl";
 import { profile, yearsExperience } from "../content/profile";
 import { projects } from "../content/projects";
 import { siteConfig } from "../content/site";
@@ -58,7 +58,7 @@ test("the résumé lives at an undated path and the old link redirects to it", a
 });
 
 test("sitemap entries carry their own dates, none in the future", () => {
-  const dates = sitemap().map(({ lastModified }) => new Date(lastModified as string).getTime());
+  const dates = buildSitemap(null).map(({ lastModified }) => new Date(lastModified as string).getTime());
   assert.ok(dates.every((date) => Number.isFinite(date) && date <= Date.now()));
   assert.ok(new Set(dates).size > 1);
 });

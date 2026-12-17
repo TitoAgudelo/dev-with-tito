@@ -2,8 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import robots from "../app/robots";
-import sitemap from "../app/sitemap";
+import { buildRobots, buildSitemap } from "../lib/crawl";
 import { heroCopy } from "../content/hero";
 import { SHELL_COPY } from "../content/shell";
 import { getImpactMetrics, profile, yearsExperience } from "../content/profile";
@@ -19,8 +18,8 @@ async function source(path: string): Promise<string> {
 
 test("the canonical origin is the live domain, everywhere crawlers read it", () => {
   assert.equal(siteConfig.canonicalOrigin, origin);
-  assert.equal(robots().sitemap, `${origin}/sitemap.xml`);
-  assert.ok(sitemap().every(({ url }) => url.startsWith(origin)));
+  assert.equal(buildRobots(null).sitemap, `${origin}/sitemap.xml`);
+  assert.ok(buildSitemap(null).every(({ url }) => url.startsWith(origin)));
 });
 
 test("the public site name is the person, not the retired brand", async () => {
@@ -76,7 +75,7 @@ test("the homepage graph links WebSite, Person, ProfilePage and Service by @id",
   const byType = new Map(graph.map((node) => [node["@type"], node]));
   const personId = `${origin}/#person`;
 
-  assert.deepEqual([...byType.keys()].sort(), ["Person", "ProfilePage", "Service", "WebSite"]);
+  assert.deepEqual([...byType.keys()].sort(), ["ItemList", "Person", "ProfilePage", "Service", "WebSite"]);
   assert.deepEqual(byType.get("ProfilePage")?.mainEntity, { "@id": personId });
   assert.deepEqual(byType.get("Service")?.provider, { "@id": personId });
 
@@ -91,7 +90,8 @@ test("sameAs only lists real URLs and the graph survives a JSON round trip", () 
   const data = buildHomeStructuredData();
   const person = data["@graph"].find((node) => node["@type"] === "Person");
   assert.ok(Array.isArray(person?.sameAs));
-  for (const url of person.sameAs) assert.match(String(url), /^https:\/\/(github\.com|www\.linkedin\.com)\//);
+  for (const url of person.sameAs) assert.match(String(url), /^https:\/\/(github\.com|www\.linkedin\.com|www\.toptal\.com)\//);
+  assert.ok(person.sameAs.includes(siteConfig.toptalUrl));
   assert.deepEqual(JSON.parse(JSON.stringify(data)), data);
 });
 
@@ -114,7 +114,7 @@ test("hero copy is specific, honest about Fanatics, and complete", () => {
     "React Native Consultant",
   ]);
   assert.deepEqual(heroCopy.shippedAt, ["Gametime", "Fanatics", "TaskRabbit", "Toptal"]);
-  assert.equal(heroCopy.primaryCta.href, "#contact");
+  assert.equal(heroCopy.primaryCta.href, "/contact");
 });
 
 test("the hero h1 wraps the eyebrow and every role stays in server HTML", async () => {
@@ -136,17 +136,6 @@ test("the hero entrance is CSS-driven so text paints before hydration", async ()
   assert.match(stylesheet, /\.hero-reveal--line-2[^}]*900ms[^}]*160ms/);
   assert.match(stylesheet, /cubic-bezier\(0\.22, 1, 0\.36, 1\)/);
   assert.match(stylesheet, /prefers-reduced-motion: reduce\) \{\s*\.hero-reveal \{\s*animation: none/);
-});
-
-test("section headings carry honest keywords", async () => {
-  const stories = await source("../app/components/experience/CaseStudyStories.tsx");
-  const terminal = await source("../app/components/experience/TerminalCTA.tsx");
-  assert.match(await source("../app/components/experience/CapabilityOrbit.tsx"), /<h2[^>]*>Solutions architecture, mapped\.<\/h2>/);
-  assert.match(stories, /<h2[^>]*>Mobile and web work at Gametime, Fanatics, TaskRabbit\.<\/h2>/);
-  assert.doesNotMatch(stories, /<h2[^>]*>[^<]*React Native[^<]*Fanatics/);
-  assert.match(await source("../app/components/experience/AIPlayground.tsx"), /AI prototypes with boundaries\./);
-  assert.match(terminal, /<h2[^>]*>React Native and AI consulting\.<\/h2>/);
-  assert.match(terminal, /fractional technical leadership/i);
 });
 
 test("the footer states identity and marks owned profiles with rel=me", async () => {

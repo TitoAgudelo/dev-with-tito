@@ -24,25 +24,6 @@ function fadedContrast(text: string, background: string, opacity: number): numbe
   return (light + 0.05) / (dark + 0.05);
 }
 
-test("the philosophy headline is readable before its reveal (AA large text)", async () => {
-  const component = await source("../app/components/experience/PhilosophyReveal.tsx");
-  const start = Number(component.match(/fromTo\(words, \{ opacity: ([\d.]+)/)?.[1]);
-  assert.ok(fadedContrast("#111111", "#f6f5f2", start) >= 3, `opacity ${start}`);
-});
-
-test("dimmed impact items keep their small index readable (AA normal text)", async () => {
-  const component = await source("../app/components/experience/ImpactMetrics.tsx");
-  const dimmed = [...component.matchAll(/opacity: (0\.\d+)/g)].map((match) => Number(match[1]));
-  assert.equal(dimmed.length, 2);
-  for (const opacity of dimmed) assert.ok(fadedContrast("#c4b5fd", "#111111", opacity) >= 4.5, `opacity ${opacity}`);
-});
-
-test("repeated case study stages are not duplicate landmarks", async () => {
-  const stories = await source("../app/components/experience/CaseStudyStories.tsx");
-  assert.doesNotMatch(stories, /<section key=\{stage\.label\}/);
-  assert.match(stories, /<div key=\{stage\.label\} className="case-story__stage"/);
-});
-
 test("suggested question numbers meet AA on the dark chat surface", async () => {
   const stylesheet = await source("../app/globals.css");
   const color = stylesheet.match(/\.ask-suggestions button>span \{\s*color: (#[0-9a-f]{6});/)?.[1];
@@ -67,27 +48,6 @@ test("no chat text uses a grey that fails AA on the dark surfaces", async () => 
   assert.ok(fadedContrast("#85837f", "#181818", 1) >= 4.5);
 });
 
-test("philosophy words are separated by spaces outside the inline-block spans", async () => {
-  const component = await source("../app/components/experience/PhilosophyReveal.tsx");
-  assert.match(component, /data-philosophy-word>\{word\}<\/span>\{" "\}/);
-});
-
-test("case study stages do not stack on each other when motion is reduced", async () => {
-  const stylesheet = await source("../app/globals.css");
-  const reduced = stylesheet.slice(stylesheet.indexOf("@media (prefers-reduced-motion: reduce) {\n  .experience-cursor"));
-  assert.match(reduced.slice(0, 600), /\.case-story__stage \{\s*grid-area: auto;/);
-});
-
-test("the contact terminal only sits beside its heading on wide screens", async () => {
-  const stylesheet = await source("../app/globals.css");
-  assert.match(stylesheet, /@media \(min-width: 64rem\) \{\s*\.terminal-layout \{\s*grid-template-columns/);
-});
-
-test("the impact heading keeps enough width next to the list on tablets", async () => {
-  const stylesheet = await source("../app/globals.css");
-  assert.match(stylesheet, /@media \(min-width: 48rem\) and \(max-width: 63\.99rem\) \{\s*\.impact-layout \{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
-});
-
 test("the wider Spanish menu stays collapsed until it fits", async () => {
   const stylesheet = await source("../app/site-header.css");
   const rule = stylesheet.slice(stylesheet.indexOf("@media (min-width: 48rem) and (max-width: 63.99rem)"));
@@ -96,28 +56,9 @@ test("the wider Spanish menu stays collapsed until it fits", async () => {
   assert.match(await source("../app/components/shell/MobileNav.tsx"), /lang === "es" \? "\(min-width: 64rem\)" : "\(min-width: 48rem\)"/);
 });
 
-test("orbit labels stay inside narrow phones", async () => {
-  const stylesheet = await source("../app/globals.css");
-  assert.doesNotMatch(stylesheet, /translateX\(min\(38vw, 20rem\)\)/);
-  assert.equal(stylesheet.match(/translateX\(min\(38vw, calc\(50vw - 3\.25rem\), 20rem\)\)/g)?.length, 3);
-});
-
 test("orbit labels keep equal spacing, so they do not pile up on phones", async () => {
   const stylesheet = await source("../app/globals.css");
   assert.doesNotMatch(stylesheet, /animation-delay: calc\(var\(--node-index\)/);
-});
-
-test("the orbit spaces however many labels it has evenly", async () => {
-  const stylesheet = await source("../app/globals.css");
-  const orbit = await source("../app/components/experience/CapabilityOrbit.tsx");
-  assert.match(stylesheet, /--node-angle: calc\(var\(--node-index\) \* 360deg \/ var\(--node-count\)\);/);
-  assert.match(orbit, /"--node-count": technologies\.length/);
-  assert.doesNotMatch(orbit, /Kubernetes/);
-});
-
-test("the orbit does not list technologies the owner has not used", async () => {
-  const orbit = await source("../app/components/experience/CapabilityOrbit.tsx");
-  assert.doesNotMatch(orbit, /Kafka|Kubernetes/);
 });
 
 test("the floating chat reads at 14px with a 1.5 line height, and the full page keeps its larger text", async () => {

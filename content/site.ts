@@ -25,6 +25,7 @@ export const siteConfig = {
   canonicalOrigin: "https://tito.website",
   email: "titoarturoagudelo@gmail.com",
   location: "Bogotá, Colombia",
+  toptalUrl: "https://www.toptal.com/resume/tito-arturo-agudelo-florez",
   calendly: { url: "https://calendly.com/titoarturoagudelo/30min" },
   resume: {
     url: "/docs/Tito-Agudelo-Resume.pdf",
@@ -36,7 +37,7 @@ export const siteConfig = {
     { id: "about", label: "About", href: "/about", match: "exact", priority: "primary", status: "published" },
     { id: "solutions", label: "Solutions", href: "/solutions", match: "prefix", priority: "primary", status: "published" },
     { id: "ask", label: "Ask Tito", href: "/ask", match: "exact", priority: "primary", status: "published" },
-    { id: "contact", label: "Contact", href: "/#contact", match: "exact", priority: "primary", status: "published" },
+    { id: "contact", label: "Contact", href: "/contact", match: "exact", priority: "primary", status: "published" },
     { id: "privacy", label: "Privacy", href: "/privacy", match: "exact", priority: "secondary", status: "planned" },
   ] satisfies readonly NavigationItem[],
   socialProfiles: [
