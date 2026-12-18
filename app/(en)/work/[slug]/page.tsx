@@ -9,10 +9,12 @@ import ContactCTA from "../../../components/content/ContactCTA";
 import JsonLd from "../../../components/content/JsonLd";
 import Container from "../../../components/foundation/Container";
 import ArchitectureDiagram from "../../../components/work/ArchitectureDiagram";
+import AtAGlance from "../../../components/work/AtAGlance";
 import CaseStudyHero from "../../../components/work/CaseStudyHero";
 import ImpactMetrics from "../../../components/work/ImpactMetrics";
 import CaseStudySection from "../../../components/work/CaseStudySection";
 import DecisionRecord from "../../../components/work/DecisionRecord";
+import "../../../work.css";
 
 interface CaseStudyPageProps {
   readonly params: Promise<{ slug: string }>;
@@ -56,6 +58,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       />
       <CaseStudyHero project={project} />
       <Container size="reading" className="case-study-body">
+        <AtAGlance project={project} />
         <CaseStudySection id="summary" title="Summary">
           <div className="case-summary-grid">
             <div><h3>Challenge</h3><p>{project.challenge}</p></div>
@@ -99,6 +102,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           </div>
         </CaseStudySection>
 
+        {project.next ? (
+          <CaseStudySection id="next" title="What I’d do next">
+            <p>{project.next}</p>
+          </CaseStudySection>
+        ) : null}
+
         <CaseStudySection id="lessons" title="What I learned">
           <ul className="prose-list">{project.lessons.map((item) => <li key={item}>{item}</li>)}</ul>
         </CaseStudySection>
@@ -108,7 +117,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           {nextProject ? <Link href={`/work/${nextProject.slug}`}>Next case: {nextProject.organization} →</Link> : null}
         </nav>
       </Container>
-      <ContactCTA secondary={{ href: "/solutions", label: "See how I can help" }} />
+      <ContactCTA action="Work with me" secondary={{ href: "/solutions", label: "See how I can help" }} />
     </>
   );
 }

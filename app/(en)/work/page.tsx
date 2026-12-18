@@ -1,69 +1,53 @@
 import type { Metadata } from "next";
 
 import { additionalWork, publishedProjects } from "../../../content/projects";
+import { WORK_PAGE } from "../../../content/work-page";
 import { createPageMetadata } from "../../../lib/metadata";
 import ContactCTA from "../../components/content/ContactCTA";
 import PageHero from "../../components/content/PageHero";
-import ProjectCard from "../../components/content/ProjectCard";
-import TagList from "../../components/content/TagList";
 import Container from "../../components/foundation/Container";
-import Section from "../../components/foundation/Section";
-import SectionHeader from "../../components/foundation/SectionHeader";
+import WorkExplorer from "../../components/work/WorkExplorer";
+import "../../work.css";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Software Engineering Work",
-  description:
-    "NDA-safe software engineering case studies across mobile ticketing, data-heavy web tools, marketplaces, and enterprise product delivery.",
+  title: WORK_PAGE.meta.title,
+  description: WORK_PAGE.meta.description,
   path: "/work",
 });
 
 export default function WorkPage() {
+  const featured = publishedProjects.map((project) => ({
+    slug: project.slug,
+    organization: project.organization,
+    title: project.title,
+    impact: project.summary,
+    kinds: project.kinds,
+    tags: project.technologies.slice(0, 5),
+    own: project.ownership === "own",
+    diagram: project.diagram,
+  }));
+  const compact = additionalWork.map((item) => ({
+    id: item.id,
+    organization: item.organization,
+    title: item.title,
+    summary: item.summary,
+    kinds: item.kinds,
+    tags: item.technologies,
+    period: item.period,
+  }));
+
   return (
     <>
-      <PageHero
-        eyebrow="Selected work"
-        title="Engineering decisions, not a logo wall."
-        description="These summaries focus on the customer problem, my contribution, the constraints that shaped the work, and outcomes I can discuss publicly. Confidential metrics and implementation details stay confidential."
-      />
-
-      <Section labelledBy="case-studies-heading">
-        <Container>
-          <SectionHeader
-            id="case-studies-heading"
-            eyebrow="Case studies"
-            title="Three product systems under real constraints."
-            description="Compare mobile, commerce, and marketplace work through the same Challenge → Approach → Outcome structure."
-          />
-          <div className="project-grid">
-            {publishedProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section labelledBy="additional-work-heading" tone="subtle">
-        <Container>
-          <SectionHeader
-            id="additional-work-heading"
-            eyebrow="Additional company experience"
-            title="Breadth beyond the featured cases."
-            description="Concise public summaries are shown where a full case study would add detail I cannot responsibly substantiate or disclose."
-          />
-          <div className="additional-work-grid">
-            {additionalWork.map((item) => (
-              <article key={item.id} className="additional-work-card">
-                <p className="type-label">{item.organization}</p>
-                <h3>{item.title}</h3>
-                <p>{item.summary}</p>
-                <TagList label={`${item.organization} technology highlights`} items={item.technologies} />
-              </article>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <ContactCTA title="Need this level of clarity on your product?" />
+      <PageHero eyebrow={WORK_PAGE.eyebrow} title={WORK_PAGE.title} description={WORK_PAGE.description} />
+      <Container>
+        <WorkExplorer
+          featured={featured}
+          compact={compact}
+          filters={WORK_PAGE.filters}
+          copy={WORK_PAGE}
+        />
+      </Container>
+      <ContactCTA title={WORK_PAGE.cta} />
     </>
   );
 }
