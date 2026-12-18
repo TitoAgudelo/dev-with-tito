@@ -47,7 +47,7 @@ test("navigation follows the documented order and publishes only available route
       ["About", "/about"],
       ["Solutions", "/solutions"],
       ["Ask Tito", "/ask"],
-      ["Contact", "/#contact"],
+      ["Contact", "/contact"],
       ["Privacy", "/privacy"],
     ],
   );

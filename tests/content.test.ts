@@ -4,7 +4,7 @@ import test from "node:test";
 
 import { capabilities } from "../content/expertise";
 import { publishedProjects } from "../content/projects";
-import sitemap from "../app/sitemap";
+import { buildSitemap } from "../lib/crawl";
 import { POST as submitContact } from "../app/api/send/route";
 
 const requiredCapabilities = [
@@ -40,7 +40,7 @@ test("published case studies satisfy the NDA-safe structural gate", () => {
     assert.ok(project.constraints.length >= 2);
     assert.ok(project.decisions.length >= 2);
     assert.ok(project.outcomes.length >= 1);
-    assert.match(project.confidentialityNote, /confidential/i);
+    if (project.ownership === "client") assert.match(project.confidentialityNote ?? "", /confidential/i);
     assert.ok(project.seo.title.length > 10);
     assert.ok(project.seo.description.length > 50);
   }
@@ -51,14 +51,14 @@ test("published case studies satisfy the NDA-safe structural gate", () => {
 });
 
 test("sitemap contains canonical content routes and excludes the contact fragment", () => {
-  const urls = sitemap().map(({ url }) => url);
+  const urls = buildSitemap(null).map(({ url }) => url);
   for (const path of ["", "/work", "/expertise", "/about", "/ask", "/rag"]) {
     assert.ok(urls.includes(`https://tito.website${path}`));
   }
   for (const project of publishedProjects) {
     assert.ok(urls.includes(`https://tito.website/work/${project.slug}`));
   }
-  assert.ok(urls.every((url) => !url.includes("#contact") && !url.endsWith("/contact")));
+  assert.ok(urls.every((url) => !url.includes("#contact")));
 });
 
 test("all Phase 2 route entry points exist", async () => {

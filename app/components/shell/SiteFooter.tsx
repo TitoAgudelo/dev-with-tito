@@ -42,6 +42,8 @@ export default function SiteFooter({ locale }: { readonly locale: Locale }) {
         <div className="site-footer__meta">
           <p>&copy; {new Date().getFullYear()} {siteConfig.name}.</p>
           <p>{copy.roleLine}</p>
+          <p className="availability"><span className="availability__dot" aria-hidden="true" />{copy.availability}</p>
+          <p><a href="#main-content">{copy.backToTop} ↑</a></p>
         </div>
       </Container>
     </footer>

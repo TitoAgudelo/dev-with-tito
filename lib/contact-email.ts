@@ -84,7 +84,11 @@ export function createContactHandler({
       return NextResponse.json({ error: "Invalid request." }, { status: 400 });
     }
 
-    const { email, subject, message } = body as Record<string, unknown>;
+    const { email, subject, message, website } = body as Record<string, unknown>;
+    // Honeypot: people never see this field. Answer as if it worked and send nothing.
+    if (typeof website === "string" && website.trim()) {
+      return NextResponse.json({ success: true });
+    }
     if (
       typeof email !== "string" ||
       typeof subject !== "string" ||

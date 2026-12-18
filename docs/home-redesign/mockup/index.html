@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"SG";src:url(sg.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:"Inter";src:url(inter.woff2) format("woff2");font-weight:100 900}
+:root{--night:#090a20;--canvas:#f6f5f2;--ink:#111;--muted:#5d5d66;--line:rgb(0 0 0/10%);--accent:#7c3aed;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;background:var(--canvas);color:var(--ink)}
+.hero{display:block;width:100%} .hero img{width:100%;display:block}
+.hero .m{display:none}
+.wrap{width:min(100% - 2.5rem,80rem);margin:auto}
+.log{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;line-height:1.6}
+.log b{color:var(--accent);font-weight:600}
+.dot{display:inline-block;margin-right:.5rem;vertical-align:middle;width:.55rem;height:.55rem;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgb(34 197 94/20%)}
+h2{font-family:SG;font-weight:560;letter-spacing:-.035em;line-height:1;font-size:clamp(2.2rem,4.6vw,3.8rem);margin:.9rem 0 0}
+section{padding:6rem 0;border-top:1px solid var(--line)}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:4rem;align-items:end}
+.about p{font-size:1.3rem;line-height:1.55;color:#2a2a30;margin:1.5rem 0 0;max-width:40ch}
+.more{white-space:nowrap}.about p.log{max-width:none;font-size:.78rem;margin:0;color:var(--muted)}.about a,.more{display:inline-block;margin-top:1.5rem;color:var(--accent);font-weight:600;text-decoration:none}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;align-items:baseline;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.facts b{font-family:SG;font-size:2.4rem;font-weight:560;letter-spacing:-.03em}
+.facts span{color:var(--muted);font-size:.95rem;text-align:right}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem}
+.work{margin-top:2.5rem;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:4rem 13rem 1fr auto;gap:2rem;align-items:center;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.row .n{font-family:var(--mono);color:var(--muted)}
+.row img{width:13rem;height:8.5rem;object-fit:cover;border-radius:.6rem;filter:saturate(.85)}
+.row small{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.row h3{font-family:SG;font-weight:560;font-size:1.7rem;letter-spacing:-.02em;margin:.35rem 0 .7rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}.tags span{font-size:.8rem;padding:.25rem .6rem;border:1px solid var(--line);border-radius:999px;color:#3a3a42;background:#fff}
+.out{margin:0 0 .7rem;color:var(--muted);font-size:.95rem;line-height:1.45;max-width:60ch}.cta .lead{max-width:52ch;color:#cfcde0;font-size:1.15rem;line-height:1.55;margin-top:1.2rem}.row .go{font-size:1.5rem;color:var(--ink)}
+.dark{background:var(--night);color:#eceaf6;border:0}
+.dark .log{color:#a5a3bf} .dark .tags span{background:transparent;color:#cfcde0;border-color:rgb(255 255 255/18%)}
+.example{display:inline-block;margin-left:auto;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .6rem;border:1px dashed #a78bfa;color:#c4b5fd;border-radius:.4rem}
+.gh{display:grid;grid-template-columns:1fr 17rem;gap:3rem;margin-top:2.5rem;align-items:start}
+.cal{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px}
+.cal i{border-radius:2px;background:#1c1d3a}.cal .l1{background:#3b2a73}.cal .l2{background:#5b3bb3}.cal .l3{background:#7c3aed}.cal .l4{background:#b69cff}
+.months{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;color:#8d8ba8;margin-bottom:.5rem;width:calc(52*14px)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1rem}
+.stats b{display:block;font-family:SG;font-size:2rem;font-weight:560}.stats span{font-size:.82rem;color:#a5a3bf}
+.langs{margin-top:1.5rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.place{border-radius:.9rem;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.place .ph{height:13rem;background:linear-gradient(160deg,#2a2160,#7c3aed 55%,#f0a87e);position:relative}
+.place .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgb(255 255 255/.35),transparent 40%)}
+.place .body{padding:1rem 1.1rem}.place h3{font-family:SG;font-weight:560;margin:0;font-size:1.4rem}
+.place code{display:block;font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:.3rem}
+.place.todo{border:1.5px dashed #c9c5d8;background:transparent}.place.todo .ph{background:repeating-linear-gradient(45deg,#ecebf3 0 12px,#f6f5f2 12px 24px)}.place.todo .ph::after{display:none}
+.place.todo h3{color:#8a8799}
+.next{display:flex;gap:.5rem;align-items:center;margin-top:1.5rem;flex-wrap:wrap}.next span{padding:.35rem .8rem;border-radius:999px;border:1px dashed #c9c5d8;color:#8a8799;font-size:.85rem}
+.cta{background:var(--night);color:#fff;border:0;padding:7rem 0 2rem}
+.cta h2{font-size:clamp(2.8rem,7vw,6rem);max-width:14ch}
+.links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.links a{padding:.75rem 1.2rem;border-radius:.6rem;border:1px solid rgb(255 255 255/22%);color:#fff;text-decoration:none;font-weight:600}
+.links a.p{background:var(--accent);border-color:var(--accent)}
+.biz{margin-top:3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 1.4rem;border-radius:.9rem;background:#fff3b8;color:#1e1636}
+.biz b{font-family:SG;font-size:1.2rem}.biz span{font-weight:700}
+.foot{display:flex;justify-content:space-between;margin-top:4rem;padding-top:1.4rem;border-top:1px solid rgb(255 255 255/14%);font-size:.85rem;color:#a5a3bf}
+@media (max-width:700px){
+ .hero .d{display:none} .hero .m{display:block}
+ section{padding:4rem 0} .about,.gh{grid-template-columns:1fr;gap:2rem}
+ .row{grid-template-columns:2.2rem 1fr;gap:.9rem} .row img{grid-column:2;width:100%;height:10rem} .row .n{grid-row:1} .row>div{grid-column:2} .out{margin:0 0 .7rem;color:var(--muted);font-size:.95rem;line-height:1.45;max-width:60ch}.cta .lead{max-width:52ch;color:#cfcde0;font-size:1.15rem;line-height:1.55;margin-top:1.2rem}.row .go{display:none}
+ .head{flex-direction:column;align-items:flex-start} .places{grid-template-columns:1fr} .cal{overflow:hidden;width:100%} .months{display:none}
+ .biz{flex-direction:column;align-items:flex-start}
+}
+</style></head><body>
+<div class="hero"><img class="d" src="hero-d-clean.png" alt=""><img class="m" src="hero-m-clean.png" alt=""></div>
+
+<section><div class="wrap about">
+ <div><p class="log"><span class="dot"></span><b>4:33 PM in Bogotá</b> · UTC−5 · overlaps the full US Eastern workday</p>
+ <h2>Senior full-stack &amp; React Native engineer, remote from Bogotá.</h2>
+ <p>I help teams turn complex product requirements into reliable software: clear interfaces, maintainable architecture and delivery that holds up beyond launch. My career moved from frontend delivery into full-stack architecture and technical leadership.</p>
+ <a href="#">More about me →</a></div>
+ <div class="facts"><div><b>13+</b><span>years shipping<br>production software</span></div><div><b>2016</b><span>Toptal network<br>member since</span></div><div><b>UTC−5</b><span>remote from<br>Bogotá, Colombia</span></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head"><div><p class="log">// selected work · 2019 — 2026</p><h2>Selected work: mobile, web and AI products</h2></div><a class="more" href="#">See all projects →</a></div>
+ <div class="work">
+  <div class="row"><span class="n">01</span><img src="1.png" alt=""><div><small>Gametime</small><h3>Turning new users into mobile app users</h3><p class="out">Activation flows for a funnel of 40–60k new users, with experiments and messaging.</p><div class="tags"><span>React Native</span><span>TypeScript</span><span>Statsig</span><span>Braze</span></div></div><span class="go">↗</span></div>
+  <div class="row"><span class="n">02</span><img src="2.png" alt=""><div><small>Fanatics</small><h3>Data-heavy interfaces for Trading Tower</h3><p class="out">Typed, chart-driven screens wired to Go APIs and ML-backed features.</p><div class="tags"><span>React</span><span>TypeScript</span><span>OpenAPI</span><span>Go APIs</span></div></div><span class="go">↗</span></div>
+  <div class="row"><span class="n">03</span><img src="3.png" alt=""><div><small>TaskRabbit</small><h3>Moving a live React Native app to TypeScript</h3><p class="out">Type safety and automated tests added while product work kept shipping.</p><div class="tags"><span>React Native</span><span>TypeScript</span><span>Jest</span><span>Detox</span></div></div><span class="go">↗</span></div>
+  <div class="row"><span class="n">04</span><img src="4.png" alt=""><div><small>Food is Good</small><h3>Startup product delivery from MVP foundations</h3><p class="out">From MVP foundations to a product the team could keep extending.</p><div class="tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>Express</span></div></div><span class="go">↗</span></div>
+ </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+ <div class="head"><div><p class="log">// github.com/TitoAgudelo · 2026</p><h2>Building in the open on GitHub</h2></div><span class="example">Datos de ejemplo — se llenará con tu GitHub real</span></div>
+ <div class="gh"><div><div class="months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div><div class="cal"><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l4"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l4"></i><i class="l0"></i><i class="l0"></i><i class="l4"></i><i class="l2"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l4"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l4"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l4"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l4"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l4"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l4"></i><i class="l0"></i><i class="l4"></i><i class="l4"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l4"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l4"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l2"></i><i class="l4"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l4"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l4"></i><i class="l3"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l4"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l4"></i><i class="l4"></i><i class="l3"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l4"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l4"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i></div></div>
+ <div><div class="stats"><div><b>—</b><span>contributions</span></div><div><b>—</b><span>active days</span></div><div><b>—</b><span>longest streak</span></div><div><b>—</b><span>public repos</span></div></div>
+ <div class="langs tags"><span>TypeScript</span><span>JavaScript</span><span>Python</span></div></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head"><div><p class="log">// worked from</p><h2>Remote software engineer, working from Colombia</h2></div></div>
+ <div class="places">
+  <div class="place"><div class="ph"></div><div class="body"><h3>Bogotá, Colombia</h3><code>4.7110° N, 74.0721° W</code></div></div>
+  <div class="place todo"><div class="ph"></div><div class="body"><h3>Tu ciudad #2</h3><code>por confirmar</code></div></div>
+  <div class="place todo"><div class="ph"></div><div class="body"><h3>Tu ciudad #3</h3><code>por confirmar</code></div></div>
+ </div>
+ <div class="next"><span class="log" style="border:0;padding:0">Next stops →</span><span>por confirmar</span><span>por confirmar</span></div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+ <p class="log">// let's talk</p><h2>Let's build something that holds up.</h2><p class="lead">Hire a remote senior engineer for React Native apps, web platforms and AI products — available for contracts and full-time roles, overlapping US time zones.</p>
+ <div class="links"><a class="p" href="#">Work with me</a><a href="#">Résumé (PDF)</a><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">titoarturoagudelo@gmail.com</a></div>
+ <div class="biz"><b>¿Tienes un negocio en Colombia?</b><span>Mira mis servicios → work.tito.website</span></div>
+ <div class="foot"><span>© 2026 Tito Agudelo</span><span>Back to top ↑</span></div>
+</div></section>
+</body></html>

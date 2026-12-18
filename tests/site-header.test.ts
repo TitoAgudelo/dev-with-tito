@@ -6,27 +6,9 @@ import { SHELL_COPY } from "../content/shell";
 
 const read = (path: string) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("every homepage section declares the nav theme of its real background", async () => {
-  const expected: readonly (readonly [string, string])[] = [
-    ["HeroExperience", "dark"],
-    ["ImpactMetrics", "dark"],
-    ["CapabilityOrbit", "light"],
-    ["CaseStudyStories", "dark"],
-    ["PhilosophyReveal", "light"],
-    ["AIPlayground", "light"],
-    ["SolutionsTeaser", "light"],
-    ["TerminalCTA", "dark"],
-  ];
-  for (const [component, theme] of expected) {
-    const source = await read(`app/components/experience/${component}.tsx`);
-    assert.match(source, new RegExp(`<section[^>]*data-nav-theme="${theme}"`), component);
-  }
-  assert.match(await read("app/components/shell/SiteFooter.tsx"), /data-nav-theme="light"/);
-});
-
 test("sections with a matching header link say so", async () => {
-  assert.match(await read("app/components/experience/CaseStudyStories.tsx"), /data-nav-section="work"/);
-  assert.match(await read("app/components/experience/TerminalCTA.tsx"), /data-nav-section="contact"/);
+  assert.match(await read("app/components/home/SelectedWork.tsx"), /data-nav-section="work"/);
+  assert.match(await read("app/components/home/HomeCta.tsx"), /data-nav-section="contact"/);
 });
 
 test("scroll state reaches the header without React state", async () => {

@@ -15,6 +15,6 @@ export const heroCopy = {
   ],
   shippedAtLabel: "Shipped at",
   shippedAt: ["Gametime", "Fanatics", "TaskRabbit", "Toptal"],
-  primaryCta: { label: "Work with me", href: "#contact" },
+  primaryCta: { label: "Work with me", href: "/contact" },
   secondaryCta: { label: "Explore the system", href: "#impact" },
 } as const;

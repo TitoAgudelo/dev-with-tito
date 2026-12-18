@@ -25,6 +25,9 @@ export interface ProfilePhotoSource {
 // TODO(tito): add the portrait to public/ and set { src, width, height } here.
 const photo: ProfilePhotoSource | null = null;
 
+/** Single source for the languages line (About, résumé). */
+export const languages = ["Spanish (native)", "English (professional, B2)"] as const;
+
 export const profile = {
   role: "Senior Software Engineer",
   currentRole,

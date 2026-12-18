@@ -146,3 +146,17 @@ test("contact form guards duplicate pending submissions and preserves failed inp
   assert.match(source, /form\.reset\(\)[\s\S]*status: "success"/);
   assert.equal(source.match(/form\.reset\(\)/g)?.length, 1);
 });
+
+test("a filled honeypot is accepted without sending anything", async () => {
+  let sent = 0;
+  const handler = createContactHandler({
+    getApiKey: () => "key",
+    sendEmail: async () => { sent += 1; return { data: { id: "1" }, error: null }; },
+  });
+  const response = await handler(new Request("http://localhost/api/send", {
+    method: "POST",
+    body: JSON.stringify({ email: "a@b.co", subject: "Hi", message: "Hello", website: "http://spam.example" }),
+  }));
+  assert.equal(response.status, 200);
+  assert.equal(sent, 0);
+});

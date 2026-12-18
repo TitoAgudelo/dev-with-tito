@@ -1,11 +1,12 @@
+import { selectedWork } from "../content/home";
 import { profile } from "../content/profile";
 import { seo } from "../content/seo";
 import { siteConfig } from "../content/site";
 
-type JsonValue = string | readonly JsonValue[] | { readonly [key: string]: JsonValue };
+type JsonValue = string | number | readonly JsonValue[] | { readonly [key: string]: JsonValue };
 
 export type StructuredDataNode = {
-  readonly "@type": "WebSite" | "Person" | "ProfilePage" | "Service";
+  readonly "@type": "WebSite" | "Person" | "ProfilePage" | "Service" | "ItemList";
   readonly "@id": string;
   readonly [key: string]: JsonValue;
 };
@@ -35,7 +36,7 @@ function buildPerson(): StructuredDataNode {
     address: { "@type": "PostalAddress", addressLocality: "Bogotá", addressCountry: "CO" },
     knowsAbout: seo.knowsAbout,
     knowsLanguage: ["es", "en"],
-    sameAs: siteConfig.socialProfiles.map(({ url }) => url),
+    sameAs: [...siteConfig.socialProfiles.map(({ url }) => url), siteConfig.toptalUrl],
   };
 }
 
@@ -66,10 +67,20 @@ export function buildHomeStructuredData(): StructuredDataGraph {
         "@id": `${origin}/#consulting`,
         name: `${siteConfig.name} — Engineering Consulting`,
         description: seo.serviceDescription,
-        url: `${origin}/#contact`,
+        url: `${origin}/contact`,
         serviceType: seo.services,
         areaServed: "Worldwide",
         provider: { "@id": personId },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${origin}/#selected-work`,
+        name: "Selected work",
+        itemListElement: selectedWork.map((row, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: { "@type": "CreativeWork", name: row.title, url: `${origin}${row.href}`, author: { "@id": personId } },
+        })),
       },
     ],
   };

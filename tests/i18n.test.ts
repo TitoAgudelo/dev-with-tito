@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import sitemap from "../app/sitemap";
+import { buildSitemap } from "../lib/crawl";
 import { SHELL_COPY, shellNavigation } from "../content/shell";
 import { SOLUTIONS_COPY } from "../content/solutions";
 import { createPageMetadata } from "../lib/metadata";
@@ -38,7 +38,7 @@ test("Spanish pages describe the share image in Spanish", () => {
 });
 
 test("both Solutions URLs declare their alternates in the sitemap", () => {
-  const entries = sitemap().filter(({ url }) => /\/(solutions|es\/soluciones)$/.test(url));
+  const entries = buildSitemap(null).filter(({ url }) => /\/(solutions|es\/soluciones)$/.test(url));
   assert.equal(entries.length, 2);
   for (const entry of entries) {
     assert.deepEqual(entry.alternates?.languages, {

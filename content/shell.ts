@@ -15,6 +15,8 @@ export interface ShellCopy {
   readonly resume: string;
   readonly email: string;
   readonly newTab: string;
+  readonly availability: string;
+  readonly backToTop: string;
   readonly roleLine: string;
   readonly shareImageAlt: string;
   readonly nav: Readonly<Record<string, string>>;
@@ -32,6 +34,8 @@ export const SHELL_COPY: Readonly<Record<Locale, ShellCopy>> = {
     resume: siteConfig.resume.label,
     email: "Email",
     newTab: "(opens in a new tab)",
+    availability: "Available for work",
+    backToTop: "Back to top",
     roleLine: `${profile.role} · ${siteConfig.location} · Remote worldwide`,
     shareImageAlt: `${siteConfig.name} — ${profile.role}`,
     nav: Object.fromEntries(publishedNavigation.map((item) => [item.id, item.label])),
@@ -47,6 +51,8 @@ export const SHELL_COPY: Readonly<Record<Locale, ShellCopy>> = {
     resume: "Hoja de vida (PDF, en inglés)",
     email: "Correo",
     newTab: "(se abre en una pestaña nueva)",
+    availability: "Disponible para trabajar",
+    backToTop: "Volver arriba",
     roleLine: `Ingeniero de software senior · ${siteConfig.location} · Remoto para todo el mundo`,
     shareImageAlt: `${siteConfig.name} — Ingeniero de software senior`,
     nav: {

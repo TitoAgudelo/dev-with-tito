@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 
 import { experience, type ExperienceEntry } from "./career";
-import { profile, yearsExperience } from "./profile";
+import { languages, profile, yearsExperience } from "./profile";
 import { siteConfig } from "./site";
 
 export interface ResumeContact {
@@ -54,7 +54,7 @@ const sections: readonly ResumeSection[] = [
     title: "Mentoring",
     lines: ["Toptal Global Mentors, 2016 – Present", "The Collab Lab, 2020"],
   },
-  { title: "Languages", lines: ["Spanish (native)", "English (professional, B2)"] },
+  { title: "Languages", lines: languages },
 ];
 
 const link = (label: string, href: string): ResumeContact => ({
