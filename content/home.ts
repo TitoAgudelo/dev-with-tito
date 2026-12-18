@@ -34,26 +34,18 @@ function caseStudy(slug: string, outcome: string, tags: readonly string[]): Sele
   };
 }
 
-const askTitoRow: SelectedWorkRow = {
-  id: "ask-tito",
-  // Points at the live assistant until its case study exists.
-  href: "/ask",
-  organization: "Ask Tito · own product",
-  title: "A RAG assistant that answers from my career record",
-  outcome: "A grounded AI assistant on this site, with retrieval, citations and near-miss evaluation.",
-  context: "Ask it about my experience: it retrieves from a curated knowledge base and shows the sources it used, instead of guessing.",
-  tags: ["Next.js", "Supabase pgvector", "Gemini embeddings", "TypeScript"],
-  diagram: {
-    label: "Ask Tito pipeline: a question is embedded, matched against a knowledge base in Supabase pgvector, and answered by a language model with citations.",
-    layers: [["Question"], ["Gemini embeddings"], ["pgvector retrieval"], ["LLM answer", "Citations"]],
-  },
-};
-
 export const selectedWork: readonly SelectedWorkRow[] = [
   caseStudy("gametime-mobile-ticketing", "Activation flows for a funnel of 40–60k new users, with experiments and messaging.", ["React Native", "TypeScript", "Statsig", "Braze"]),
   caseStudy("fanatics-trading-tower", "Typed, chart-driven screens wired to Go APIs and machine-learning-related features.", ["React", "TypeScript", "OpenAPI", "Go APIs"]),
   caseStudy("taskrabbit-react-native", "Type safety and automated tests added while product work kept shipping.", ["React Native", "TypeScript", "Jest", "Detox"]),
-  askTitoRow,
+  {
+    ...caseStudy(
+      "ask-tito-rag-assistant",
+      "A grounded AI assistant on this site, with retrieval, citations and near-miss evaluation.",
+      ["Next.js", "Supabase pgvector", "Gemini embeddings", "TypeScript"],
+    ),
+    organization: "Ask Tito · own product",
+  },
 ];
 
 export const HOME_COPY = {

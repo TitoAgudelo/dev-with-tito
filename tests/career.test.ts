@@ -51,7 +51,9 @@ test("MyAdmin is described without its AI search", () => {
 });
 
 test("case study dates agree with the timeline", () => {
-  assert.deepEqual(projects.map(({ timeframe }) => timeframe), ["12/2025 – 10/2026", "2024", "2020"]);
+  assert.deepEqual(projects.filter(({ ownership }) => ownership === "client").map(({ timeframe }) => timeframe), ["12/2025 – 10/2026", "2024", "2020"]);
+  const own = projects.filter(({ ownership }) => ownership === "own").map(({ timeframe }) => timeframe);
+  assert.deepEqual(own, ["Own product, live on tito.website", "Dec 2026 · Live"]);
 });
 
 test("no surface claims Gametime is the current employer", async () => {

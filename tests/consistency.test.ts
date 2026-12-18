@@ -28,7 +28,7 @@ async function publicSources(): Promise<{ file: string; text: string }[]> {
 }
 
 test("every case study uses the one professional title", () => {
-  assert.deepEqual(projects.filter(({ role }) => role !== profile.role).map(({ slug }) => slug), []);
+  assert.deepEqual(projects.filter(({ ownership, role }) => ownership === "client" && role !== profile.role).map(({ slug }) => slug), []);
 });
 
 test("the assistant has one name", async () => {

@@ -21,13 +21,15 @@ export default function CaseStudyHero({ project }: { readonly project: Project }
         <dl className="case-study-meta">
           <div><dt>Role</dt><dd>{project.role}</dd></div>
           <div><dt>Period</dt><dd>{project.timeframe}</dd></div>
-          {project.teamSize ?? process.env.NODE_ENV !== "production" ? (
+          {project.teamSize ?? (project.ownership === "client" && process.env.NODE_ENV !== "production") ? (
             <div><dt>Team</dt><dd>{project.teamSize ?? "[[TODO: team size]]"}</dd></div>
           ) : null}
           <div><dt>Platforms</dt><dd>{project.platforms.join(", ")}</dd></div>
         </dl>
         <TagList label="Technology highlights" items={project.technologies} />
-        <p className="confidentiality-note"><strong>Scope note:</strong> {project.confidentialityNote}</p>
+        {project.confidentialityNote ? (
+          <p className="confidentiality-note"><strong>Scope note:</strong> {project.confidentialityNote}</p>
+        ) : null}
       </Container>
     </header>
   );

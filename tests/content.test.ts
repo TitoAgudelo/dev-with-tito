@@ -40,7 +40,7 @@ test("published case studies satisfy the NDA-safe structural gate", () => {
     assert.ok(project.constraints.length >= 2);
     assert.ok(project.decisions.length >= 2);
     assert.ok(project.outcomes.length >= 1);
-    assert.match(project.confidentialityNote, /confidential/i);
+    if (project.ownership === "client") assert.match(project.confidentialityNote ?? "", /confidential/i);
     assert.ok(project.seo.title.length > 10);
     assert.ok(project.seo.description.length > 50);
   }
