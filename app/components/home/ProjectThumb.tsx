@@ -1,9 +1,20 @@
+import Image from "next/image";
+
 import type { SelectedWorkRow } from "../../../content/home";
 
 export default function ProjectThumb({ row }: { readonly row: SelectedWorkRow }) {
   if (row.image) {
-    // eslint-disable-next-line @next/next/no-img-element -- small local thumbnail
-    return <img className="home-thumb" src={row.image.src} alt={row.image.alt} loading="lazy" width={416} height={272} />;
+    return (
+      <Image
+        className="home-thumb"
+        src={row.image.src}
+        alt={row.image.alt}
+        width={672}
+        height={378}
+        sizes="(max-width: 760px) 100vw, 336px"
+        loading="lazy"
+      />
+    );
   }
   return (
     <div className="home-thumb home-thumb--diagram" role="img" aria-label={row.diagram.label}>

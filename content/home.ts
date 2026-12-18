@@ -15,7 +15,7 @@ export interface SelectedWorkRow {
   readonly tags: readonly string[];
   /** NDA-safe drawing used until there is a real screenshot. */
   readonly diagram: CaseDiagram;
-  /** TODO(tito): add a real screenshot here ({ src, alt }) to replace the drawing. */
+  /** Cover illustration from the case study; TODO(tito): replace with a real screenshot when there is one. */
   readonly image?: { readonly src: string; readonly alt: string };
 }
 
@@ -31,6 +31,7 @@ function caseStudy(slug: string, outcome: string, tags: readonly string[]): Sele
     context: project.summary,
     tags,
     diagram: project.diagram,
+    image: project.cover ? { src: project.cover.small, alt: project.cover.alt } : undefined,
   };
 }
 
