@@ -96,3 +96,4 @@
 .case-cover { margin: 1.5rem 0 0; }
 .case-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0.75rem; border: 1px solid rgb(0 0 0 / 10%); }
 .case-cover figcaption { margin-top: 0.5rem; color: #52525b; font-size: 0.85rem; }
+.work-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0.6rem; }

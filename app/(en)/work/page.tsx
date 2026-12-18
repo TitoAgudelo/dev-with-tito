@@ -25,6 +25,7 @@ export default function WorkPage() {
     tags: project.technologies.slice(0, 5),
     own: project.ownership === "own",
     diagram: project.diagram,
+    cover: project.cover ? { small: project.cover.small, alt: project.cover.alt } : undefined,
   }));
   const compact = additionalWork.map((item) => ({
     id: item.id,
