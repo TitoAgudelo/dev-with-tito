@@ -79,6 +79,7 @@ Engagements in this period:
 
 - Fanatics — Trading Tower (2024, concurrent): React and Ant Design interfaces with charts, integrated with Go-based APIs.
 - EPAM Systems — Lead Software Engineer (2023 – 2025): Technical leadership as a Lead Software Engineer. Infrastructure-as-code experience with Terraform.
+- With Your Tribe — Communication platform for remote teams in LATAM (2022): Cross-platform communication product for remote teams in Latin America: product demos, mobile and web messaging protocols, and new features.
 - TaskRabbit — Mobile engineering (2020): React Native features, TypeScript migration, and Detox tests.
 - Google Fiber — Web (2017): Website redesign with Web Components and JavaScript.
 

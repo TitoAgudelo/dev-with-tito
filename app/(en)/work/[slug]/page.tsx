@@ -117,7 +117,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           {nextProject ? <Link href={`/work/${nextProject.slug}`}>Next case: {nextProject.organization} →</Link> : null}
         </nav>
       </Container>
-      <ContactCTA action="Work with me" secondary={{ href: "/solutions", label: "See how I can help" }} />
+      <ContactCTA secondary={{ href: "/solutions", label: "See how I can help" }} />
     </>
   );
 }

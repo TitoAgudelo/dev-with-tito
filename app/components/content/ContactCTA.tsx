@@ -5,7 +5,7 @@ import Container from "../foundation/Container";
 export default function ContactCTA({
   title = "Have a similar engineering problem?",
   description = "Share the context, constraints, and outcome you are working toward. I’ll respond with a direct next step.",
-  action = "Start a conversation",
+  action = "Work with me",
   secondary,
 }: {
   readonly secondary?: { readonly href: string; readonly label: string };

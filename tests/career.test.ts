@@ -3,7 +3,7 @@ import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { experience, formatPeriod } from "../content/career";
-import { profile } from "../content/profile";
+import { languages, profile } from "../content/profile";
 import { projects } from "../content/projects";
 import { buildResume, resumeFingerprint } from "../content/resume";
 import { siteConfig } from "../content/site";
@@ -128,4 +128,35 @@ test("Ask Tito's documents name every tool the owner confirmed", async () => {
     "React Query", "Playwright", "Vercel", "Xcode", "Android Studio", "TestFlight", "React Native CLI",
   ];
   for (const tool of confirmed) assert.ok(skills.includes(tool), tool);
+});
+
+test("With Your Tribe is on the timeline with only its year", () => {
+  const tribe = experience.flatMap((item) => item.engagements ?? []).find((item) => item.id === "with-your-tribe");
+  assert.equal(tribe?.period, "2022");
+  assert.deepEqual(tribe?.stack, ["React Native", "Node.js", "React"]);
+  const surfaces = JSON.stringify([buildResume(), syncedBlocks()]);
+  assert.match(surfaces, /With Your Tribe/);
+  assert.doesNotMatch(JSON.stringify(tribe), /TODO|\?|Present/);
+});
+
+test("About: glance strip, concurrent rows, case study links and Open to", async () => {
+  const { ABOUT_COPY } = await import("../content/about");
+  assert.deepEqual(ABOUT_COPY.glance.items.map(({ value }) => value).slice(0, 3), ["13+ years", "Toptal since 2016", "15+ engineers"]);
+  assert.match(JSON.stringify(entry("freelance")), /Mentored 15\+ engineers/);
+  const timeline = await read("app/components/about/VisualTimeline.tsx");
+  assert.match(timeline, /tl-items--concurrent/);
+  assert.match(timeline, /caseStudy/);
+  const slugs = new Set(projects.map(({ slug }) => slug));
+  for (const item of experience.flatMap((e) => [e, ...(e.engagements ?? [])])) {
+    if (item.caseStudy) assert.ok(slugs.has(item.caseStudy), item.caseStudy);
+  }
+  assert.ok(ABOUT_COPY.openTo.items.includes("Spanish native, professional English"));
+  assert.deepEqual(languages, ["Spanish (native)", "English (professional, B2)"]);
+  assert.deepEqual(buildResume().sections.find(({ title }) => title === "Languages")!.lines, languages);
+  assert.match(await read("app/components/about/OpenTo.tsx"), /href="\/contact"/);
+});
+
+test("hiring CTAs say Work with me, except Solutions which speaks to clients", async () => {
+  assert.match(await read("app/components/content/ContactCTA.tsx"), /action = "Work with me"/);
+  assert.match(await read("content/solutions.ts"), /primaryCta: "Start a conversation"/);
 });
