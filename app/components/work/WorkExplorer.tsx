@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import type { CaseDiagram, ProjectKind } from "../../../content/projects";
+import type { CaseCover, CaseDiagram, ProjectKind } from "../../../content/projects";
 import TagList from "../content/TagList";
 import DiagramThumb from "./DiagramThumb";
 
@@ -16,6 +17,7 @@ export interface FeaturedItem {
   readonly tags: readonly string[];
   readonly own: boolean;
   readonly diagram: CaseDiagram;
+  readonly cover?: Pick<CaseCover, "small" | "alt">;
 }
 
 export interface CompactItem {
@@ -104,7 +106,11 @@ export default function WorkExplorer({ featured, compact, filters, copy }: WorkE
             {shownFeatured.map((item, index) => (
               <li key={item.slug} className="work-feature">
                 <Link href={`/work/${item.slug}`} className="work-feature__link">
-                  <DiagramThumb diagram={item.diagram} />
+                  {item.cover ? (
+                    <Image className="work-cover" src={item.cover.small} alt={item.cover.alt} width={672} height={378} sizes="(max-width: 760px) 100vw, 17rem" />
+                  ) : (
+                    <DiagramThumb diagram={item.diagram} />
+                  )}
                   <span className="work-feature__body">
                     <span className="work-feature__org"><span aria-hidden="true">{String(index + 1).padStart(2, "0")} · </span>{item.organization}{item.own ? ` · ${copy.ownProduct}` : ""}</span>
                     <span className="work-feature__title">{item.title}</span>

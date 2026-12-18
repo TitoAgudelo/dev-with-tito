@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Project } from "../../../content/projects";
 import Container from "../foundation/Container";
 import TagList from "../content/TagList";
+import CaseCover from "./CaseCover";
 
 export default function CaseStudyHero({ project }: { readonly project: Project }) {
   return (
@@ -30,6 +31,7 @@ export default function CaseStudyHero({ project }: { readonly project: Project }
         {project.confidentialityNote ? (
           <p className="confidentiality-note"><strong>Scope note:</strong> {project.confidentialityNote}</p>
         ) : null}
+        {project.cover ? <CaseCover cover={project.cover} /> : null}
       </Container>
     </header>
   );

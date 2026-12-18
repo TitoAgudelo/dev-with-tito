@@ -42,9 +42,9 @@
 .home-tags li { padding: 0.2rem 0.65rem; border: 1px solid rgb(0 0 0 / 12%); border-radius: 999px; background: #fff; font-size: 0.8rem; color: #3a3a42; }
 .home-root .home-section--dark .home-tags li { background: transparent; border-color: rgb(255 255 255 / 20%); color: #cfcde0; }
 
-.home-thumb { width: 100%; height: 10rem; border-radius: 0.6rem; object-fit: cover; filter: saturate(0.85); transition: transform 0.3s ease; }
+.home-thumb { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 0.6rem; object-fit: cover; filter: saturate(0.85); transition: transform 0.3s ease; }
 .home-row:hover .home-thumb { transform: scale(1.03); }
-.home-thumb--diagram { display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; padding: 0.7rem; background: #090a20; }
+.home-thumb--diagram { height: 10rem; aspect-ratio: auto; display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; padding: 0.7rem; background: #090a20; }
 .home-thumb__layer { display: flex; justify-content: center; gap: 0.3rem; }
 .home-thumb__layer span { flex: 1; min-width: 0; padding: 0.25rem 0.3rem; border: 1px solid rgb(196 181 253 / 40%); border-radius: 0.35rem; color: #e6e1ff; font-family: var(--font-family-mono); font-size: 0.62rem; line-height: 1.25; text-align: center; }
 
@@ -93,7 +93,7 @@
   .home-about { grid-template-columns: 1.4fr 1fr; gap: 4rem; align-items: end; }
   .home-row { grid-template-columns: 2.5rem 13rem 1fr auto; gap: 2rem; align-items: center; }
   .home-row__go { display: block; }
-  .home-thumb { height: 9.5rem; }
+  .home-thumb--diagram { height: 9.5rem; aspect-ratio: auto; }
   .home-github { grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; }
 }
 

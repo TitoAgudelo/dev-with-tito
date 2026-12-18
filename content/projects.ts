@@ -27,6 +27,17 @@ export interface CaseDiagram {
 export type ProjectKind = "mobile" | "web" | "ai" | "fullstack";
 
 /** Client work is bound by NDAs; own products are described from their code. */
+export interface CaseCover {
+  /** 1344×756 WebP; a 672w variant sits next to it as `<name>-672.webp`. */
+  readonly src: string;
+  readonly small: string;
+  readonly alt: string;
+  /** Shown under the cover. Omitted for Ask Tito, whose cover is its real pipeline. */
+  readonly caption?: string;
+}
+
+const NDA_CAPTION = "Illustration — production screens are under NDA.";
+
 export type ProjectOwnership = "client" | "own";
 
 export interface Project {
@@ -38,6 +49,8 @@ export interface Project {
   /** Omitted until confirmed. */
   readonly teamSize?: string;
   readonly diagram: CaseDiagram;
+  /** Cover illustration (not a production screenshot). Projects without one keep the architecture sketch. */
+  readonly cover?: CaseCover;
   readonly slug: string;
   readonly title: string;
   readonly organization: string;
@@ -73,6 +86,7 @@ const confidentialityNote =
 export const projects: readonly Project[] = [
   {
     slug: "gametime-mobile-ticketing",
+    cover: { src: "/images/projects/gametime.webp", small: "/images/projects/gametime-672.webp", alt: "Illustration of a mobile ticketing app onboarding flow, from web to app", caption: NDA_CAPTION },
     ownership: "client",
     kinds: ["mobile", "web"],
     // TODO(tito): add `next` ("What I'd do next") for this case study.
@@ -130,6 +144,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "fanatics-trading-tower",
+    cover: { src: "/images/projects/fanatics.webp", small: "/images/projects/fanatics-672.webp", alt: "Illustration of data-heavy trading dashboards with charts and tables", caption: NDA_CAPTION },
     ownership: "client",
     kinds: ["web"],
     // TODO(tito): add `next` ("What I'd do next") for this case study.
@@ -186,6 +201,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "taskrabbit-react-native",
+    cover: { src: "/images/projects/taskrabbit.webp", small: "/images/projects/taskrabbit-672.webp", alt: "Illustration of a React Native app migrated to TypeScript with Jest and Detox tests", caption: NDA_CAPTION },
     ownership: "client",
     kinds: ["mobile"],
     // TODO(tito): add `next` ("What I'd do next") for this case study.
@@ -242,6 +258,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "ask-tito-rag-assistant",
+    cover: { src: "/images/projects/ask-tito.webp", small: "/images/projects/ask-tito-672.webp", alt: "Ask Tito RAG pipeline: question, scope check, Gemini embeddings, pgvector retrieval, LLM answer and citations" },
     ownership: "own",
     kinds: ["ai", "fullstack"],
     // TODO(tito): add `next` ("What I'd do next") for Ask Tito.
