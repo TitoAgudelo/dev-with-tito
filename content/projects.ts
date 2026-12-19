@@ -338,6 +338,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "work-tito-website-lead-capture",
+    cover: { src: "/images/projects/work-tito-website.webp", small: "/images/projects/work-tito-website-672.webp", alt: "work.tito.website landing page: chat-style intro for local businesses in Spanish" },
     ownership: "own",
     kinds: ["web", "fullstack"],
     // TODO(tito): add `next` ("What I'd do next") for work.tito.website.
