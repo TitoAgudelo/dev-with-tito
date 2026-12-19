@@ -30,8 +30,8 @@ export default async function Home() {
       <div className="experience-root home-root">
         <HeroExperience />
         <AboutSection />
-        <SelectedWork />
         <GithubSection activity={activity} />
+        <SelectedWork />
         <PlacesSection />
         <HomeCta />
       </div>
